@@ -9,12 +9,12 @@
     ],
     "headers": [
       {
-        "source" : "/image/*.@(jpg|jpeg|gif|png)",
-        "headers" : [
+        "source": "/image/*.@(jpg|jpeg|gif|png)",
+        "headers": [
           {
-            "key" : "Cache-Control",
-            "value" : "max-age=28800"
-          } 
+            "key": "Cache-Control",
+            "value": "max-age=28800"
+          }
         ]
       }
     ]

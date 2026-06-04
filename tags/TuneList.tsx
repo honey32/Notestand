@@ -20,62 +20,58 @@ export const ctxMenuR = atom<string>({
   key: "ctxmenuOpenTune",
 });
 
-type AppState = "score" | "album" | "else"
+type AppState = "score" | "album" | "else";
 
 const useTwin = <T extends unknown>(initial: [T, T]) => {
   const [[last, current], setTwin] = useState(initial);
-  const update = React.useCallback((next: T) => 
-    setTwin(([,current]) => [current, next])
-  ,[])
-  React.useDebugValue([last, current])
-  return [last, current, update] as const
-}
+  const update = React.useCallback(
+    (next: T) => setTwin(([, current]) => [current, next]),
+    []
+  );
+  React.useDebugValue([last, current]);
+  return [last, current, update] as const;
+};
 
 const useTuneListScrollSave = () => {
   const [q] = useQueryParam();
-  const [last, current, update] = useTwin<AppState>(["else", "else"])
-  
-  React.useEffect(() => {
-    if(q.has("score")) {
-      update("score")
-    } else if(q.has("album")) {
-      update("album")
-    } else {
-      update("else")
-    }
-  }, [q.has("score"), q.has("album"), update])
+  const [last, current, update] = useTwin<AppState>(["else", "else"]);
 
-  const {
-    startObservation,
-    stopObservation, 
-    restore
-  } = useScrollSave()
+  React.useEffect(() => {
+    if (q.has("score")) {
+      update("score");
+    } else if (q.has("album")) {
+      update("album");
+    } else {
+      update("else");
+    }
+  }, [q.has("score"), q.has("album"), update]);
+
+  const { startObservation, stopObservation, restore } = useScrollSave();
 
   React.useLayoutEffect(() => {
-    if(current === "album") {
-      startObservation()
-      if(last === "score") {
-        restore()
+    if (current === "album") {
+      startObservation();
+      if (last === "score") {
+        restore();
       }
     }
-    return () => stopObservation()
-  }, [last, current])
+    return () => stopObservation();
+  }, [last, current]);
 
-  return stopObservation
-}
+  return stopObservation;
+};
 
 export const TuneList: React.FC = () => {
   const [q] = useQueryParam();
   const { loading, tunes, indices } = useTuneList();
   const cancel = useTuneListScrollSave();
-  
 
   return (
     <div id="album_tune_list" hidden={q.has("score") || !q.has("album")}>
       <AlbumIndicies indices={indices} />
       <SignInButton />
       {loading ? <LoadingSpinner /> : <></>}
-      <RenderListItems tunesIndexed={tunes} saveScroll={cancel}/>
+      <RenderListItems tunesIndexed={tunes} saveScroll={cancel} />
     </div>
   );
 };
@@ -101,16 +97,16 @@ const jumpToIndex = (key: string) => (e: React.MouseEvent) => {
   const target = tunesContainer.querySelector(
     `.section_label[data-anchor=${key}]`
   );
-  
+
   target?.scrollIntoView({
     block: "start",
     behavior: "smooth",
   });
 };
 
-const RenderListItems: React.FC<{ tunesIndexed: IndexedTunes, saveScroll }> = ({
+const RenderListItems: React.FC<{ tunesIndexed: IndexedTunes; saveScroll }> = ({
   tunesIndexed,
-  saveScroll
+  saveScroll,
 }) => {
   return (
     <div id="album_container_tunes">
@@ -120,7 +116,7 @@ const RenderListItems: React.FC<{ tunesIndexed: IndexedTunes, saveScroll }> = ({
             {index}
           </div>
           {tunes.map((tune) => (
-            <ItemTune key={tune.id} tune={tune} saveScroll={saveScroll}/>
+            <ItemTune key={tune.id} tune={tune} saveScroll={saveScroll} />
           ))}
         </React.Fragment>
       ))}
@@ -128,50 +124,55 @@ const RenderListItems: React.FC<{ tunesIndexed: IndexedTunes, saveScroll }> = ({
   );
 };
 
-const ItemTune: React.FC<{ tune: Tune, saveScroll: () => {} }> = ({ tune, saveScroll }) => {
+const ItemTune: React.FC<{ tune: Tune; saveScroll: () => {} }> = ({
+  tune,
+  saveScroll,
+}) => {
   const [contextOpenFor, openContextMenu] = useRecoilState(ctxMenuR);
   const albumId = useCurrentAlbumId();
   const ctxmenuOpen = contextOpenFor === tune.id;
-  const history = useHistory()
-  const ref = useRef<HTMLDivElement>()
+  const history = useHistory();
+  const ref = useRef<HTMLDivElement>();
 
   useEffect(() => {
     const listener = (ev: MouseEvent | TouchEvent) => {
-      const target = ev.target
-      if(target instanceof Node) {
-        if(!ref.current?.contains(target)) {
-          if(!(target instanceof Element && target.closest(".tune_wrap"))) {
-            openContextMenu(null)
+      const target = ev.target;
+      if (target instanceof Node) {
+        if (!ref.current?.contains(target)) {
+          if (!(target instanceof Element && target.closest(".tune_wrap"))) {
+            openContextMenu(null);
           }
         }
       }
-    }
-    if(ctxmenuOpen) {
-      window.addEventListener("click", listener)
-      window.addEventListener("contextmenu", listener)
-      window.addEventListener("touchstart", listener)
+    };
+    if (ctxmenuOpen) {
+      window.addEventListener("click", listener);
+      window.addEventListener("contextmenu", listener);
+      window.addEventListener("touchstart", listener);
     }
     return () => {
-      if(ctxmenuOpen) {
-        window.removeEventListener("click", listener)
-        window.removeEventListener("contextmenu", listener)
-        window.removeEventListener("touchstart", listener)
-    }
-    }
-  }, [ctxmenuOpen])
+      if (ctxmenuOpen) {
+        window.removeEventListener("click", listener);
+        window.removeEventListener("contextmenu", listener);
+        window.removeEventListener("touchstart", listener);
+      }
+    };
+  }, [ctxmenuOpen]);
 
   return (
     <div className="tune_wrap" ref={ref}>
-      <div 
-        className="tune" 
+      <div
+        className="tune"
         onClick={() => {
-          saveScroll()
-          history.push(`/view?score=${tune.id}&album=${albumId}`)
+          saveScroll();
+          history.push(`/view?score=${tune.id}&album=${albumId}`);
         }}
-        onContextMenu={(e) =>{ e.preventDefault(); openContextMenu(tune.id); }}>
-        <div className="tune_name">
-          {tune.name}
-        </div>
+        onContextMenu={(e) => {
+          e.preventDefault();
+          openContextMenu(tune.id);
+        }}
+      >
+        <div className="tune_name">{tune.name}</div>
       </div>
       <Ctxmenu item={tune} shown={ctxmenuOpen} />
     </div>

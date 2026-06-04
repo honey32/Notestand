@@ -21,8 +21,11 @@ const AppContents: React.FC<{}> = () => {
   return (
     <BrowserRouter basename="/app">
       <Switch>
-        <Redirect from="/albums/:aid/tunes/:tud" to={"/view?album=:aid&tune=:tud"}/>
-        <Redirect from="/albums/:aid" to="/view?album=:aid"/>
+        <Redirect
+          from="/albums/:aid/tunes/:tud"
+          to={"/view?album=:aid&tune=:tud"}
+        />
+        <Redirect from="/albums/:aid" to="/view?album=:aid" />
         <Route path="/view/">
           <MainView />
         </Route>

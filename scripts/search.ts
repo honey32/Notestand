@@ -19,9 +19,7 @@ export class IndexedTunes implements Iterable<[string, Tune[]]> {
     return false;
   }
 
-  constructor(
-    private tunesIndexed: { [index: string]: Tune[] },
-  ) {
+  constructor(private tunesIndexed: { [index: string]: Tune[] }) {
     this.indices = Object.keys(this.tunesIndexed);
   }
 
@@ -71,9 +69,8 @@ export class KanjiHint {
   private getIndexName(tune: Tune): string {
     return pipe(tune.name, [
       (name) =>
-        name.replace(
-          /[ァ-ン]/g,
-          (s) => String.fromCharCode(s.charCodeAt(0) - 0x60),
+        name.replace(/[ァ-ン]/g, (s) =>
+          String.fromCharCode(s.charCodeAt(0) - 0x60)
         ),
       (name) => this.transform(name),
     ]);
@@ -99,7 +96,7 @@ export class KanjiHint {
 
   indexTunes(tunes: Tune[]): IndexedTunes {
     const mapping: { [k: string]: string } = {};
-    tunes.forEach((t) => mapping[t.id] = this.getSectionIndex(t));
+    tunes.forEach((t) => (mapping[t.id] = this.getSectionIndex(t)));
     tunes.sort((a, b) =>
       this.transform(a.name).localeCompare(this.transform(b.name))
     );
@@ -118,7 +115,7 @@ function* parseKanjiHintText(lines: string) {
     try {
       const [_, key, value] = /^([^:]+):\s*(.+)$/.exec(line);
       const regexp = RegExp(key);
-      yield (s: string) => regexp.test(s) ? s.replace(regexp, value) : s;
+      yield (s: string) => (regexp.test(s) ? s.replace(regexp, value) : s);
     } catch (e) {}
   }
 }

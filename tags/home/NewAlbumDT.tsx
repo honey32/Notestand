@@ -20,33 +20,31 @@ export const NewAlbumDesktop: React.FC = () => {
     throttle = window.setTimeout(() => {
       confirmedId(value).then(
         (_) => setDisabled(false),
-        (_) => setDisabled(true),
+        (_) => setDisabled(true)
       );
     }, 1000);
   }
 
-  return <div id="home_new_album">
-    <details>
-      <summary>{i18n.newAlbumFromURL.buttonLabel}</summary>
-      <form onSubmit={onsubmit}>
-        <div className="labeltext">{i18n.newAlbumFromURL.description}</div>
-        <input
-          type="text"
-          id="home_new_album_input"
-          name="dir_path"
-          // onKeydown={onkeydown}
-          placeholder={i18n.newAlbumFromURL.placeholder}
-        />
-        <button
-          id="home_new_album_button"
-          type="submit"
-          disabled={disabled}
-        >
-          {i18n.newAlbumFromURL.buttonLabel}
-        </button>
-      </form>
-    </details>
-  </div>;
+  return (
+    <div id="home_new_album">
+      <details>
+        <summary>{i18n.newAlbumFromURL.buttonLabel}</summary>
+        <form onSubmit={onsubmit}>
+          <div className="labeltext">{i18n.newAlbumFromURL.description}</div>
+          <input
+            type="text"
+            id="home_new_album_input"
+            name="dir_path"
+            // onKeydown={onkeydown}
+            placeholder={i18n.newAlbumFromURL.placeholder}
+          />
+          <button id="home_new_album_button" type="submit" disabled={disabled}>
+            {i18n.newAlbumFromURL.buttonLabel}
+          </button>
+        </form>
+      </details>
+    </div>
+  );
 };
 
 function onsubmit(e: React.FormEvent) {

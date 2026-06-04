@@ -4,9 +4,10 @@ export function useQueryParam(): [Map<string, string>, Error] {
   const { search } = useLocation();
   try {
     const q = new Map(
-      search.substring(1).split("&").map((_) =>
-        _.split("=") as [string, string]
-      ),
+      search
+        .substring(1)
+        .split("&")
+        .map((_) => _.split("=") as [string, string])
     );
     return [q, null];
   } catch {
