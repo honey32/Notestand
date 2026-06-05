@@ -3,7 +3,7 @@ import { getAppDataPath } from "appdata-path";
 import { readFile, appendFile, statSync, writeFile, mkdir } from "fs";
 import { promisify } from "util";
 import { digDir, fileExists } from "./file_util";
-import { wait } from "../scripts/util/lazy";
+import { wait } from "../src/scripts/util/lazy";
 
 const readFileP = promisify(readFile);
 const appendFileP = promisify(appendFile);
