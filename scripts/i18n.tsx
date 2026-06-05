@@ -50,7 +50,6 @@ const ja: MessageAsset = {
   },
 };
 
-// eslint-disable-next-line camelcase
 const zh_s: MessageAsset = {
   home: {
     albumList: "谱册一览表",
