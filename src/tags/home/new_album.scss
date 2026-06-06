@@ -11,7 +11,7 @@
   }
 
   @include on-sepia-theme {
-    background-color: rgba(100, 80, 0, 0.2);
+    background-color: rgb(100 80 0 / 0.2);
   }
 
   & summary {

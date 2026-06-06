@@ -21,7 +21,7 @@
 
   @include tabbar-mobile {
     background-color: var(--color-bg);
-    box-shadow: 0 0 6px hsla(0, 0, 0, 0.4);
+    box-shadow: 0 0 6px hsl(0 0% 0% / 0.4);
   }
 
   @include on-dark-theme {

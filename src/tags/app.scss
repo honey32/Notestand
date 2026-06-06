@@ -1,8 +1,8 @@
 body {
   color: #333;
   font-family: sans-serif;
-  --color-text-hint: rgba(0, 0, 0, 0.5);
-  --color-accent: hsl(18, 82%, 60%);
+  --color-text-hint: rgb(0 0 0 / 0.5);
+  --color-accent: hsl(18 82% 60%);
   --color-bg: white;
   --color-bg-popup: var(--color-bg);
   --color-bg-hover: #f6f6f6;
@@ -10,8 +10,8 @@ body {
   background-color: var(--color-bg);
 
   &[data-uitheme="dark"] {
-    --color-text-hint: rgba(255, 255, 255, 0.5);
-    --color-accent: hsl(18, 82%, 50%);
+    --color-text-hint: rgb(255 255 255 / 0.5);
+    --color-accent: hsl(18 82% 50%);
     --color-bg: #1a1a1a;
     --color-bg-popup: #222;
     --color-bg-hover: #2a2a2a;
@@ -42,7 +42,7 @@ body {
 a:any-link,
 a:-webkit-any-link {
   @include on-dark-theme {
-    color: hsl(240, 90%, 80%);
+    color: hsl(240 90% 80%);
   }
 }
 
