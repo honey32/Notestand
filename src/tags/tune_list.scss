@@ -1,5 +1,9 @@
+@use "theme";
+@use "commons/commons";
+@use "tabbar/tabbar";
+
 body {
-  @include thin-scroll-bar;
+  @include commons.thin-scroll-bar;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -10,7 +14,7 @@ body {
   }
 }
 
-@include tabbar-mobile {
+@include tabbar.tabbar-mobile {
   #album_tune_list {
     position: relative;
   }
@@ -65,9 +69,9 @@ body {
   white-space: nowrap;
   overflow-x: scroll;
   -webkit-overflow-scrolling: touch;
-  @include thin-scroll-bar;
+  @include commons.thin-scroll-bar;
 
-  @include tabbar-mobile {
+  @include tabbar.tabbar-mobile {
     padding-top: 0.1rem;
   }
 }
@@ -80,8 +84,8 @@ body {
   text-align: center;
   margin: 0.2rem 0;
   border-radius: 50%;
-  @include reveal;
-  @include rippleable;
+  @include commons.reveal;
+  @include commons.rippleable;
 }
 
 #album_container_tunes {
@@ -94,7 +98,7 @@ body {
       line-height: 1;
 
       .tune_name {
-        @include rippleable;
+        @include commons.rippleable;
         padding: 0.8rem;
         font-size: 1.2rem;
 
@@ -109,14 +113,14 @@ body {
       display: flex;
       justify-content: end;
       padding: 0.5rem 0;
-      @include card;
+      @include commons.card;
       top: 60%;
       left: 16px;
       z-index: 1;
 
       .menu_item {
-        @include reveal;
-        @include rippleable;
+        @include commons.reveal;
+        @include commons.rippleable;
         padding: 0.8rem;
         line-height: 1;
 
@@ -136,13 +140,13 @@ body {
     border-top: 2px solid var(--color-bg);
     border-bottom: 2px solid var(--color-bg);
 
-    @include on-dark-theme {
+    @include theme.on-dark-theme {
       color: #ccc;
       background-color: #222;
     }
   }
 
-  @include tabbar-pc {
+  @include tabbar.tabbar-pc {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
     gap: 1rem;
@@ -152,7 +156,7 @@ body {
 
     .tune {
       grid-column: span 1;
-      @include card;
+      @include commons.card;
 
       .tune_name {
         padding: 1rem !important;

@@ -1,5 +1,8 @@
+@use "theme";
+@use "commons/commons";
+
 #scores_container {
-  @include fill-parent;
+  @include commons.fill-parent;
   z-index: 0;
   overflow-y: hidden;
 }
@@ -13,7 +16,7 @@
   background-color: rgb(0 0 0 / 0.6);
   color: var(--color-bg);
 
-  @include on-dark-theme {
+  @include theme.on-dark-theme {
     background-color: rgb(255 255 255 / 0.6);
   }
 
@@ -73,7 +76,7 @@
   background-color: #fafafa;
   margin: 1rem 0.5rem;
 
-  @include on-dark-theme {
+  @include theme.on-dark-theme {
     background-color: #222;
   }
 }
@@ -115,11 +118,11 @@
       margin: auto;
     }
 
-    @include on-dark-theme {
+    @include theme.on-dark-theme {
       filter: invert(90%);
     }
 
-    @include on-sepia-theme {
+    @include theme.on-sepia-theme {
       filter: sepia(1);
     }
   }

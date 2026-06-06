@@ -1,3 +1,6 @@
+@use "sass:meta";
+@use "theme";
+
 body {
   color: #333;
   font-family: sans-serif;
@@ -27,33 +30,21 @@ body {
   }
 }
 
-@mixin on-sepia-theme {
-  body[data-uitheme="sepia"] & {
-    @content;
-  }
-}
-
-@mixin on-dark-theme {
-  body[data-uitheme="dark"] & {
-    @content;
-  }
-}
-
 a:any-link,
 a:-webkit-any-link {
-  @include on-dark-theme {
+  @include theme.on-dark-theme {
     color: hsl(240 90% 80%);
   }
 }
 
-@import "./commons/commons.scss";
-@import "./commons/toast.scss";
-@import "./icon/icon.scss";
+@include meta.load-css("commons/load_spinner.scss");
+@include meta.load-css("commons/toast.scss");
+@include meta.load-css("icon/icon_styles.scss");
 
-@import "./home/home.scss";
-@import "./main_view.scss";
-@import "./tabbar.scss";
-@import "./menubar.scss";
-@import "./mb_tab_list.scss";
-@import "./tune_list.scss";
-@import "./score.scss";
+@include meta.load-css("home/home.scss");
+@include meta.load-css("main_view.scss");
+@include meta.load-css("tabbar/tabbar_styles.scss");
+@include meta.load-css("menubar.scss");
+@include meta.load-css("mb_tab_list.scss");
+@include meta.load-css("tune_list.scss");
+@include meta.load-css("score.scss");

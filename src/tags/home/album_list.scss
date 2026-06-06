@@ -1,5 +1,7 @@
+@use "../commons/commons";
+
 #container_albums {
-  @include thin-scroll-bar;
+  @include commons.thin-scroll-bar;
   & > .album {
     padding: 0 1rem;
   }
@@ -11,13 +13,13 @@
     padding: 1rem;
 
     .album {
-      @include card;
+      @include commons.card;
     }
   }
 }
 
 #container_albums > .album {
-  @include rippleable;
+  @include commons.rippleable;
   display: block;
   font-size: 1.4rem;
   padding: 1rem;

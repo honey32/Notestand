@@ -1,0 +1,18 @@
+@use "../commons/commons";
+
+@mixin tabbar-pc {
+  @media screen and (min-width: 40rem) {
+    @content;
+  }
+}
+
+@mixin tabbar-mobile {
+  @media screen and (max-width: 40rem) {
+    @content;
+  }
+}
+
+@mixin tabbar-m-interaction {
+  @include commons.reveal;
+  @include commons.rippleable;
+}

@@ -1,3 +1,6 @@
+@use "../theme";
+@use "../commons/commons";
+
 #home_new_album {
   margin: 1rem auto;
   max-width: 48rem;
@@ -6,11 +9,11 @@
   padding: 1rem;
   background-color: #fafafa;
 
-  @include on-dark-theme {
+  @include theme.on-dark-theme {
     background-color: #222;
   }
 
-  @include on-sepia-theme {
+  @include theme.on-sepia-theme {
     background-color: rgb(100 80 0 / 0.2);
   }
 
@@ -25,7 +28,7 @@
 }
 
 #home_new_album_input {
-  @include reset-style-input;
+  @include commons.reset-style-input;
   padding: 0.8rem;
   border-radius: 2px;
   display: block;
@@ -36,7 +39,7 @@
 }
 
 #home_new_album_button {
-  @include reset-style-button;
+  @include commons.reset-style-button;
   padding: 0.8rem;
   background-color: #445;
   color: #ddd;

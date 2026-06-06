@@ -1,8 +1,8 @@
-@import "./account_info.scss";
-@import "./album_list.scss";
-@import "./language_select.scss";
-@import "./nend_ad.scss";
-@import "./new_album.scss";
+@use "account_info.scss";
+@use "album_list.scss";
+@use "language_select.scss";
+@use "nend_ad.scss";
+@use "new_album.scss";
 
 #home {
   &.hidden {

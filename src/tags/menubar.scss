@@ -1,3 +1,6 @@
+@use "commons/commons";
+@use "icon/icon";
+
 #menubar {
   &[hidden] {
     display: none;
@@ -20,8 +23,8 @@
 }
 
 @mixin menu-m-interaction {
-  @include reveal;
-  @include rippleable;
+  @include commons.reveal;
+  @include commons.rippleable;
 }
 
 #menubar .menu_item {
@@ -31,7 +34,7 @@
 }
 
 #menu-close-button {
-  @include icon-wrapper();
+  @include icon.icon-wrapper();
   @include menu-m-interaction();
   align-self: flex-end;
 }

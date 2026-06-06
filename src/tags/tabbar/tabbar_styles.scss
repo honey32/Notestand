@@ -1,14 +1,7 @@
-@mixin tabbar-pc {
-  @media screen and (min-width: 40rem) {
-    @content;
-  }
-}
-
-@mixin tabbar-mobile {
-  @media screen and (max-width: 40rem) {
-    @content;
-  }
-}
+@use "../theme";
+@use "../commons/commons";
+@use "../icon/icon";
+@use "tabbar";
 
 .tabbar {
   display: flex;
@@ -19,23 +12,18 @@
   background-color: #ddd;
   align-items: flex-start;
 
-  @include tabbar-mobile {
+  @include tabbar.tabbar-mobile {
     background-color: var(--color-bg);
     box-shadow: 0 0 6px hsl(0 0% 0% / 0.4);
   }
 
-  @include on-dark-theme {
+  @include theme.on-dark-theme {
     background-color: #333;
   }
 
-  @include on-sepia-theme {
+  @include theme.on-sepia-theme {
     background-color: #dbd2c2;
   }
-}
-
-@mixin tabbar-m-interaction {
-  @include reveal;
-  @include rippleable;
 }
 
 .tabbar .tab {
@@ -49,9 +37,9 @@
   color: inherit !important;
   text-decoration: none;
 
-  @include tabbar-pc {
-    @include reveal;
-    @include rippleable;
+  @include tabbar.tabbar-pc {
+    @include commons.reveal;
+    @include commons.rippleable;
 
     &:not(.back_home) {
       min-width: 8rem;
@@ -67,9 +55,9 @@
   }
 
   & > .tab_close {
-    @include icon-wrapper;
-    @include reveal;
-    @include rippleable;
+    @include icon.icon-wrapper;
+    @include commons.reveal;
+    @include commons.rippleable;
     width: 1rem;
     height: 1rem;
     padding: 0;
@@ -80,7 +68,7 @@
       height: 1rem;
     }
 
-    @include tabbar-mobile {
+    @include tabbar.tabbar-mobile {
       display: none;
     }
   }
@@ -88,18 +76,18 @@
 
 .tabbar .back_home {
   flex-shrink: 0;
-  @include icon-wrapper;
+  @include icon.icon-wrapper;
 }
 
-@include tabbar-mobile {
+@include tabbar.tabbar-mobile {
   .tabbar .tab_album_name:not(.active) {
     display: none;
   }
 }
 
 .menu-open-button {
-  @include icon-wrapper();
-  @include tabbar-m-interaction();
+  @include icon.icon-wrapper();
+  @include tabbar.tabbar-m-interaction();
 }
 
 .tab_tune_container {
@@ -109,7 +97,7 @@
   min-width: 0;
   overflow-x: scroll;
 
-  @include tabbar-mobile {
+  @include tabbar.tabbar-mobile {
     .tab:not(.active) {
       display: none;
     }
@@ -121,14 +109,14 @@
 }
 
 .mob_tablist_open_button {
-  @include rippleable;
-  @include reveal;
+  @include commons.rippleable;
+  @include commons.reveal;
 
-  @include tabbar-pc {
+  @include tabbar.tabbar-pc {
     display: none;
   }
 
-  @include tabbar-mobile {
-    @include icon-wrapper;
+  @include tabbar.tabbar-mobile {
+    @include icon.icon-wrapper;
   }
 }

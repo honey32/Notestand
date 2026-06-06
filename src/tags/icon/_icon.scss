@@ -1,0 +1,14 @@
+@use "../theme";
+
+$icon-size: 1.2rem;
+
+@mixin icon-wrapper {
+  width: $icon-size;
+  height: $icon-size;
+  padding: 0.9rem;
+  color: #444;
+
+  @include theme.on-dark-theme {
+    color: #ccc;
+  }
+}

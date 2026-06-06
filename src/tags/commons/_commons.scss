@@ -1,5 +1,5 @@
-@import "./ripple.scss";
-@import "./load_spinner.scss";
+@use "../theme";
+@forward "ripple";
 
 @mixin fill-parent($top: 0, $right: 0, $bottom: 0, $left: 0) {
   position: absolute;
@@ -47,7 +47,7 @@
   &::-webkit-scrollbar-thumb {
     background-color: #999;
 
-    @include on-dark-theme {
+    @include theme.on-dark-theme {
       background-color: #666;
     }
 
