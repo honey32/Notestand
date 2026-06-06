@@ -5,7 +5,7 @@ import { DAO } from "../../scripts/dao/dao";
 import { run } from "../../scripts/util/lazy";
 
 const workerSrc = new URL(
-  "npm:react-pdf/node_modules/pdfjs-dist/build/pdf.worker.js",
+  "npm:pdfjs-dist/build/pdf.worker.js",
   import.meta.url
 );
 
