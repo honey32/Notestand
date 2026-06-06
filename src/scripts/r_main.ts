@@ -6,6 +6,6 @@ import "./back/gdrive";
 if ("serviceWorker" in navigator && process.env.NODE_ENV !== "desktop") {
   navigator.serviceWorker.register(
     new URL("~/service-worker.js", import.meta.url),
-    { type: "module" },
+    { type: "module" }
   );
 }

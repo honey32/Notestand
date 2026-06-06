@@ -186,7 +186,7 @@ class GDriveHandler {
             ...(pageToken ? { pageToken } : {}),
             q,
             fields: "nextPageToken, files(id, name)",
-          }),
+          })
         );
       pageToken = response.result.nextPageToken ?? "";
       files.push(...(response.result.files as GDriveFile[]));
@@ -207,7 +207,7 @@ class GDriveHandler {
     await this.#loadGdrive();
     const resp: Response<Partial<GDriveFile>> =
       await this.#requestHandler.addRequest(
-        gapi.client.drive.files.get({ fileId }),
+        gapi.client.drive.files.get({ fileId })
       );
     return resp.result as GDriveFile;
   }
@@ -216,7 +216,7 @@ class GDriveHandler {
   async getContent(id: string, type: "typed-array"): Promise<Uint8Array>;
   async getContent(
     id: string,
-    type: "string" | "typed-array" = "string",
+    type: "string" | "typed-array" = "string"
   ): Promise<string | Uint8Array> {
     await this.#loadGdrive();
     const resp: Response<string> =
@@ -224,7 +224,7 @@ class GDriveHandler {
         gapi.client.drive.files.get({
           alt: "media",
           fileId: id,
-        }) as unknown as Request<string>,
+        }) as unknown as Request<string>
       );
     const rawstring = resp.body;
     return type === "string"
@@ -264,7 +264,7 @@ class RequestHandler {
 
   async addRequest<A>(
     r: Request<A>,
-    retryTime: number = 0,
+    retryTime: number = 0
   ): Promise<Response<A>> {
     if (retryTime > 10) {
       throw "Retry Limit Exceeded";
@@ -284,7 +284,7 @@ class RequestHandler {
 
     if (res.status === 403) {
       console.log(
-        `403: User Rate Limit Exceeded. wait ${1000 * 2 ** retryTime}ms`,
+        `403: User Rate Limit Exceeded. wait ${1000 * 2 ** retryTime}ms`
       );
       await wait(1000 * 2 ** retryTime);
       return this.addRequest(r, retryTime + 1);

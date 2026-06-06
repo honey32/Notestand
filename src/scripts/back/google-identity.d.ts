@@ -13,7 +13,10 @@ declare namespace google {
 
       interface TokenClient {
         callback: (response: TokenResponse) => void;
-        requestAccessToken(overrides?: { prompt?: string; hint?: string }): void;
+        requestAccessToken(overrides?: {
+          prompt?: string;
+          hint?: string;
+        }): void;
       }
 
       interface TokenClientConfig {
