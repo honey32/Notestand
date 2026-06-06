@@ -3,10 +3,6 @@ import { useLocale } from "../../scripts/i18n";
 import * as React from "react";
 
 export function AccountInfo() {
-  if (process.env.NODE_ENV === "desktop") {
-    return <div id="account_info" hidden></div>;
-  }
-
   const [i18n] = useLocale();
   // const account = useAccount();
   const { signOut, name } = useAccount();
@@ -27,10 +23,6 @@ export function AccountInfo() {
 }
 
 export const SignInButton: React.FC = () => {
-  if (process.env.NODE_ENV === "desktop") {
-    return <div className="signin_button_wrapper" hidden></div>;
-  }
-
   const [i18n] = useLocale();
   // const account = useAccount();
   const { signIn, name } = useAccount();

@@ -1,16 +1,11 @@
 import { useLocale } from "../../scripts/i18n";
 import { GDrive, useAccount } from "../../scripts/back/gdrive";
-import { NewAlbumDesktop } from "./NewAlbumDT";
 import * as React from "react";
 import { useState } from "react";
 import { useHistory } from "react-router";
 
 export const NewAlbum: React.FC = () => {
   const [disabled, setDisabled] = useState(true);
-  if (process.env.NODE_ENV === "desktop") {
-    return <NewAlbumDesktop />;
-  }
-
   const [i18n] = useLocale();
   const account = useAccount();
   const h = useHistory();
