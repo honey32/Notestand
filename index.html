@@ -63,15 +63,14 @@
       }
     </script>
     <script src="./src/scripts/r_main.ts" type="module"></script>
-    <script
-      src="https://accounts.google.com/gsi/client"
-      async
-      defer
-      onload="checkGis()"
-    ></script>
-    <script
-      src="https://apis.google.com/js/api.js?onload=checkAuth"
-      defer
-    ></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js" defer></script>
+    <script>
+      // onload だと、ESModule である r_main の読み込み完了を待ってくれないっぽいので、確実な方法で待ち受ける。
+      document.addEventListener("DOMContentLoaded", () => {
+        checkGis();
+        checkAuth();
+      });
+    </script>
   </body>
 </html>
