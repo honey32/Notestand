@@ -14,7 +14,7 @@ import { useQueryParam } from "../scripts/state";
 import { useToggleTheme } from "../scripts/theme";
 import { Tune } from "../scripts/tune";
 import { activateRipple } from "./commons/ripple";
-import { Cross } from "./icon/icons";
+import { Cross } from "./icon/Icons";
 import { ctxMenuR } from "./TuneList";
 import { useGlobalEventListener } from "./utils";
 

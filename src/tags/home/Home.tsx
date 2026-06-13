@@ -1,4 +1,3 @@
-import { h } from "maquette";
 import { useLocale } from "../../scripts/i18n";
 import { AccountInfo, SignInButton } from "./AccountInfo";
 import { LanguageSelect } from "./LanguageSelect";

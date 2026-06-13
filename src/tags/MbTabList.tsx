@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Tune } from "../scripts/tune";
-import { Cross } from "./icon/icons";
+import { Cross } from "./icon/Icons";
 import { useGlobalEventListener } from "./utils";
 import { atom } from "recoil";
 import { useRecoilState } from "recoil";

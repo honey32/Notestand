@@ -9,7 +9,7 @@ import { Tune } from "../scripts/tune";
 import { LoadingSpinner } from "./commons/LoadingSpinner";
 import { activateRipple } from "./commons/ripple";
 import { SignInButton } from "./home/AccountInfo";
-import { Ctxmenu } from "./menubar";
+import { Ctxmenu } from "./Menubar";
 import { useRecoilValue } from "recoil";
 import { getScrollOriginElement } from "./utils";
 import { useScrollSave } from "../scripts/useSaveScroll";

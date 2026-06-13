@@ -10,7 +10,7 @@ import {
 import { Tune } from "../scripts/tune";
 import { Arrow, Cross, Hanburger, Tabs } from "./icon/Icons";
 import { MbTabList, tabListOpenR as mbTabListOpenR } from "./MbTabList";
-import { Menubar, menuOpenR } from "./menubar";
+import { Menubar, menuOpenR } from "./Menubar";
 
 export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
   const setTabListOpen = useSetRecoilState(mbTabListOpenR);
