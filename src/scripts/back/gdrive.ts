@@ -1,4 +1,4 @@
-/// <reference types="gapi.client.drive" />
+/// <reference types="gapi.client.drive-v3" />
 /// <reference path="./google-identity.d.ts" />
 /// <reference path="./gapi-client-gis.d.ts" />
 

@@ -60,15 +60,12 @@ importers:
       '@types/gapi.client':
         specifier: ^1.0.5
         version: 1.0.8
-      '@types/gapi.client.drive':
-        specifier: ^3.0.8
-        version: 3.0.15
+      '@types/gapi.client.drive-v3':
+        specifier: ^0.0.5
+        version: 0.0.5
       '@types/node':
         specifier: ^24.13.2
         version: 24.13.2
-      '@types/pdfjs-dist':
-        specifier: ^2.1.5
-        version: 2.10.378
       '@types/react':
         specifier: ^16.9.44
         version: 16.14.70
@@ -76,8 +73,8 @@ importers:
         specifier: ^16.9.8
         version: 16.9.25(@types/react@16.14.70)
       '@types/react-pdf':
-        specifier: ^4.0.5
-        version: 4.0.6
+        specifier: ^5.7.4
+        version: 5.7.4
       '@types/react-router':
         specifier: ^5.1.8
         version: 5.1.20
@@ -1006,9 +1003,8 @@ packages:
   '@types/gapi.client.discovery-v1@0.0.4':
     resolution: {integrity: sha512-uevhRumNE65F5mf2gABLaReOmbFSXONuzFZjNR3dYv6BmkHg+wciubHrfBAsp3554zNo3Dcg6dUAlwMqQfpwjQ==}
 
-  '@types/gapi.client.drive@3.0.15':
-    resolution: {integrity: sha512-qEfI0LxUBadOLmym4FkaNGpI4ibBCBPJHiUFWKIv0GIp7yKT2d+wztJYKr9giIRecErUCF+jGSDw1fzTZ6hPVQ==}
-    deprecated: use @types/gapi.client.drive-v3 instead; see https://github.com/Maxim-Mazurok/google-api-typings-generator/issues/652 for details
+  '@types/gapi.client.drive-v3@0.0.5':
+    resolution: {integrity: sha512-yYBxiqMqJVBg4bns4Q28+f2XdJnd3tVA9dxQX1lXMVmzT2B+pZdyCi1u9HLwGveVlookSsAXuqfLfS9KO6MF6w==}
 
   '@types/gapi.client@1.0.8':
     resolution: {integrity: sha512-qJQUmmumbYym3Amax0S8CVzuSngcXsC1fJdwRS2zeW5lM63zXkw4wJFP+bG0jzgi0R6EsJKoHnGNVTDbOyG1ng==}
@@ -1022,10 +1018,6 @@ packages:
   '@types/node@24.13.2':
     resolution: {integrity: sha512-fRa09kZTgu8o71KFcDjUFuc7F+dEbZYZmkI0mg5YBTRs0yMKjYHsq/c0urDKeDb+D5qVgXOdFcuu+DZPKOITwA==}
 
-  '@types/pdfjs-dist@2.10.378':
-    resolution: {integrity: sha512-TRdIPqdsvKmPla44kVy4jv5Nt5vjMfVjbIEke1CRULIrwKNRC4lIiZvNYDJvbUMNCFPNIUcOKhXTyMJrX18IMA==}
-    deprecated: This is a stub types definition. pdfjs-dist provides its own type definitions, so you do not need this installed.
-
   '@types/prop-types@15.7.15':
     resolution: {integrity: sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==}
 
@@ -1034,8 +1026,8 @@ packages:
     peerDependencies:
       '@types/react': ^16.0.0
 
-  '@types/react-pdf@4.0.6':
-    resolution: {integrity: sha512-ZmtUA31L5AaF9PilB8cJ3PuGOHIiyWcHnCir7KOux1cDjfVH6VxiN/j7CcyX98U9hwlyN81bkqxeNWNuEc0a4w==}
+  '@types/react-pdf@5.7.4':
+    resolution: {integrity: sha512-Im/HY4QhkhYcG+FJoGCy0WoGvdgYcpm+89W1lK5K9KBEQCy1YqTxhmWey5UkdnIPymmEDyeVJXdK0lPjtcvMyA==}
 
   '@types/react-router-dom@5.3.3':
     resolution: {integrity: sha512-kpqnYK4wcdm5UaWI3fLcELopqLrHgLqNsdpHauzlQktfkHL3npOSwtj1Uz9oKBAzs7lFtVkV8j83voAz2D8fhw==}
@@ -5709,7 +5701,7 @@ snapshots:
     dependencies:
       '@maxim_mazurok/gapi.client.discovery-v1': 0.6.20200806
 
-  '@types/gapi.client.drive@3.0.15':
+  '@types/gapi.client.drive-v3@0.0.5':
     dependencies:
       '@maxim_mazurok/gapi.client.drive-v3': 0.2.20260602
 
@@ -5723,22 +5715,16 @@ snapshots:
     dependencies:
       undici-types: 7.18.2
 
-  '@types/pdfjs-dist@2.10.378':
-    dependencies:
-      pdfjs-dist: 2.12.313
-    transitivePeerDependencies:
-      - worker-loader
-
   '@types/prop-types@15.7.15': {}
 
   '@types/react-dom@16.9.25(@types/react@16.14.70)':
     dependencies:
       '@types/react': 16.14.70
 
-  '@types/react-pdf@4.0.6':
+  '@types/react-pdf@5.7.4':
     dependencies:
-      '@types/pdfjs-dist': 2.10.378
       '@types/react': 16.14.70
+      pdfjs-dist: 2.12.313
     transitivePeerDependencies:
       - worker-loader
 
