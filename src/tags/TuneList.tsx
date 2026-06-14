@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { atom, useRecoilState } from "recoil";
 import { useTuneList } from "../scripts/album_tunes";
 import { IndexedTunes } from "../scripts/search";
@@ -131,7 +131,7 @@ const ItemTune: React.FC<{ tune: Tune; saveScroll: () => {} }> = ({
   const [contextOpenFor, openContextMenu] = useRecoilState(ctxMenuR);
   const albumId = useCurrentAlbumId();
   const ctxmenuOpen = contextOpenFor === tune.id;
-  const history = useHistory();
+  const navigate = useNavigate();
   const ref = useRef<HTMLDivElement>();
 
   useEffect(() => {
@@ -165,7 +165,7 @@ const ItemTune: React.FC<{ tune: Tune; saveScroll: () => {} }> = ({
         className="tune"
         onClick={() => {
           saveScroll();
-          history.push(`/view?score=${tune.id}&album=${albumId}`);
+          navigate(`/view?score=${tune.id}&album=${albumId}`);
         }}
         onContextMenu={(e) => {
           e.preventDefault();

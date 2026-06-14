@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 
 export function useQueryParam(): [Map<string, string>, Error] {
   const { search } = useLocation();

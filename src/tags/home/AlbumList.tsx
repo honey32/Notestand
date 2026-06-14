@@ -5,7 +5,7 @@ import { DAO } from "../../scripts/dao/dao";
 import { run } from "../../scripts/util/lazy";
 import * as React from "react";
 import { useCurrentAlbumId } from "../../scripts/state";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 export const AlbumList: React.FC = () => {
   const [recentAlbums, setRecentAlbums] = useState<Album[]>([]);

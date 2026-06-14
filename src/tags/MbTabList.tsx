@@ -4,7 +4,7 @@ import { Cross } from "./icon/Icons";
 import { useGlobalEventListener } from "./utils";
 import { atom } from "recoil";
 import { useRecoilState } from "recoil";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useQueryParam } from "../scripts/state";
 import { useCloseScore } from "../scripts/scores";
 

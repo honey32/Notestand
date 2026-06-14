@@ -7,7 +7,7 @@ import {
 import { useCurrentScoreId, useCurrentAlbumId, useQueryParam } from "./state";
 import { useEffect } from "react";
 import { findByKey, pushSafelyToArray } from "./util/immut";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Tune } from "./tune";
 import { albumTuneListR } from "./album_tunes";
 import { DAO } from "./dao/dao";
@@ -55,7 +55,7 @@ export function useOpenScores() {
 export function useCloseScore() {
   const [scoresOpen, setScoresOpen] = useRecoilState(scoresOpenR);
   const [q] = useQueryParam();
-  const h = useHistory();
+  const navigate = useNavigate();
   return (id: string) => {
     const tuneIdx = scoresOpen.findIndex((t) => t.id === id);
     const arr = [...scoresOpen];
@@ -66,7 +66,7 @@ export function useCloseScore() {
       ? backUrl
       : `/view?score=${nextTune.id}` +
         (q.has("album") ? `&album=${q.get("album")}` : "");
-    h.push(url);
+    navigate(url);
     setScoresOpen(arr);
   };
 }
@@ -75,7 +75,7 @@ export function useNextScore() {
   const scoresOpen = useRecoilValue(scoresOpenR);
   const setMsg = useSetRecoilState(msgR);
   const [q] = useQueryParam();
-  const h = useHistory();
+  const navigate = useNavigate();
   return (id: string, ward: "forward" | "backward") => {
     const numScores = scoresOpen.length;
     if (numScores === 1) {
@@ -92,7 +92,7 @@ export function useNextScore() {
     const targetId = scoresOpen[targetIdx].id;
     const urlSuffix = q.has("album") ? `&album=${q.get("album")}` : "";
     const url = `/view?score=${targetId}` + urlSuffix;
-    h.push(url);
+    navigate(url);
     setMsg(scoresOpen[targetIdx].name);
     setTimeout(() => {
       setMsg("");

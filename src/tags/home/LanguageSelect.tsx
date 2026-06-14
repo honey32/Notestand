@@ -13,7 +13,12 @@ export const LanguageSelect: React.FC = () => {
   );
 };
 
-const Selection: React.FC<{ code: string }> = ({ code, children }) => {
+type SelectionProps = {
+  code: string;
+  children: React.ReactNode;
+};
+
+const Selection: React.FC<SelectionProps> = ({ code, children }) => {
   const [, current] = useLocale();
   const { setCurrentLocale } = useSetLocale();
   const active = current === code;
