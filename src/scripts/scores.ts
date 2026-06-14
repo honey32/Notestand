@@ -4,13 +4,13 @@ import { useEffect } from "react";
 import { findByKey, pushSafelyToArray } from "./util/immut";
 import { useNavigate } from "react-router";
 import { Tune } from "./tune";
-import { albumTuneListR } from "./album_tunes";
+import { albumTuneListAtom } from "./album_tunes";
 import { DAO } from "./dao/dao";
 import { run } from "./util/lazy";
 
-const scoresOpenR = atom<Tune[]>([]);
+const scoresOpenAtom = atom<Tune[]>([]);
 
-const msgR = atom("");
+const msgAtom = atom("");
 
 async function getTuneDirectly(albumId: string) {
   const name = await DAO.getEntityName(albumId);
@@ -18,10 +18,10 @@ async function getTuneDirectly(albumId: string) {
 }
 
 export function useOpenScores() {
-  const [scoresOpen, setScoresOpen] = useAtom(scoresOpenR);
+  const [scoresOpen, setScoresOpen] = useAtom(scoresOpenAtom);
   const s = useCurrentScoreId();
   const a = useCurrentAlbumId();
-  const tuneList = useAtomValue(albumTuneListR);
+  const tuneList = useAtomValue(albumTuneListAtom);
 
   useEffect(() => {
     setScoresOpen([]);
@@ -42,7 +42,7 @@ export function useOpenScores() {
 }
 
 export function useCloseScore() {
-  const [scoresOpen, setScoresOpen] = useAtom(scoresOpenR);
+  const [scoresOpen, setScoresOpen] = useAtom(scoresOpenAtom);
   const [q] = useQueryParam();
   const navigate = useNavigate();
   return (id: string) => {
@@ -61,8 +61,8 @@ export function useCloseScore() {
 }
 
 export function useNextScore() {
-  const scoresOpen = useAtomValue(scoresOpenR);
-  const setMsg = useSetAtom(msgR);
+  const scoresOpen = useAtomValue(scoresOpenAtom);
+  const setMsg = useSetAtom(msgAtom);
   const [q] = useQueryParam();
   const navigate = useNavigate();
   return (id: string, ward: "forward" | "backward") => {
@@ -90,5 +90,5 @@ export function useNextScore() {
 }
 
 export function usePopupMessage() {
-  return useAtomValue(msgR);
+  return useAtomValue(msgAtom);
 }

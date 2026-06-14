@@ -7,10 +7,10 @@ import { Link } from "react-router";
 import { useQueryParam } from "../scripts/state";
 import { useCloseScore } from "../scripts/scores";
 
-export const tabListOpenR = atom(false);
+export const tabListOpenAtom = atom(false);
 
 export const MbTabList: React.FC<{ scores: Tune[] }> = ({ scores }) => {
-  const [isTabListOpen, setTabListOpen] = useAtom(tabListOpenR);
+  const [isTabListOpen, setTabListOpen] = useAtom(tabListOpenAtom);
   useGlobalEventListener(
     () => document,
     "click",

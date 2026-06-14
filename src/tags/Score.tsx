@@ -12,7 +12,7 @@ import { useQueryParam } from "../scripts/state";
 import { useThrottle } from "../scripts/util/hooks";
 import { diff, getClientPos } from "../scripts/util/vec2";
 import { LoadingSpinner } from "./commons/LoadingSpinner";
-import { tabListOpenR } from "./MbTabList";
+import { tabListOpenAtom } from "./MbTabList";
 import { PdfDocument, useScoreLoader } from "./pdf/Document";
 
 function useWakeLock() {
@@ -90,7 +90,7 @@ const Swipeable: React.FC<SwipeableProps> = ({
 }) => {
   const [start, setStart] = useState<[number, number]>([0, 0]);
   const [lock, setLock] = useState(false);
-  const setOpen = useSetAtom(tabListOpenR);
+  const setOpen = useSetAtom(tabListOpenAtom);
   const openNextScore = useNextScore();
 
   const touchStart = (e: React.TouchEvent) => {

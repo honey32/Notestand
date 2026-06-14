@@ -3,10 +3,10 @@ import { atom, useAtom, useSetAtom } from "jotai";
 
 export type Theme = "blight" | "dark" | "sepia";
 
-const themeR = atom<Theme>("blight");
+const themeAtom = atom<Theme>("blight");
 
 export function useThemeInitialization() {
-  const [theme, setTheme] = useAtom(themeR);
+  const [theme, setTheme] = useAtom(themeAtom);
   useEffect(() => {
     setTheme((localStorage.getItem("ui-theme") as Theme) || "blight");
   }, []);
@@ -17,7 +17,7 @@ export function useThemeInitialization() {
 }
 
 export function useToggleTheme() {
-  const setValue = useSetAtom(themeR);
+  const setValue = useSetAtom(themeAtom);
   const next: Record<Theme, Theme> = {
     blight: "sepia",
     sepia: "dark",

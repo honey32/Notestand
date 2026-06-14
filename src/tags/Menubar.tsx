@@ -10,13 +10,13 @@ import { useToggleTheme } from "../scripts/theme";
 import { Tune } from "../scripts/tune";
 import { activateRipple } from "./commons/ripple";
 import { Cross } from "./icon/Icons";
-import { ctxMenuR } from "./TuneList";
+import { ctxMenuAtom } from "./TuneList";
 import { useGlobalEventListener } from "./utils";
 
-export const menuOpenR = atom(false);
+export const menuOpenAtom = atom(false);
 
 function useMenuOpenState(): [boolean, (b: boolean) => void, () => boolean] {
-  const [isMenuOpen, setMenuOpen] = useAtom(menuOpenR);
+  const [isMenuOpen, setMenuOpen] = useAtom(menuOpenAtom);
   const isMenuOpenDyn = useRef<boolean>();
   useEffect(() => {
     isMenuOpenDyn.current = isMenuOpen;
@@ -111,7 +111,7 @@ export const Ctxmenu: React.FC<{
   item: Album | Tune;
   shown: boolean;
 }> = ({ item, shown }) => {
-  const setContextMenu = useSetAtom(ctxMenuR);
+  const setContextMenu = useSetAtom(ctxMenuAtom);
   const [i18n] = useLocale();
   const onOpenScoreFile = (e: React.MouseEvent) => {
     DAO.openOriginal(item);

@@ -14,7 +14,7 @@ import { getScrollOriginElement } from "./utils";
 import { useScrollSave } from "../scripts/useSaveScroll";
 
 type TuneId = string;
-export const ctxMenuR = atom<string | null>(null);
+export const ctxMenuAtom = atom<string | null>(null);
 
 type AppState = "score" | "album" | "else";
 
@@ -124,7 +124,7 @@ const ItemTune: React.FC<{ tune: Tune; saveScroll: () => {} }> = ({
   tune,
   saveScroll,
 }) => {
-  const [contextOpenFor, openContextMenu] = useAtom(ctxMenuR);
+  const [contextOpenFor, openContextMenu] = useAtom(ctxMenuAtom);
   const albumId = useCurrentAlbumId();
   const ctxmenuOpen = contextOpenFor === tune.id;
   const navigate = useNavigate();

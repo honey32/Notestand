@@ -22,10 +22,10 @@ let account: string = "";
 
 const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive";
 
-const account_r = atom("");
+const accountAtom = atom("");
 
 export function useAccount() {
-  const [name, setName] = useAtom(account_r);
+  const [name, setName] = useAtom(accountAtom);
   const signIn = async () => {
     const displayName = await GDrive.signIn();
     setName(displayName);

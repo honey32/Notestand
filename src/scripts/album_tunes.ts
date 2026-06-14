@@ -5,11 +5,11 @@ import { IndexedTunes, getAlbumKanjiHint } from "./search";
 import { run } from "./util/lazy";
 import { DAO } from "./dao/dao";
 
-export const albumTuneListR = atom<IndexedTunes>(IndexedTunes.Nullish());
+export const albumTuneListAtom = atom<IndexedTunes>(IndexedTunes.Nullish());
 
 export function useTuneList() {
   const currentAlbumId = useCurrentAlbumId();
-  const [tunes, setTunes] = useAtom(albumTuneListR);
+  const [tunes, setTunes] = useAtom(albumTuneListAtom);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     if (!currentAlbumId) {

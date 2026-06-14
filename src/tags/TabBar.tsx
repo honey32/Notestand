@@ -9,14 +9,14 @@ import {
 } from "../scripts/state";
 import { Tune } from "../scripts/tune";
 import { Arrow, Cross, Hanburger, Tabs } from "./icon/Icons";
-import { MbTabList, tabListOpenR as mbTabListOpenR } from "./MbTabList";
-import { Menubar, menuOpenR } from "./Menubar";
+import { MbTabList, tabListOpenAtom as mbTabListOpenAtom } from "./MbTabList";
+import { Menubar, menuOpenAtom } from "./Menubar";
 
 export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
-  const setTabListOpen = useSetAtom(mbTabListOpenR);
+  const setTabListOpen = useSetAtom(mbTabListOpenAtom);
   const scoresOpen = useOpenScores();
   const currentScoreId = useCurrentScoreId();
-  const openMenu = useSetAtom(menuOpenR);
+  const openMenu = useSetAtom(menuOpenAtom);
 
   function onTabListOpen(e: React.MouseEvent<HTMLDivElement>) {
     // activateRipple(e.currentTarget, () => {
