@@ -1,9 +1,4 @@
-import {
-  atom,
-  useRecoilState,
-  useRecoilValue,
-  useSetRecoilState,
-} from "recoil";
+import { atom, useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useCurrentScoreId, useCurrentAlbumId, useQueryParam } from "./state";
 import { useEffect } from "react";
 import { findByKey, pushSafelyToArray } from "./util/immut";
@@ -13,15 +8,9 @@ import { albumTuneListR } from "./album_tunes";
 import { DAO } from "./dao/dao";
 import { run } from "./util/lazy";
 
-const scoresOpenR = atom<Tune[]>({
-  key: "scores/open",
-  default: [],
-});
+const scoresOpenR = atom<Tune[]>([]);
 
-const msgR = atom<string>({
-  key: "message",
-  default: "",
-});
+const msgR = atom("");
 
 async function getTuneDirectly(albumId: string) {
   const name = await DAO.getEntityName(albumId);
@@ -29,10 +18,10 @@ async function getTuneDirectly(albumId: string) {
 }
 
 export function useOpenScores() {
-  const [scoresOpen, setScoresOpen] = useRecoilState(scoresOpenR);
+  const [scoresOpen, setScoresOpen] = useAtom(scoresOpenR);
   const s = useCurrentScoreId();
   const a = useCurrentAlbumId();
-  const tuneList = useRecoilValue(albumTuneListR);
+  const tuneList = useAtomValue(albumTuneListR);
 
   useEffect(() => {
     setScoresOpen([]);
@@ -53,7 +42,7 @@ export function useOpenScores() {
 }
 
 export function useCloseScore() {
-  const [scoresOpen, setScoresOpen] = useRecoilState(scoresOpenR);
+  const [scoresOpen, setScoresOpen] = useAtom(scoresOpenR);
   const [q] = useQueryParam();
   const navigate = useNavigate();
   return (id: string) => {
@@ -72,8 +61,8 @@ export function useCloseScore() {
 }
 
 export function useNextScore() {
-  const scoresOpen = useRecoilValue(scoresOpenR);
-  const setMsg = useSetRecoilState(msgR);
+  const scoresOpen = useAtomValue(scoresOpenR);
+  const setMsg = useSetAtom(msgR);
   const [q] = useQueryParam();
   const navigate = useNavigate();
   return (id: string, ward: "forward" | "backward") => {
@@ -101,5 +90,5 @@ export function useNextScore() {
 }
 
 export function usePopupMessage() {
-  return useRecoilValue(msgR);
+  return useAtomValue(msgR);
 }

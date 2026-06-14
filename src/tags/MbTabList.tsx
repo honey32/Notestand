@@ -2,19 +2,15 @@ import * as React from "react";
 import { Tune } from "../scripts/tune";
 import { Cross } from "./icon/Icons";
 import { useGlobalEventListener } from "./utils";
-import { atom } from "recoil";
-import { useRecoilState } from "recoil";
+import { atom, useAtom } from "jotai";
 import { Link } from "react-router";
 import { useQueryParam } from "../scripts/state";
 import { useCloseScore } from "../scripts/scores";
 
-export const tabListOpenR = atom<boolean>({
-  key: "mobile_tablist_open",
-  default: false,
-});
+export const tabListOpenR = atom(false);
 
 export const MbTabList: React.FC<{ scores: Tune[] }> = ({ scores }) => {
-  const [isTabListOpen, setTabListOpen] = useRecoilState(tabListOpenR);
+  const [isTabListOpen, setTabListOpen] = useAtom(tabListOpenR);
   useGlobalEventListener(
     () => document,
     "click",

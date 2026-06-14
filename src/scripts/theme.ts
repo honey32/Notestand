@@ -1,16 +1,12 @@
-import React from "react";
 import { useEffect } from "react";
-import { atom, useRecoilState, useSetRecoilState } from "recoil";
+import { atom, useAtom, useSetAtom } from "jotai";
 
 export type Theme = "blight" | "dark" | "sepia";
 
-const themeR = atom<Theme>({
-  key: "ui_theme",
-  default: "blight",
-});
+const themeR = atom<Theme>("blight");
 
 export function useThemeInitialization() {
-  const [theme, setTheme] = useRecoilState(themeR);
+  const [theme, setTheme] = useAtom(themeR);
   useEffect(() => {
     setTheme((localStorage.getItem("ui-theme") as Theme) || "blight");
   }, []);
@@ -21,7 +17,7 @@ export function useThemeInitialization() {
 }
 
 export function useToggleTheme() {
-  const setValue = useSetRecoilState(themeR);
+  const setValue = useSetAtom(themeR);
   const next: Record<Theme, Theme> = {
     blight: "sepia",
     sepia: "dark",
@@ -31,12 +27,3 @@ export function useToggleTheme() {
     setValue((cur) => next[cur]);
   };
 }
-
-// export const theme = new BaseProperty<Theme>(
-// (localStorage.getItem("ui-theme") as Theme) || "blight"
-// );
-
-// theme.addEventListener((newValue) => {
-//   document.body.dataset.uitheme = newValue;
-//   localStorage.setItem("ui-theme", newValue);
-// });

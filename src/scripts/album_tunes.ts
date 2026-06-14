@@ -1,18 +1,15 @@
 import { useCurrentAlbumId } from "./state";
-import { useRecoilState, atom } from "recoil";
+import { atom, useAtom } from "jotai";
 import { useState, useEffect } from "react";
 import { IndexedTunes, getAlbumKanjiHint } from "./search";
 import { run } from "./util/lazy";
 import { DAO } from "./dao/dao";
 
-export const albumTuneListR = atom<IndexedTunes>({
-  key: "albumTuneList",
-  default: IndexedTunes.Nullish(),
-});
+export const albumTuneListR = atom<IndexedTunes>(IndexedTunes.Nullish());
 
 export function useTuneList() {
   const currentAlbumId = useCurrentAlbumId();
-  const [tunes, setTunes] = useRecoilState<IndexedTunes>(albumTuneListR);
+  const [tunes, setTunes] = useAtom(albumTuneListR);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     if (!currentAlbumId) {

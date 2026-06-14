@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { atom, useRecoilState } from "recoil";
+import { atom, useAtom } from "jotai";
 import { useTuneList } from "../scripts/album_tunes";
 import { IndexedTunes } from "../scripts/search";
 import { useCurrentAlbumId, useQueryParam } from "../scripts/state";
@@ -10,15 +10,11 @@ import { LoadingSpinner } from "./commons/LoadingSpinner";
 import { activateRipple } from "./commons/ripple";
 import { SignInButton } from "./home/AccountInfo";
 import { Ctxmenu } from "./Menubar";
-import { useRecoilValue } from "recoil";
 import { getScrollOriginElement } from "./utils";
 import { useScrollSave } from "../scripts/useSaveScroll";
 
 type TuneId = string;
-export const ctxMenuR = atom<string>({
-  default: null,
-  key: "ctxmenuOpenTune",
-});
+export const ctxMenuR = atom<string | null>(null);
 
 type AppState = "score" | "album" | "else";
 
@@ -128,7 +124,7 @@ const ItemTune: React.FC<{ tune: Tune; saveScroll: () => {} }> = ({
   tune,
   saveScroll,
 }) => {
-  const [contextOpenFor, openContextMenu] = useRecoilState(ctxMenuR);
+  const [contextOpenFor, openContextMenu] = useAtom(ctxMenuR);
   const albumId = useCurrentAlbumId();
   const ctxmenuOpen = contextOpenFor === tune.id;
   const navigate = useNavigate();

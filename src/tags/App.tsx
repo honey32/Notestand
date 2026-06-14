@@ -11,7 +11,6 @@ import {
   useParams,
 } from "react-router";
 import { MainView } from "./MainView";
-import { RecoilRoot } from "recoil";
 import { useThemeInitialization } from "../scripts/theme";
 
 type ContextWrapProps = {
@@ -19,11 +18,7 @@ type ContextWrapProps = {
 };
 
 const ContextWrap: React.FC<ContextWrapProps> = ({ children }) => {
-  return (
-    <RecoilRoot>
-      <LocaleContextProvider>{children}</LocaleContextProvider>
-    </RecoilRoot>
-  );
+  return <LocaleContextProvider>{children}</LocaleContextProvider>;
 };
 
 function AlbumRedirect() {

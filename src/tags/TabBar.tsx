@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "react-router";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 import { useCloseScore, useOpenScores } from "../scripts/scores";
 import {
   useCurrentAlbumId,
@@ -13,10 +13,10 @@ import { MbTabList, tabListOpenR as mbTabListOpenR } from "./MbTabList";
 import { Menubar, menuOpenR } from "./Menubar";
 
 export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
-  const setTabListOpen = useSetRecoilState(mbTabListOpenR);
+  const setTabListOpen = useSetAtom(mbTabListOpenR);
   const scoresOpen = useOpenScores();
   const currentScoreId = useCurrentScoreId();
-  const openMenu = useSetRecoilState(menuOpenR);
+  const openMenu = useSetAtom(menuOpenR);
 
   function onTabListOpen(e: React.MouseEvent<HTMLDivElement>) {
     // activateRipple(e.currentTarget, () => {

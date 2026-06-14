@@ -2,7 +2,7 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 import {
   useNextScore,
   useOpenScores,
@@ -90,7 +90,7 @@ const Swipeable: React.FC<SwipeableProps> = ({
 }) => {
   const [start, setStart] = useState<[number, number]>([0, 0]);
   const [lock, setLock] = useState(false);
-  const setOpen = useSetRecoilState(tabListOpenR);
+  const setOpen = useSetAtom(tabListOpenR);
   const openNextScore = useNextScore();
 
   const touchStart = (e: React.TouchEvent) => {

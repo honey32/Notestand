@@ -3,7 +3,7 @@
 /// <reference path="./gapi-client-gis.d.ts" />
 
 import { wait, run, waitLowPriority } from "../util/lazy";
-import { useRecoilState, atom } from "recoil";
+import { atom, useAtom } from "jotai";
 
 export interface GDriveFile {
   name: string;
@@ -22,13 +22,10 @@ let account: string = "";
 
 const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive";
 
-const account_r = atom<string>({
-  key: "google_account_name",
-  default: "",
-});
+const account_r = atom("");
 
 export function useAccount() {
-  const [name, setName] = useRecoilState(account_r);
+  const [name, setName] = useAtom(account_r);
   const signIn = async () => {
     const displayName = await GDrive.signIn();
     setName(displayName);

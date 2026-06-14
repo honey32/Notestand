@@ -1,11 +1,6 @@
 import * as React from "react";
 import { useCallback, useEffect, useRef } from "react";
-import {
-  atom,
-  useRecoilState,
-  useRecoilValueLoadable,
-  useSetRecoilState,
-} from "recoil";
+import { atom, useAtom, useSetAtom } from "jotai";
 import { Album } from "../scripts/album";
 import { DAO } from "../scripts/dao/dao";
 import { useLocale } from "../scripts/i18n";
@@ -18,13 +13,10 @@ import { Cross } from "./icon/Icons";
 import { ctxMenuR } from "./TuneList";
 import { useGlobalEventListener } from "./utils";
 
-export const menuOpenR = atom({
-  key: "menu-open",
-  default: false,
-});
+export const menuOpenR = atom(false);
 
 function useMenuOpenState(): [boolean, (b: boolean) => void, () => boolean] {
-  const [isMenuOpen, setMenuOpen] = useRecoilState(menuOpenR);
+  const [isMenuOpen, setMenuOpen] = useAtom(menuOpenR);
   const isMenuOpenDyn = useRef<boolean>();
   useEffect(() => {
     isMenuOpenDyn.current = isMenuOpen;
@@ -119,7 +111,7 @@ export const Ctxmenu: React.FC<{
   item: Album | Tune;
   shown: boolean;
 }> = ({ item, shown }) => {
-  const setContextMenu = useSetRecoilState(ctxMenuR);
+  const setContextMenu = useSetAtom(ctxMenuR);
   const [i18n] = useLocale();
   const onOpenScoreFile = (e: React.MouseEvent) => {
     DAO.openOriginal(item);
