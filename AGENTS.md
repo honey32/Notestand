@@ -10,7 +10,9 @@
 
 #### Node.js のバージョン
 
-`.node-version` に従う（現在 `24.x`）。このバージョンでは TypeScript をトランスパイルせずそのまま実行できる。
+`package.json` の `devEngines.runtime` に従う（現在 Node **^24.13.0**）。pnpm が要件を満たさない場合は `onFail: "download"` により自動取得する。
+
+このバージョンでは TypeScript をトランスパイルせずそのまま実行できる。
 
 - [Running TypeScript Natively](https://nodejs.org/learn/typescript/run-natively) より、**v22.18.0 以降**かつ erasable な構文のみの場合、`node` に追加フラグは不要
 - **`--experimental-strip-types` は付けない**（旧バージョン向けのフラグ。本環境では不要）
