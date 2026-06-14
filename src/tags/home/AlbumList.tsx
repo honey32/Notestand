@@ -18,11 +18,7 @@ export const AlbumList: React.FC = () => {
   return (
     <div id="container_albums">
       {recentAlbums.map((album) => [
-        <Link
-          to="/view?album=0BzegRJ-j8XE4VFZiNUpMS2NrMlU"
-          className="album"
-          key={album.id}
-        >
+        <Link to={`/view?album=${album.id}`} className="album" key={album.id}>
           <div className="tab_album_name">{album.name}</div>
         </Link>,
       ])}
