@@ -1,0 +1,27 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [".env", ".env.development", ".env.production"],
+  "tasks": {
+    "build": {
+      "outputs": ["public/app/**"],
+      "env": ["GD_API_KEY", "GD_CLIENT_ID"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "env": ["GD_API_KEY", "GD_CLIENT_ID"]
+    },
+    "deploy": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "env": ["GD_API_KEY", "GD_CLIENT_ID"]
+    },
+    "lint": {
+      "dependsOn": ["lint:tsc"]
+    },
+    "lint:tsc": {},
+    "fix": {
+      "cache": false
+    }
+  }
+}

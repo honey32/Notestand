@@ -1,31 +1,21 @@
 {
-  "name": "notestand_desktop",
+  "name": "notestand_monorepo",
   "version": "0.0.0",
-  "description": "",
+  "private": true,
+  "description": "Notestand monorepo",
   "scripts": {
-    "dev": "pnpm run clean-and-copy && concurrently -k \"pnpm:serve\" \"pnpm:watch\"",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "deploy": "pnpm run build-nocache && firebase deploy",
-    "serve": "firebase serve",
-    "watch": "parcel watch index.html --no-hmr --dist-dir public/app --public-url /app",
-    "build-nocache": "pnpm run clean-and-copy && pnpm run build-nocache:parcel",
-    "build-nocache:parcel": "parcel build index.html --dist-dir public/app --public-url /app --no-cache",
-    "clean-and-copy": "pnpm run clean && pnpm run copy",
-    "clean": "node scripts/clean.mts",
-    "copy": "pnpm run \"/^copy:/\"",
-    "copy:cmaps": "node scripts/copy-cmaps.mts",
-    "format": "pnpm run fix:prettier",
-    "lint": "pnpm run \"/^lint:/\"",
-    "fix": "pnpm run --sequential \"/^fix:/\"",
-    "lint:tsc": "tsc -b --noEmit",
+    "web#dev": "turbo run @repo/web-app#dev",
+    "web#build": "turbo run @repo/web-app#build",
+    "web#deploy": "turbo run @repo/web-app#deploy",
+    "test": "turbo run test",
+    "lint": "turbo run lint && pnpm run lint:prettier",
+    "fix": "turbo run fix && pnpm run fix:prettier",
     "lint:prettier": "prettier --check .",
-    "fix:prettier": "pnpm run lint:prettier --write"
+    "fix:prettier": "prettier --check . --write",
+    "format": "pnpm run fix:prettier"
   },
   "author": "Mitsu Takeuchi",
   "license": "UNLICENSED",
-  "browserslist": [
-    "> 5%"
-  ],
   "packageManager": "pnpm@10.34.1",
   "devEngines": {
     "runtime": {
@@ -34,37 +24,8 @@
       "onFail": "download"
     }
   },
-  "dependencies": {
-    "@parcel/service-worker": "^2.12.0",
-    "babel-polyfill": "^6.26.0",
-    "dexie": "^2.0.4",
-    "jotai": "^2.20.1",
-    "pdfjs-dist": "2.12.313",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-pdf": "^5.5.0",
-    "react-router": "^7.17.0"
-  },
   "devDependencies": {
-    "@parcel/packager-raw-url": "^2.12.0",
-    "@parcel/transformer-sass": "^2.12.0",
-    "@parcel/transformer-webmanifest": "^2.12.0",
-    "@tsconfig/create-react-app": "^2.0.11",
-    "@tsconfig/node-ts": "^23.6.4",
-    "@tsconfig/node24": "^24.0.4",
-    "@types/gapi.client": "^1.0.5",
-    "@types/gapi.client.drive-v3": "^0.0.5",
-    "@types/node": "^24.13.2",
-    "@types/react": "^18.3.20",
-    "@types/react-dom": "^18.3.6",
-    "@types/react-pdf": "^5.7.4",
-    "buffer": "^6.0.3",
-    "concurrently": "^9.2.1",
-    "firebase-tools": "^15.18.0",
-    "parcel": "^2.12.0",
     "prettier": "^2.0.5",
-    "process": "^0.11.10",
-    "sass": "^1.100.0",
-    "typescript": "^6.0.3"
+    "turbo": "^2.8.12"
   }
 }

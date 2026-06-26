@@ -10,7 +10,7 @@ import { useToggleTheme } from "../scripts/theme";
 import { Tune } from "../scripts/tune";
 import { activateRipple } from "./commons/ripple";
 import { Cross } from "./icon/Icons";
-import { ctxMenuAtom } from "./TuneList";
+import { ctxMenuAtom } from "./ctxMenuAtom";
 import { useGlobalEventListener } from "./utils";
 
 export const menuOpenAtom = atom(false);
@@ -120,7 +120,7 @@ export const Ctxmenu: React.FC<{
     });
   };
   const onCloseCtxMenu = (e) => {
-    setContextMenu("");
+    setContextMenu(null);
   };
   return (
     <div className="ctxmenu_wrap">

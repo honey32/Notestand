@@ -1,0 +1,16 @@
+{
+  "folders": [
+    {
+      "name": "Notestand_Web/ROOT",
+      "path": ".."
+    },
+    {
+      "name": "apps/Web",
+      "path": "../apps/web"
+    }
+  ],
+  "settings": {
+    "deno.enable": false,
+    "typescript.preferences.importModuleSpecifier": "non-relative"
+  }
+}

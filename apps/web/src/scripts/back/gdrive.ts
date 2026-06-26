@@ -76,8 +76,13 @@ class GDriveHandler {
       return;
     }
     try {
+      const apiKey = process.env.GD_API_KEY;
+      if (!apiKey) {
+        console.error("GD_API_KEY is not set");
+        return;
+      }
       await gapi.client.init({
-        apiKey: process.env.GD_API_KEY,
+        apiKey,
         discoveryDocs: [
           "https://www.googleapis.com/discovery/v1/apis/drive/v3/rest",
         ],

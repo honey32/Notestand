@@ -1,0 +1,4 @@
+node_modules
+.turbo
+.parcel-cache
+apps/web/public/app

@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { atom, useAtom } from "jotai";
+import { useAtom } from "jotai";
 import { useTuneList } from "../scripts/album_tunes";
 import { IndexedTunes } from "../scripts/search";
 import { useCurrentAlbumId, useQueryParam } from "../scripts/state";
@@ -12,9 +12,7 @@ import { SignInButton } from "./home/AccountInfo";
 import { Ctxmenu } from "./Menubar";
 import { getScrollOriginElement } from "./utils";
 import { useScrollSave } from "../scripts/useSaveScroll";
-
-type TuneId = string;
-export const ctxMenuAtom = atom<string | null>(null);
+import { ctxMenuAtom } from "./ctxMenuAtom";
 
 type AppState = "score" | "album" | "else";
 
@@ -120,7 +118,7 @@ const RenderListItems: React.FC<{ tunesIndexed: IndexedTunes; saveScroll }> = ({
   );
 };
 
-const ItemTune: React.FC<{ tune: Tune; saveScroll: () => {} }> = ({
+const ItemTune: React.FC<{ tune: Tune; saveScroll: () => void }> = ({
   tune,
   saveScroll,
 }) => {

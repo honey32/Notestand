@@ -2,6 +2,7 @@ node_modules
 .rpt2_cache
 .cache
 .parcel-cache
+.turbo
 tsconfig.tsbuildinfo
 
 .env
@@ -11,5 +12,5 @@ firebase-debug.log
 .firebase
 
 # TODO: これはやめよう…
-public/app
-public/carlo
+apps/web/public/app
+apps/web/public/carlo
