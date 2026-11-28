@@ -1,8 +1,8 @@
-import { DAO_Main, DAO } from "./dao";
-import { Tune } from "../tune";
-import { GDrive, GDriveFile } from "../back/gdrive";
-import { persistant } from "../back/persistent";
-import { safeExec } from "../util/regex";
+import { DAO_Main, DAO } from './dao';
+import { Tune } from '../tune';
+import { GDrive, GDriveFile } from '../back/gdrive';
+import { persistant } from '../back/persistent';
+import { safeExec } from '../util/regex';
 
 class _DAO_WEB implements DAO_Main {
   async getKanjiHintNotation(albumId: string): Promise<string> {
@@ -11,7 +11,7 @@ class _DAO_WEB implements DAO_Main {
     );
 
     if (!notestand) {
-      return "";
+      return '';
     }
 
     const kanjihintFile = await GDrive.findOneFile(
@@ -19,7 +19,7 @@ class _DAO_WEB implements DAO_Main {
     );
 
     if (!kanjihintFile) {
-      return "";
+      return '';
     }
 
     return await GDrive.getContent(kanjihintFile.id);
@@ -38,11 +38,11 @@ class _DAO_WEB implements DAO_Main {
   }
 
   getTuneContent(tuneId: string): Promise<Uint8Array> {
-    return GDrive.getContent(tuneId, "typed-array");
+    return GDrive.getContent(tuneId, 'typed-array');
   }
 
   async openOriginal(item: { id: string }): Promise<void> {
-    window.open(`https://drive.google.com/open?id=${item.id}`, "_blank");
+    window.open(`https://drive.google.com/open?id=${item.id}`, '_blank');
   }
 }
 

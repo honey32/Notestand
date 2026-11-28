@@ -1,7 +1,7 @@
-import { h } from "maquette/dist/h";
+import { h } from 'maquette/dist/h';
 
 export function NendAd() {
-  return h("div#nend_ad_wrapper", { afterCreate });
+  return h('div#nend_ad_wrapper', { afterCreate });
 }
 
 function afterCreate(elem: HTMLElement) {

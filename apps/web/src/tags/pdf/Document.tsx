@@ -1,15 +1,15 @@
-import * as React from "react";
-import { useEffect, useState } from "react";
-import { Document, Page, pdfjs } from "react-pdf";
-import { DAO } from "../../scripts/dao/dao";
-import { run } from "../../scripts/util/lazy";
+import * as React from 'react';
+import { useEffect, useState } from 'react';
+import { Document, Page, pdfjs } from 'react-pdf';
+import { DAO } from '../../scripts/dao/dao';
+import { run } from '../../scripts/util/lazy';
 
 const workerSrc = new URL(
-  "npm:pdfjs-dist/build/pdf.worker.js",
+  'npm:pdfjs-dist/build/pdf.worker.js',
   import.meta.url
 );
 
-if (typeof window !== "undefined" && "Worker" in window) {
+if (typeof window !== 'undefined' && 'Worker' in window) {
   pdfjs.GlobalWorkerOptions.workerPort = new Worker(workerSrc);
   pdfjs.GlobalWorkerOptions.workerSrc = workerSrc.toString();
 }
@@ -21,7 +21,7 @@ interface DocProps {
 }
 export const PdfDocument: React.FC<DocProps> = React.memo(
   ({ pages, file, onLoadSuccess }) => {
-    console.log("rerender");
+    console.log('rerender');
     return (
       <Document {...{ file, onLoadSuccess }} renderMode="svg">
         {pages.map((i) => (
@@ -37,7 +37,7 @@ const PageStyled: React.FC<{ pageNumber: number }> = (props) => {
     for (const e of document.querySelectorAll(
       'svg[preserveAspectRatio="none"]'
     )) {
-      e.removeAttribute("preserveAspectRatio");
+      e.removeAttribute('preserveAspectRatio');
     }
   };
   return <Page {...props} onRenderSuccess={setPreserveAspRatio} />;
@@ -68,7 +68,7 @@ function useLoadingState(tuneId: string) {
   const [numPages, setNumPages] = useState(0);
   const [completed, setCompleted] = useState(false);
 
-  const _onLoadSuccess: DocProps["onLoadSuccess"] = ({ numPages }) => {
+  const _onLoadSuccess: DocProps['onLoadSuccess'] = ({ numPages }) => {
     setCompleted(true);
     setNumPages(numPages);
   };

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
 export function flatmap<V, R>(
   array: V[],
@@ -24,7 +24,7 @@ export function _if<V>(cond: boolean | any, v: V): V[] {
 export function getScrollOriginElement() {
   if (navigator.userAgent.toLowerCase().match(/webkit|msie 5/)) {
     // Webkit系（Safari, Chrome, iOS）判定
-    if (navigator.userAgent.indexOf("Chrome") != -1) {
+    if (navigator.userAgent.indexOf('Chrome') != -1) {
       // Chromeはhtml要素
       return document.documentElement;
     } else {

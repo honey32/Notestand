@@ -1,7 +1,7 @@
-import * as React from "react";
-import { createRoot } from "react-dom/client";
-import Home from "./home/Home";
-import { LocaleContextProvider } from "../scripts/i18n";
+import * as React from 'react';
+import { createRoot } from 'react-dom/client';
+import Home from './home/Home';
+import { LocaleContextProvider } from '../scripts/i18n';
 import {
   BrowserRouter,
   Link,
@@ -9,9 +9,9 @@ import {
   Route,
   Routes,
   useParams,
-} from "react-router";
-import { MainView } from "./MainView";
-import { useThemeInitialization } from "../scripts/theme";
+} from 'react-router';
+import { MainView } from './MainView';
+import { useThemeInitialization } from '../scripts/theme';
 
 type ContextWrapProps = {
   children: React.ReactNode;
@@ -64,7 +64,7 @@ const App: React.FC = () => {
   );
 };
 
-const root = document.getElementById("app_root");
+const root = document.getElementById('app_root');
 if (root) {
   createRoot(root).render(<App />);
 }

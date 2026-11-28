@@ -1,4 +1,4 @@
-@use "../commons/commons";
+@use '../commons/commons';
 
 @mixin tabbar-pc {
   @media screen and (min-width: 40rem) {

@@ -1,6 +1,6 @@
-import { Album } from "../album";
+import { Album } from '../album';
 const Dexie: new (s: string) => { version(i: number): any } =
-  require("dexie").default.Dexie;
+  require('dexie').default.Dexie;
 
 interface IAlbum {
   id: string;
@@ -10,9 +10,9 @@ interface IAlbum {
 class MyDB extends Dexie {
   albums: any; // Dexie.Table<IAlbum, string>
   constructor() {
-    super("Notestand");
+    super('Notestand');
     this.version(1).stores({
-      albums: "id, name",
+      albums: 'id, name',
     });
   }
 }

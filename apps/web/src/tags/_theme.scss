@@ -1,11 +1,11 @@
 @mixin on-sepia-theme {
-  body[data-uitheme="sepia"] & {
+  body[data-uitheme='sepia'] & {
     @content;
   }
 }
 
 @mixin on-dark-theme {
-  body[data-uitheme="dark"] & {
+  body[data-uitheme='dark'] & {
     @content;
   }
 }

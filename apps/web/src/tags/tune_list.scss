@@ -1,6 +1,6 @@
-@use "theme";
-@use "commons/commons";
-@use "tabbar/tabbar";
+@use 'theme';
+@use 'commons/commons';
+@use 'tabbar/tabbar';
 
 body {
   @include commons.thin-scroll-bar;

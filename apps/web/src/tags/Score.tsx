@@ -1,36 +1,36 @@
 /// <reference path="../scripts/wakelock.d.ts"/>
-import * as React from "react";
-import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router";
-import { useSetAtom } from "jotai";
+import * as React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
+import { useSetAtom } from 'jotai';
 import {
   useNextScore,
   useOpenScores,
   usePopupMessage,
-} from "../scripts/scores";
-import { useQueryParam } from "../scripts/state";
-import { useThrottle } from "../scripts/util/hooks";
-import { diff, getClientPos } from "../scripts/util/vec2";
-import { LoadingSpinner } from "./commons/LoadingSpinner";
-import { tabListOpenAtom } from "./MbTabList";
-import { PdfDocument, useScoreLoader } from "./pdf/Document";
+} from '../scripts/scores';
+import { useQueryParam } from '../scripts/state';
+import { useThrottle } from '../scripts/util/hooks';
+import { diff, getClientPos } from '../scripts/util/vec2';
+import { LoadingSpinner } from './commons/LoadingSpinner';
+import { tabListOpenAtom } from './MbTabList';
+import { PdfDocument, useScoreLoader } from './pdf/Document';
 
 function useWakeLock() {
   const lockRef = useRef<WakeLockSentinel>();
   const { search } = useLocation();
   const [q] = useQueryParam();
   useEffect(() => {
-    const score = q.get("score");
+    const score = q.get('score');
     if (score && !lockRef.current) {
-      if ("wakeLock" in window.navigator) {
-        navigator.wakeLock.request("screen").then((wl) => {
-          console.log("locked");
+      if ('wakeLock' in window.navigator) {
+        navigator.wakeLock.request('screen').then((wl) => {
+          console.log('locked');
           lockRef.current = wl;
         });
       }
     }
     if (!score && lockRef.current) {
-      console.log("unlocked");
+      console.log('unlocked');
       lockRef.current.release();
       lockRef.current = undefined;
     }
@@ -42,10 +42,10 @@ export const Scores: React.FC = () => {
   const msg = usePopupMessage();
   const [q] = useQueryParam();
   const scores = useOpenScores();
-  const isScoreShown = (id: string) => q.get("score") === id;
+  const isScoreShown = (id: string) => q.get('score') === id;
 
   return (
-    <div id="scores_container" hidden={!q.has("score")}>
+    <div id="scores_container" hidden={!q.has('score')}>
       {scores.map((tune) => (
         <Score key={tune.id} tuneId={tune.id} shown={isScoreShown(tune.id)} />
       ))}
@@ -105,11 +105,11 @@ const Swipeable: React.FC<SwipeableProps> = ({
     const [dx, dy] = diff(getClientPos(e.touches[0]), start);
     const nearVertical = Math.abs(dx / (dy + 0.01)) < 1.0;
 
-    let ward: "backward" | "forward";
+    let ward: 'backward' | 'forward';
     if (dy > 40 && nearVertical) {
-      ward = "backward";
+      ward = 'backward';
     } else if (dy < -40 && nearVertical) {
-      ward = "forward";
+      ward = 'forward';
     } else {
       return;
     }

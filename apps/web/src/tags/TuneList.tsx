@@ -1,20 +1,20 @@
-import * as React from "react";
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router";
-import { useAtom } from "jotai";
-import { useTuneList } from "../scripts/album_tunes";
-import { IndexedTunes } from "../scripts/search";
-import { useCurrentAlbumId, useQueryParam } from "../scripts/state";
-import { Tune } from "../scripts/tune";
-import { LoadingSpinner } from "./commons/LoadingSpinner";
-import { activateRipple } from "./commons/ripple";
-import { SignInButton } from "./home/AccountInfo";
-import { Ctxmenu } from "./Menubar";
-import { getScrollOriginElement } from "./utils";
-import { useScrollSave } from "../scripts/useSaveScroll";
-import { ctxMenuAtom } from "./ctxMenuAtom";
+import * as React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { useAtom } from 'jotai';
+import { useTuneList } from '../scripts/album_tunes';
+import { IndexedTunes } from '../scripts/search';
+import { useCurrentAlbumId, useQueryParam } from '../scripts/state';
+import { Tune } from '../scripts/tune';
+import { LoadingSpinner } from './commons/LoadingSpinner';
+import { activateRipple } from './commons/ripple';
+import { SignInButton } from './home/AccountInfo';
+import { Ctxmenu } from './Menubar';
+import { getScrollOriginElement } from './utils';
+import { useScrollSave } from '../scripts/useSaveScroll';
+import { ctxMenuAtom } from './ctxMenuAtom';
 
-type AppState = "score" | "album" | "else";
+type AppState = 'score' | 'album' | 'else';
 
 const useTwin = <T extends unknown>(initial: [T, T]) => {
   const [[last, current], setTwin] = useState(initial);
@@ -28,24 +28,24 @@ const useTwin = <T extends unknown>(initial: [T, T]) => {
 
 const useTuneListScrollSave = () => {
   const [q] = useQueryParam();
-  const [last, current, update] = useTwin<AppState>(["else", "else"]);
+  const [last, current, update] = useTwin<AppState>(['else', 'else']);
 
   React.useEffect(() => {
-    if (q.has("score")) {
-      update("score");
-    } else if (q.has("album")) {
-      update("album");
+    if (q.has('score')) {
+      update('score');
+    } else if (q.has('album')) {
+      update('album');
     } else {
-      update("else");
+      update('else');
     }
-  }, [q.has("score"), q.has("album"), update]);
+  }, [q.has('score'), q.has('album'), update]);
 
   const { startObservation, stopObservation, restore } = useScrollSave();
 
   React.useLayoutEffect(() => {
-    if (current === "album") {
+    if (current === 'album') {
       startObservation();
-      if (last === "score") {
+      if (last === 'score') {
         restore();
       }
     }
@@ -61,7 +61,7 @@ export const TuneList: React.FC = () => {
   const cancel = useTuneListScrollSave();
 
   return (
-    <div id="album_tune_list" hidden={q.has("score") || !q.has("album")}>
+    <div id="album_tune_list" hidden={q.has('score') || !q.has('album')}>
       <AlbumIndicies indices={indices} />
       <SignInButton />
       {loading ? <LoadingSpinner /> : <></>}
@@ -86,15 +86,15 @@ const jumpToIndex = (key: string) => (e: React.MouseEvent) => {
   const elem = e.target as HTMLElement;
   activateRipple(elem, () => {});
   const tunesContainer = elem
-    .closest("#album_tune_list")
-    .querySelector("#album_container_tunes");
+    .closest('#album_tune_list')
+    .querySelector('#album_container_tunes');
   const target = tunesContainer.querySelector(
     `.section_label[data-anchor=${key}]`
   );
 
   target?.scrollIntoView({
-    block: "start",
-    behavior: "smooth",
+    block: 'start',
+    behavior: 'smooth',
   });
 };
 
@@ -133,22 +133,22 @@ const ItemTune: React.FC<{ tune: Tune; saveScroll: () => void }> = ({
       const target = ev.target;
       if (target instanceof Node) {
         if (!ref.current?.contains(target)) {
-          if (!(target instanceof Element && target.closest(".tune_wrap"))) {
+          if (!(target instanceof Element && target.closest('.tune_wrap'))) {
             openContextMenu(null);
           }
         }
       }
     };
     if (ctxmenuOpen) {
-      window.addEventListener("click", listener);
-      window.addEventListener("contextmenu", listener);
-      window.addEventListener("touchstart", listener);
+      window.addEventListener('click', listener);
+      window.addEventListener('contextmenu', listener);
+      window.addEventListener('touchstart', listener);
     }
     return () => {
       if (ctxmenuOpen) {
-        window.removeEventListener("click", listener);
-        window.removeEventListener("contextmenu", listener);
-        window.removeEventListener("touchstart", listener);
+        window.removeEventListener('click', listener);
+        window.removeEventListener('contextmenu', listener);
+        window.removeEventListener('touchstart', listener);
       }
     };
   }, [ctxmenuOpen]);

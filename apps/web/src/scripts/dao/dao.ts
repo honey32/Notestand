@@ -1,6 +1,6 @@
-import { Tune } from "../tune";
-import { Album } from "../album";
-import { DAO_WEB } from "./dao_web";
+import { Tune } from '../tune';
+import { Album } from '../album';
+import { DAO_WEB } from './dao_web';
 
 export interface DAO_Main {
   getKanjiHintNotation(albumId: string): Promise<string>;

@@ -1,27 +1,27 @@
-import { useContext, useState, useEffect } from "react";
-import * as React from "react";
+import { useContext, useState, useEffect } from 'react';
+import * as React from 'react';
 
 const en = {
   home: {
-    albumList: "Recent Albums",
-    about: "About Notestand",
+    albumList: 'Recent Albums',
+    about: 'About Notestand',
   },
   newAlbumFromURL: {
     description:
-      "Put URL or a part of URL of Google Drive(tm) folder to create a new album.",
-    placeholder: "example: drive.google.com/open?id=<Id Goes Here>",
-    buttonLabel: "Create New Album",
+      'Put URL or a part of URL of Google Drive(tm) folder to create a new album.',
+    placeholder: 'example: drive.google.com/open?id=<Id Goes Here>',
+    buttonLabel: 'Create New Album',
   },
   menu: {
-    openOriginal: "Open Original",
-    closeScore: "Close This Score",
-    toggleTheme: "Toggle Theme",
-    copyCurrentUrl: "Copy Current URL",
-    toastCopiedCurrentUrl: "Current URL was Copied to Clipboard",
+    openOriginal: 'Open Original',
+    closeScore: 'Close This Score',
+    toggleTheme: 'Toggle Theme',
+    copyCurrentUrl: 'Copy Current URL',
+    toastCopiedCurrentUrl: 'Current URL was Copied to Clipboard',
   },
   account: {
-    signIn: "Sign In with Google",
-    signOut: "Sign Out",
+    signIn: 'Sign In with Google',
+    signOut: 'Sign Out',
   },
 };
 
@@ -29,62 +29,62 @@ export type MessageAsset = typeof en;
 
 const ja: MessageAsset = {
   home: {
-    albumList: "アルバム一覧",
-    about: "Notestandについて",
+    albumList: 'アルバム一覧',
+    about: 'Notestandについて',
   },
   newAlbumFromURL: {
-    description: "Google DriveのURLまたはその一部からアルバムを作成できます。",
-    placeholder: "例: drive.google.com/open?id=<ここにIdが入ります>",
-    buttonLabel: "アルバムを作成",
+    description: 'Google DriveのURLまたはその一部からアルバムを作成できます。',
+    placeholder: '例: drive.google.com/open?id=<ここにIdが入ります>',
+    buttonLabel: 'アルバムを作成',
   },
   menu: {
-    openOriginal: "元ファイルを開く",
-    closeScore: "楽譜を閉じる",
-    toggleTheme: "テーマを切り替える",
-    copyCurrentUrl: "現在のURLをコピー",
-    toastCopiedCurrentUrl: "URLがクリップボードにコピーされました",
+    openOriginal: '元ファイルを開く',
+    closeScore: '楽譜を閉じる',
+    toggleTheme: 'テーマを切り替える',
+    copyCurrentUrl: '現在のURLをコピー',
+    toastCopiedCurrentUrl: 'URLがクリップボードにコピーされました',
   },
   account: {
-    signIn: "Googleでログイン",
-    signOut: "ログアウト",
+    signIn: 'Googleでログイン',
+    signOut: 'ログアウト',
   },
 };
 
 const zh_s: MessageAsset = {
   home: {
-    albumList: "谱册一览表",
-    about: "关于Notestand",
+    albumList: '谱册一览表',
+    about: '关于Notestand',
   },
   newAlbumFromURL: {
-    description: "从Google Drive的URL或URL一部分, 能制作谱册",
-    placeholder: "例: drive.google.com/open?id=<这儿Id>",
-    buttonLabel: "制作谱册",
+    description: '从Google Drive的URL或URL一部分, 能制作谱册',
+    placeholder: '例: drive.google.com/open?id=<这儿Id>',
+    buttonLabel: '制作谱册',
   },
   menu: {
-    openOriginal: "打开原版",
-    closeScore: "关这个乐谱",
-    toggleTheme: "开关主题",
-    copyCurrentUrl: "复写现在的URL",
-    toastCopiedCurrentUrl: "URL到剪贴板复制了",
+    openOriginal: '打开原版',
+    closeScore: '关这个乐谱',
+    toggleTheme: '开关主题',
+    copyCurrentUrl: '复写现在的URL',
+    toastCopiedCurrentUrl: 'URL到剪贴板复制了',
   },
   account: {
-    signIn: "用谷歌注册",
-    signOut: "注销",
+    signIn: '用谷歌注册',
+    signOut: '注销',
   },
 };
 
 const LocaleReadContext = React.createContext<string | undefined>(undefined);
 const LocaleWriteContext = React.createContext<(s: string) => void>((s) => {
-  localStorage.setItem("locale", s);
+  localStorage.setItem('locale', s);
 });
 
 export function useLocale(): [MessageAsset, string] {
   const locale = useContext(LocaleReadContext);
-  if (locale === undefined) return [en, "en"] as const;
+  if (locale === undefined) return [en, 'en'] as const;
   const asset: MessageAsset =
     {
       ja: ja,
-      "ch-CN": zh_s,
+      'ch-CN': zh_s,
     }[locale] ?? en;
   return [asset, locale] as const;
 }
@@ -96,10 +96,10 @@ type LocaleContextProviderProps = {
 export const LocaleContextProvider: React.FC<LocaleContextProviderProps> = ({
   children,
 }) => {
-  const [locale, setLocale] = useState("en");
+  const [locale, setLocale] = useState('en');
   useEffect(() => {
     try {
-      const l = localStorage.getItem("locale");
+      const l = localStorage.getItem('locale');
       if (!l) return;
 
       setLocale(l);
@@ -107,14 +107,14 @@ export const LocaleContextProvider: React.FC<LocaleContextProviderProps> = ({
   }, []);
 
   useEffect(() => {
-    document.body.setAttribute("lang", locale);
+    document.body.setAttribute('lang', locale);
   }, [locale]);
 
   return (
     <LocaleWriteContext.Provider
       value={(s) => {
         try {
-          localStorage.setItem("locale", s);
+          localStorage.setItem('locale', s);
         } catch (e) {}
         setLocale(s);
       }}

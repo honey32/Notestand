@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -11,12 +11,12 @@
       function gtag() {
         dataLayer.push(arguments);
       }
-      gtag("js", new Date());
+      gtag('js', new Date());
 
-      gtag("config", "UA-113931778-1");
+      gtag('config', 'UA-113931778-1');
 
-      window.addEventListener("error", function (e) {
-        gtag("event", "exception", { description: e.error, fatal: false });
+      window.addEventListener('error', function (e) {
+        gtag('event', 'exception', { description: e.error, fatal: false });
       });
     </script>
 
@@ -58,8 +58,8 @@
     ></script>
 
     <script>
-      if (!Symbol["asyncIterator"]) {
-        Symbol["asyncIterator"] = Symbol();
+      if (!Symbol['asyncIterator']) {
+        Symbol['asyncIterator'] = Symbol();
       }
     </script>
     <script src="./src/scripts/r_main.ts" type="module"></script>
@@ -67,7 +67,7 @@
     <script src="https://apis.google.com/js/api.js" defer></script>
     <script>
       // onload だと、ESModule である r_main の読み込み完了を待ってくれないっぽいので、確実な方法で待ち受ける。
-      document.addEventListener("DOMContentLoaded", () => {
+      document.addEventListener('DOMContentLoaded', () => {
         checkGis();
         checkAuth();
       });

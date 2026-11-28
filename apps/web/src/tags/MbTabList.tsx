@@ -1,11 +1,11 @@
-import * as React from "react";
-import { Tune } from "../scripts/tune";
-import { Cross } from "./icon/Icons";
-import { useGlobalEventListener } from "./utils";
-import { atom, useAtom } from "jotai";
-import { Link } from "react-router";
-import { useQueryParam } from "../scripts/state";
-import { useCloseScore } from "../scripts/scores";
+import * as React from 'react';
+import { Tune } from '../scripts/tune';
+import { Cross } from './icon/Icons';
+import { useGlobalEventListener } from './utils';
+import { atom, useAtom } from 'jotai';
+import { Link } from 'react-router';
+import { useQueryParam } from '../scripts/state';
+import { useCloseScore } from '../scripts/scores';
 
 export const tabListOpenAtom = atom(false);
 
@@ -13,10 +13,10 @@ export const MbTabList: React.FC<{ scores: Tune[] }> = ({ scores }) => {
   const [isTabListOpen, setTabListOpen] = useAtom(tabListOpenAtom);
   useGlobalEventListener(
     () => document,
-    "click",
+    'click',
     (e) => {
       const elem = e.target as HTMLElement;
-      if (!elem.closest(".mob_tab_list, .mob_tablist_open_button")) {
+      if (!elem.closest('.mob_tab_list, .mob_tablist_open_button')) {
         setTabListOpen(false);
       }
     },
@@ -42,7 +42,7 @@ const Tab: React.FC<{ tune: Tune }> = ({ tune }) => {
   };
   const linkUrl =
     `/view?score=${tune.id}` +
-    (q.has("album") ? `&album=${q.get("album")}` : "");
+    (q.has('album') ? `&album=${q.get('album')}` : '');
   return (
     <Link className="tab" key={tune.id} to={linkUrl}>
       <div className="tab_name">{tune.name}</div>

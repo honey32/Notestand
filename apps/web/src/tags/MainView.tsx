@@ -1,16 +1,16 @@
-import * as React from "react";
-import { TabBar } from "./TabBar";
-import { TuneList } from "./TuneList";
-import { Scores } from "./Score";
-import { useCurrentAlbumId } from "../scripts/state";
-import { useEffect, useState } from "react";
-import { run } from "../scripts/util/lazy";
-import { DAO } from "../scripts/dao/dao";
-import { Album } from "../scripts/album";
+import * as React from 'react';
+import { TabBar } from './TabBar';
+import { TuneList } from './TuneList';
+import { Scores } from './Score';
+import { useCurrentAlbumId } from '../scripts/state';
+import { useEffect, useState } from 'react';
+import { run } from '../scripts/util/lazy';
+import { DAO } from '../scripts/dao/dao';
+import { Album } from '../scripts/album';
 
 function useSavedAlbumName() {
   const currentAlbumId = useCurrentAlbumId();
-  const [name, setName] = useState<string>("");
+  const [name, setName] = useState<string>('');
   useEffect(() => {
     run(async () => {
       const nameGot = await DAO.getEntityName(currentAlbumId);

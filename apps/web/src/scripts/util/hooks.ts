@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 const getNow = () => new Date().getTime();
 export function useThrottle<Args extends any[], R>(

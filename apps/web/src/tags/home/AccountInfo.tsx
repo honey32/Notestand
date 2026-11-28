@@ -1,6 +1,6 @@
-import { GDrive, useAccount } from "../../scripts/back/gdrive";
-import { useLocale } from "../../scripts/i18n";
-import * as React from "react";
+import { GDrive, useAccount } from '../../scripts/back/gdrive';
+import { useLocale } from '../../scripts/i18n';
+import * as React from 'react';
 
 export function AccountInfo() {
   const [i18n] = useLocale();

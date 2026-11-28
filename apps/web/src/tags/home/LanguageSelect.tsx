@@ -1,5 +1,5 @@
-import { useLocale, useSetLocale } from "../../scripts/i18n";
-import * as React from "react";
+import { useLocale, useSetLocale } from '../../scripts/i18n';
+import * as React from 'react';
 
 export const LanguageSelect: React.FC = () => {
   return (

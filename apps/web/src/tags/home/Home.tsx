@@ -1,9 +1,9 @@
-import { useLocale } from "../../scripts/i18n";
-import { AccountInfo, SignInButton } from "./AccountInfo";
-import { LanguageSelect } from "./LanguageSelect";
-import { NewAlbum } from "./NewAlbum";
-import { AlbumList } from "./AlbumList";
-import * as React from "react";
+import { useLocale } from '../../scripts/i18n';
+import { AccountInfo, SignInButton } from './AccountInfo';
+import { LanguageSelect } from './LanguageSelect';
+import { NewAlbum } from './NewAlbum';
+import { AlbumList } from './AlbumList';
+import * as React from 'react';
 
 function HomeHeading() {
   const [i18n] = useLocale();

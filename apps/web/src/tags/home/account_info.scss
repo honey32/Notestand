@@ -1,5 +1,5 @@
-@use "../theme";
-@use "../commons/commons";
+@use '../theme';
+@use '../commons/commons';
 
 #account_info:not([hidden]) {
   margin-right: 1rem;
@@ -46,7 +46,9 @@
     border-radius: 2px;
     text-decoration: none;
     background-color: white;
-    box-shadow: 0 0 2px rgb(0 0 0 / 0.2), 0 2px 3px rgb(0 0 0 / 0.1);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.2),
+      0 2px 3px rgb(0 0 0 / 0.1);
 
     &:hover {
       background-color: var(--color-bg-hover);

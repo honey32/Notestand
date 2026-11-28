@@ -1,16 +1,16 @@
-import * as React from "react";
-import { Link } from "react-router";
-import { useSetAtom } from "jotai";
-import { useCloseScore, useOpenScores } from "../scripts/scores";
+import * as React from 'react';
+import { Link } from 'react-router';
+import { useSetAtom } from 'jotai';
+import { useCloseScore, useOpenScores } from '../scripts/scores';
 import {
   useCurrentAlbumId,
   useCurrentScoreId,
   useQueryParam,
-} from "../scripts/state";
-import { Tune } from "../scripts/tune";
-import { Arrow, Cross, Hanburger, Tabs } from "./icon/Icons";
-import { MbTabList, tabListOpenAtom as mbTabListOpenAtom } from "./MbTabList";
-import { Menubar, menuOpenAtom } from "./Menubar";
+} from '../scripts/state';
+import { Tune } from '../scripts/tune';
+import { Arrow, Cross, Hanburger, Tabs } from './icon/Icons';
+import { MbTabList, tabListOpenAtom as mbTabListOpenAtom } from './MbTabList';
+import { Menubar, menuOpenAtom } from './Menubar';
 
 export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
   const setTabListOpen = useSetAtom(mbTabListOpenAtom);
@@ -54,8 +54,8 @@ export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
 
 const BackButton: React.FC = () => {
   const [q, err] = useQueryParam();
-  const shouldBackToHome = !!err || !q.has("score") || !q.has("album");
-  const backUrl = shouldBackToHome ? "/" : `/view?album=${q.get("album")}`;
+  const shouldBackToHome = !!err || !q.has('score') || !q.has('album');
+  const backUrl = shouldBackToHome ? '/' : `/view?album=${q.get('album')}`;
 
   return (
     <Link to={backUrl} className="back_home tab">
@@ -66,8 +66,8 @@ const BackButton: React.FC = () => {
 
 const AlbumNameTab: React.FC<{ albumName: string }> = ({ albumName }) => {
   const [q, err] = useQueryParam();
-  const active = !err && q.has("album") && !q.has("score");
-  const albumId = q.get("album");
+  const active = !err && q.has('album') && !q.has('score');
+  const albumId = q.get('album');
   const url = `/view?album=${albumId}`;
 
   return (

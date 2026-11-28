@@ -1,5 +1,5 @@
-@use "theme";
-@use "commons/commons";
+@use 'theme';
+@use 'commons/commons';
 
 #scores_container {
   @include commons.fill-parent;

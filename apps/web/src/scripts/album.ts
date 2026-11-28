@@ -1,5 +1,8 @@
 export class Album {
-  constructor(public name: string, public id: string) {}
+  constructor(
+    public name: string,
+    public id: string
+  ) {}
 
   serialize() {
     return { name: this.name, path: this.id };

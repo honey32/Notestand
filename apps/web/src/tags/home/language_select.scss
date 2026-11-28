@@ -1,4 +1,4 @@
-@use "../theme";
+@use '../theme';
 
 #language_wrapper {
   margin-top: 1rem;
@@ -17,12 +17,12 @@
       color: #555;
     }
 
-    &[data-active="true"] {
+    &[data-active='true'] {
       background-color: var(--color-accent);
       color: white;
     }
 
-    &[data-active="false"]:hover {
+    &[data-active='false']:hover {
       background-color: #d6d6d6;
       @include theme.on-sepia-theme {
         background-color: rgb(100 80 0 / 0.2);

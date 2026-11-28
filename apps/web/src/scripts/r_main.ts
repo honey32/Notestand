@@ -1,11 +1,11 @@
-import "babel-polyfill";
-import "../tags/App";
-import "./back/gdrive";
+import 'babel-polyfill';
+import '../tags/App';
+import './back/gdrive';
 // window.checkAuth, window.checkGis を、html の onLoad 等から直に呼び出したいので必要な初期化をする
 
-if ("serviceWorker" in navigator) {
+if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register(
-    new URL("~/service-worker.js", import.meta.url),
-    { type: "module" }
+    new URL('~/service-worker.js', import.meta.url),
+    { type: 'module' }
   );
 }

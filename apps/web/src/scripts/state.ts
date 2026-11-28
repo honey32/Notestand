@@ -1,4 +1,4 @@
-import { useLocation } from "react-router";
+import { useLocation } from 'react-router';
 
 export function useQueryParam(): [Map<string, string>, Error] {
   const { search } = useLocation();
@@ -6,21 +6,21 @@ export function useQueryParam(): [Map<string, string>, Error] {
     const q = new Map(
       search
         .substring(1)
-        .split("&")
-        .map((_) => _.split("=") as [string, string])
+        .split('&')
+        .map((_) => _.split('=') as [string, string])
     );
     return [q, null];
   } catch {
-    return [null, new Error("Invalid query parameter: " + search)];
+    return [null, new Error('Invalid query parameter: ' + search)];
   }
 }
 
 export function useCurrentAlbumId(): string | undefined {
   const [q] = useQueryParam();
-  return q.get("album");
+  return q.get('album');
 }
 
 export function useCurrentScoreId(): string | undefined {
   const [q] = useQueryParam();
-  return q.get("score");
+  return q.get('score');
 }

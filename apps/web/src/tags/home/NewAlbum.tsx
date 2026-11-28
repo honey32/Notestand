@@ -1,8 +1,8 @@
-import { useLocale } from "../../scripts/i18n";
-import { GDrive, useAccount } from "../../scripts/back/gdrive";
-import * as React from "react";
-import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocale } from '../../scripts/i18n';
+import { GDrive, useAccount } from '../../scripts/back/gdrive';
+import * as React from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 export const NewAlbum: React.FC = () => {
   const [disabled, setDisabled] = useState(true);
@@ -44,7 +44,7 @@ export const NewAlbum: React.FC = () => {
       (id) => {
         setDisabled(false);
         openAlbum(id);
-        target.gdrive_id.value = "";
+        target.gdrive_id.value = '';
       },
       (_) => {
         setDisabled(true);
@@ -75,7 +75,7 @@ export const NewAlbum: React.FC = () => {
 };
 
 async function confirmedId(partURL: string) {
-  if (!partURL) throw new Error("error");
+  if (!partURL) throw new Error('error');
   const result = /.*(?:[=/])(.+)$/.exec(partURL);
   const id = result ? result[1] : partURL;
   await GDrive.getFileItself(id);

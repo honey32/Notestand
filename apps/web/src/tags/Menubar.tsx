@@ -1,17 +1,17 @@
-import * as React from "react";
-import { useCallback, useEffect, useRef } from "react";
-import { atom, useAtom, useSetAtom } from "jotai";
-import { Album } from "../scripts/album";
-import { DAO } from "../scripts/dao/dao";
-import { useLocale } from "../scripts/i18n";
-import { useCloseScore } from "../scripts/scores";
-import { useQueryParam } from "../scripts/state";
-import { useToggleTheme } from "../scripts/theme";
-import { Tune } from "../scripts/tune";
-import { activateRipple } from "./commons/ripple";
-import { Cross } from "./icon/Icons";
-import { ctxMenuAtom } from "./ctxMenuAtom";
-import { useGlobalEventListener } from "./utils";
+import * as React from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import { atom, useAtom, useSetAtom } from 'jotai';
+import { Album } from '../scripts/album';
+import { DAO } from '../scripts/dao/dao';
+import { useLocale } from '../scripts/i18n';
+import { useCloseScore } from '../scripts/scores';
+import { useQueryParam } from '../scripts/state';
+import { useToggleTheme } from '../scripts/theme';
+import { Tune } from '../scripts/tune';
+import { activateRipple } from './commons/ripple';
+import { Cross } from './icon/Icons';
+import { ctxMenuAtom } from './ctxMenuAtom';
+import { useGlobalEventListener } from './utils';
 
 export const menuOpenAtom = atom(false);
 
@@ -28,16 +28,16 @@ export const Menubar: React.FC = () => {
   const [i18n] = useLocale();
   const [isMenuOpen, setMenuOpen, getIsMenuOpen] = useMenuOpenState();
   const [q] = useQueryParam();
-  const state = q.has("score") ? "Score" : "Album";
-  const itemId = q.get("score") ?? q.get("album");
+  const state = q.has('score') ? 'Score' : 'Album';
+  const itemId = q.get('score') ?? q.get('album');
   const closeScore = useCloseScore();
   const toggleTheme = useToggleTheme();
 
   useGlobalEventListener(
     () => document,
-    "click",
+    'click',
     (e) => {
-      if (!(e.target as HTMLElement).closest("#menubar") && getIsMenuOpen()) {
+      if (!(e.target as HTMLElement).closest('#menubar') && getIsMenuOpen()) {
         setMenuOpen(false);
         e.preventDefault();
       }
@@ -92,7 +92,7 @@ export const Menubar: React.FC = () => {
       </div>
       <div
         className="menu_item"
-        hidden={state !== "Score"}
+        hidden={state !== 'Score'}
         onClick={onCloseTab}
       >
         {i18n.menu.closeScore}

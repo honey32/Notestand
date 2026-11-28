@@ -1,7 +1,7 @@
-@use "../theme";
-@use "../commons/commons";
-@use "../icon/icon";
-@use "tabbar";
+@use '../theme';
+@use '../commons/commons';
+@use '../icon/icon';
+@use 'tabbar';
 
 .tabbar {
   display: flex;
@@ -45,7 +45,7 @@
       min-width: 8rem;
     }
 
-    &[data-active="true"] {
+    &[data-active='true'] {
       background-color: var(--color-bg);
     }
   }

@@ -1,9 +1,9 @@
-import { useCurrentAlbumId } from "./state";
-import { atom, useAtom } from "jotai";
-import { useState, useEffect } from "react";
-import { IndexedTunes, getAlbumKanjiHint } from "./search";
-import { run } from "./util/lazy";
-import { DAO } from "./dao/dao";
+import { useCurrentAlbumId } from './state';
+import { atom, useAtom } from 'jotai';
+import { useState, useEffect } from 'react';
+import { IndexedTunes, getAlbumKanjiHint } from './search';
+import { run } from './util/lazy';
+import { DAO } from './dao/dao';
 
 export const albumTuneListAtom = atom<IndexedTunes>(IndexedTunes.Nullish());
 

@@ -1,5 +1,5 @@
-import { Tune } from "./tune";
-import { DAO } from "./dao/dao";
+import { Tune } from './tune';
+import { DAO } from './dao/dao';
 
 function pipe(s: string, fns: ((s: string) => string)[]) {
   let current = s;
@@ -79,17 +79,17 @@ export class KanjiHint {
   private getSectionIndex(tune: Tune): string {
     const name = this.getIndexName(tune);
 
-    if (/^[ぁ-お]/.test(name)) return "あ";
-    if (/^[か-ご]/.test(name)) return "か";
-    if (/^[さ-ぞ]/.test(name)) return "さ";
-    if (/^[た-ど]/.test(name)) return "た";
-    if (/^[な-の]/.test(name)) return "な";
-    if (/^[は-ぽ]/.test(name)) return "は";
-    if (/^[ま-も]/.test(name)) return "ま";
-    if (/^[ゃ-よ]/.test(name)) return "や";
-    if (/^[ら-ろ]/.test(name)) return "ら";
-    if (/^[ゎ-ん]/.test(name)) return "わ";
-    if (name === "ゔ") return "ゔ";
+    if (/^[ぁ-お]/.test(name)) return 'あ';
+    if (/^[か-ご]/.test(name)) return 'か';
+    if (/^[さ-ぞ]/.test(name)) return 'さ';
+    if (/^[た-ど]/.test(name)) return 'た';
+    if (/^[な-の]/.test(name)) return 'な';
+    if (/^[は-ぽ]/.test(name)) return 'は';
+    if (/^[ま-も]/.test(name)) return 'ま';
+    if (/^[ゃ-よ]/.test(name)) return 'や';
+    if (/^[ら-ろ]/.test(name)) return 'ら';
+    if (/^[ゎ-ん]/.test(name)) return 'わ';
+    if (name === 'ゔ') return 'ゔ';
 
     return name.charAt(0);
   }

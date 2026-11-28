@@ -2,8 +2,8 @@
 /// <reference path="./google-identity.d.ts" />
 /// <reference path="./gapi-client-gis.d.ts" />
 
-import { wait, run, waitLowPriority } from "../util/lazy";
-import { atom, useAtom } from "jotai";
+import { wait, run, waitLowPriority } from '../util/lazy';
+import { atom, useAtom } from 'jotai';
 
 export interface GDriveFile {
   name: string;
@@ -18,11 +18,11 @@ export class WrappedException {
   constructor(public wrapped: any) {}
 }
 
-let account: string = "";
+let account: string = '';
 
-const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive";
+const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive';
 
-const accountAtom = atom("");
+const accountAtom = atom('');
 
 export function useAccount() {
   const [name, setName] = useAtom(accountAtom);
@@ -32,7 +32,7 @@ export function useAccount() {
   };
   const signOut = () => {
     GDrive.signOut();
-    setName("");
+    setName('');
   };
   return { signIn, signOut, name };
 }
@@ -48,11 +48,11 @@ class GDriveHandler {
   #tokenClient: google.accounts.oauth2.TokenClient | null = null;
 
   constructor() {
-    window["checkAuth"] = () => {
+    window['checkAuth'] = () => {
       this.#gapiScriptLoaded = true;
       this.#tryInit();
     };
-    window["checkGis"] = () => {
+    window['checkGis'] = () => {
       this.#gisScriptLoaded = true;
       this.#tryInit();
     };
@@ -64,7 +64,7 @@ class GDriveHandler {
     if (this.#initStarted) return;
 
     this.#initStarted = true;
-    gapi.load("client", () => {
+    gapi.load('client', () => {
       void this.#initClients();
     });
   }
@@ -72,19 +72,19 @@ class GDriveHandler {
   async #initClients() {
     const clientId = process.env.GD_CLIENT_ID;
     if (!clientId) {
-      console.error("GD_CLIENT_ID is not set");
+      console.error('GD_CLIENT_ID is not set');
       return;
     }
     try {
       const apiKey = process.env.GD_API_KEY;
       if (!apiKey) {
-        console.error("GD_API_KEY is not set");
+        console.error('GD_API_KEY is not set');
         return;
       }
       await gapi.client.init({
         apiKey,
         discoveryDocs: [
-          "https://www.googleapis.com/discovery/v1/apis/drive/v3/rest",
+          'https://www.googleapis.com/discovery/v1/apis/drive/v3/rest',
         ],
       });
       this.#tokenClient = google.accounts.oauth2.initTokenClient({
@@ -94,14 +94,14 @@ class GDriveHandler {
       });
       await this.#tryRestoreSession();
     } catch (err) {
-      console.error("Google API client init failed:", err);
+      console.error('Google API client init failed:', err);
     }
   }
 
   /** Re-request token when prior consent exists (no full re-login UI when possible). */
   async #tryRestoreSession() {
     try {
-      await this.#requestAccessToken({ prompt: "" });
+      await this.#requestAccessToken({ prompt: '' });
       account = await this.#fetchUserDisplayName();
       this.#initialized = true;
     } catch {
@@ -112,13 +112,13 @@ class GDriveHandler {
   #requestAccessToken(options: { prompt?: string } = {}): Promise<void> {
     return new Promise((resolve, reject) => {
       if (!this.#tokenClient) {
-        reject(new Error("Google Identity Services is not initialized"));
+        reject(new Error('Google Identity Services is not initialized'));
         return;
       }
       this.#tokenClient.callback = (tokenResponse) => {
         if (tokenResponse.error) {
           const { error, error_description } = tokenResponse;
-          reject(new Error(`${error}: ${error_description || ""}`));
+          reject(new Error(`${error}: ${error_description || ''}`));
           return;
         }
         resolve();
@@ -132,18 +132,18 @@ class GDriveHandler {
     const token = gapi.client.getToken();
     if (token?.access_token) return;
 
-    await this.#requestAccessToken({ prompt: "" });
+    await this.#requestAccessToken({ prompt: '' });
   }
 
   async #fetchUserDisplayName(): Promise<string> {
     const resp = await gapi.client.drive.about.get({
-      fields: "user(displayName)",
+      fields: 'user(displayName)',
     });
-    return resp.result.user?.displayName || "";
+    return resp.result.user?.displayName || '';
   }
 
   async signIn(): Promise<string> {
-    await this.#requestAccessToken({ prompt: "select_account" });
+    await this.#requestAccessToken({ prompt: 'select_account' });
     const displayName = await this.#fetchUserDisplayName();
     account = displayName;
     this.#initialized = true;
@@ -159,7 +159,7 @@ class GDriveHandler {
     } else {
       gapi.client.setToken(null);
     }
-    account = "";
+    account = '';
     this.#initialized = false;
   }
 
@@ -177,7 +177,7 @@ class GDriveHandler {
   async listFiles(q: string, pageSize: number = 120) {
     await this.#loadGdrive();
 
-    let pageToken = "";
+    let pageToken = '';
     const files: GDriveFile[] = [];
 
     do {
@@ -187,10 +187,10 @@ class GDriveHandler {
             pageSize,
             ...(pageToken ? { pageToken } : {}),
             q,
-            fields: "nextPageToken, files(id, name)",
+            fields: 'nextPageToken, files(id, name)',
           })
         );
-      pageToken = response.result.nextPageToken ?? "";
+      pageToken = response.result.nextPageToken ?? '';
       files.push(...(response.result.files as GDriveFile[]));
     } while (pageToken);
 
@@ -214,24 +214,24 @@ class GDriveHandler {
     return resp.result as GDriveFile;
   }
 
-  async getContent(id: string, type?: "string"): Promise<string>;
-  async getContent(id: string, type: "typed-array"): Promise<Uint8Array>;
+  async getContent(id: string, type?: 'string'): Promise<string>;
+  async getContent(id: string, type: 'typed-array'): Promise<Uint8Array>;
   async getContent(
     id: string,
-    type: "string" | "typed-array" = "string"
+    type: 'string' | 'typed-array' = 'string'
   ): Promise<string | Uint8Array> {
     await this.#loadGdrive();
     const resp: Response<string> =
       await this.#requestHandler.addRequest<string>(
         gapi.client.drive.files.get({
-          alt: "media",
+          alt: 'media',
           fileId: id,
         }) as unknown as Request<string>
       );
     const rawstring = resp.body;
-    return type === "string"
+    return type === 'string'
       ? rawstring
-      : Uint8Array.from(rawstring.split("").map((e) => e.charCodeAt(0)));
+      : Uint8Array.from(rawstring.split('').map((e) => e.charCodeAt(0)));
   }
 }
 
@@ -269,7 +269,7 @@ class RequestHandler {
     retryTime: number = 0
   ): Promise<Response<A>> {
     if (retryTime > 10) {
-      throw "Retry Limit Exceeded";
+      throw 'Retry Limit Exceeded';
     }
     this.#requests.push(r);
     const res = await r;
@@ -280,7 +280,7 @@ class RequestHandler {
         await this.#refreshToken();
         return this.addRequest(r, retryTime + 1);
       } catch {
-        throw "Authorization required";
+        throw 'Authorization required';
       }
     }
 
