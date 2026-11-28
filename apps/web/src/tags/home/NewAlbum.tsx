@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router';
 export const NewAlbum: React.FC = () => {
   const [disabled, setDisabled] = useState(true);
   const [i18n] = useLocale();
-  const account = useAccount();
+  const { name } = useAccount();
   const navigate = useNavigate();
 
   function openAlbum(id: string) {
@@ -53,7 +53,7 @@ export const NewAlbum: React.FC = () => {
   }
 
   return (
-    <div id="home_new_album" hidden={!account}>
+    <div id="home_new_album" hidden={!name}>
       <details>
         <summary>{i18n.newAlbumFromURL.buttonLabel}</summary>
         <form onSubmit={onsubmit}>

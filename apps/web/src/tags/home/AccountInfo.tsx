@@ -16,7 +16,7 @@ export function AccountInfo() {
           signOut();
         }}
       >
-        {i18n.account.signIn}
+        {i18n.account.signOut}
       </button>
     </div>
   );
