@@ -3,3 +3,4 @@ node_modules
 .parcel-cache
 apps/web/public/app
 .github/workflows/actions.lock
+pnpm-lock.yaml

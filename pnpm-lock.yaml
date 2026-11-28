@@ -1,3 +1,97 @@
+---
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    configDependencies: {}
+    packageManagerDependencies:
+      '@pnpm/exe':
+        specifier: 10.34.1
+        version: 10.34.1
+      pnpm:
+        specifier: 10.34.1
+        version: 10.34.1
+
+packages:
+
+  '@pnpm/exe@10.34.1':
+    resolution: {integrity: sha512-9jXqC9yXXG+k5W8X0QaS/w0V1WxaG5YsbFKzNGf/HBVPWMCXqdS+cj7IanMF/tiH9DueGgGIlu2pYqsc1S/Qrw==}
+    hasBin: true
+
+  '@pnpm/linux-arm64@10.34.1':
+    resolution: {integrity: sha512-+43SMfHxZ2k0edYSfH2NHX1Q3XPc0eK9HYfOVpecKJT8+bqkT3Et+jFNvLON130YNbKLtMeAgouiatS4ynSj7A==}
+    cpu: [arm64]
+    os: [linux]
+    hasBin: true
+
+  '@pnpm/linux-x64@10.34.1':
+    resolution: {integrity: sha512-ntzea1dH4koiIiWiamDViXYGFgEl6n5OwV4MiEwobHM/oEcqZ8rsose6YcS+cckVX2IWCW7dMZM6RNEAH3iPOw==}
+    cpu: [x64]
+    os: [linux]
+    hasBin: true
+
+  '@pnpm/macos-arm64@10.34.1':
+    resolution: {integrity: sha512-k3omdunz+V9DGX4rscnd+Jtrx60XMgeuaVU7RyIF16T4kNSRLgB64dh6klzLgkgrJD/chpt/ftBgH7Px6dVqDw==}
+    cpu: [arm64]
+    os: [darwin]
+    hasBin: true
+
+  '@pnpm/macos-x64@10.34.1':
+    resolution: {integrity: sha512-pNknAAYbvULxhdLRKekjHZj5Xb4RekQeSBJC3W8J+WrA4Oq067uloqO6cl0D5R2vDStY79PeV0o094NqkoOfVw==}
+    cpu: [x64]
+    os: [darwin]
+    hasBin: true
+
+  '@pnpm/win-arm64@10.34.1':
+    resolution: {integrity: sha512-EKe+kI7Bx+tuCEi4E2l4GIf649m4Mrbp7gaCV9I9DKr6pui1h5KT8d2BryRwxve7rQUvTGlf5QxUlDBrDw+cJg==}
+    cpu: [arm64]
+    os: [win32]
+    hasBin: true
+
+  '@pnpm/win-x64@10.34.1':
+    resolution: {integrity: sha512-cf9NY61LEBL64ATVieMaCjXut5+lyMNwC/IFlfEDxio4RYsMR+/Pac+LlcdGq734i7W1foTRTV7xMeDZaa3dRw==}
+    cpu: [x64]
+    os: [win32]
+    hasBin: true
+
+  pnpm@10.34.1:
+    resolution: {integrity: sha512-tY+95tymapKVOAIVgfZItFcLbKGbGOfL1/LAenskRUFVOI2s3wjyrzZ46IptH+BPnWCd8kv1FzWgYOoEGzdKtw==}
+    engines: {node: '>=18.12'}
+    hasBin: true
+
+snapshots:
+
+  '@pnpm/exe@10.34.1':
+    optionalDependencies:
+      '@pnpm/linux-arm64': 10.34.1
+      '@pnpm/linux-x64': 10.34.1
+      '@pnpm/macos-arm64': 10.34.1
+      '@pnpm/macos-x64': 10.34.1
+      '@pnpm/win-arm64': 10.34.1
+      '@pnpm/win-x64': 10.34.1
+
+  '@pnpm/linux-arm64@10.34.1':
+    optional: true
+
+  '@pnpm/linux-x64@10.34.1':
+    optional: true
+
+  '@pnpm/macos-arm64@10.34.1':
+    optional: true
+
+  '@pnpm/macos-x64@10.34.1':
+    optional: true
+
+  '@pnpm/win-arm64@10.34.1':
+    optional: true
+
+  '@pnpm/win-x64@10.34.1':
+    optional: true
+
+  pnpm@10.34.1: {}
+
+---
 lockfileVersion: '9.0'
 
 settings:
@@ -29,8 +123,8 @@ importers:
         specifier: ^0.11.10
         version: 0.11.10
       turbo:
-        specifier: ^2.8.12
-        version: 2.9.18
+        specifier: ^2.11.13
+        version: 2.11.13
 
   apps/web:
     dependencies:
@@ -1820,50 +1914,50 @@ packages:
         integrity: sha512-2A933l5P5oCbv6qSxHs7ckKwobs8BDAe9SJ/Xr2Hy+nDlwmLE1GhFh/g/vXGRZWgxBg9nX/5piDtHR9Dkw/XuA==,
       }
 
-  '@turbo/darwin-64@2.9.18':
+  '@turbo/darwin-64@2.11.13':
     resolution:
       {
-        integrity: sha512-9f27peFu16ur8c0v9nUFUEyBnbKuuFsUTjHFWfmwGfzySBXbHwzU44QhZon6Mznz0cHsIr3984NQj/bVrnGSRw==,
+        integrity: sha512-5IT29i4j55E5O66+la7L8Y46ut7dFaNZqrgUIYYNtcpMt9Ql7aYnSQb/6tZ+prE2AfX1RBCAtRJE41txS2rG3w==,
       }
     cpu: [x64]
     os: [darwin]
 
-  '@turbo/darwin-arm64@2.9.18':
+  '@turbo/darwin-arm64@2.11.13':
     resolution:
       {
-        integrity: sha512-9A6TMRq/Ib+QnbhLlgkhOm+624wO4pzSQ/yQviQfWHOlFvaYxdnIAYmu2H6TS6y7kSVL0DvzNe04NbESTOzFVQ==,
+        integrity: sha512-YFJPayVNlhSPRIZSeERiZYGKKqPs6N6qGhim8J3GtBdv5ZjUNF1ixfnAAyCVTqFEnMSkn1W7F0Y07kca8EjWsg==,
       }
     cpu: [arm64]
     os: [darwin]
 
-  '@turbo/linux-64@2.9.18':
+  '@turbo/linux-64@2.11.13':
     resolution:
       {
-        integrity: sha512-zCdIDtz69AnbYh913elJRRoF3QY5aa2HNnf+4rAkc7bQ+tWujiDkCNV7stazOUPggaDvhKIf2Z87qHftTeXSkw==,
+        integrity: sha512-R5RIQflV4ffBDNuUwjmtmzIr6Y2UeyeeHTtultYF7cnFn3tG1RZ4GRBlpjUhHB6JxuR7l1B450hlbzdtlD3ghg==,
       }
     cpu: [x64]
-    os: [linux]
+    os: [android, linux]
 
-  '@turbo/linux-arm64@2.9.18':
+  '@turbo/linux-arm64@2.11.13':
     resolution:
       {
-        integrity: sha512-Va1kXI04naMgYwqv/5Dfa36dTDx8015U7oaQAjrXa45ua9OoFjSV4OmvkML4EmXvUclQHCiBRbY8bvd0jV7eAg==,
+        integrity: sha512-AwV8pVO/cH/lwx1B7SGfzUA/3e6vmPaygFp9NOSRESs6t3Wr63zrBuXlluDogAOIxIMlHDB2ZbBueDsBnQxh2Q==,
       }
     cpu: [arm64]
-    os: [linux]
+    os: [android, linux]
 
-  '@turbo/windows-64@2.9.18':
+  '@turbo/windows-64@2.11.13':
     resolution:
       {
-        integrity: sha512-m0kDhZANxSNz9ck1ybogFscHabriAsp4eDFNrN/1H5WrgTF7b3VlcPZnhuO3v2+E2KnCbeAc+UUT10BZZHdDKw==,
+        integrity: sha512-PGXYTaFaN3FZloe4RffNGJmfB+TIWlqQgKK1PVyKwPN+PUzxGa+byxHBWFHredMaVbnUc6L/F6/QR4iHyM/wug==,
       }
     cpu: [x64]
     os: [win32]
 
-  '@turbo/windows-arm64@2.9.18':
+  '@turbo/windows-arm64@2.11.13':
     resolution:
       {
-        integrity: sha512-nUdR8WqoomUys9iIQmG45TMiizJ+5BV8egSeLLZba/AWblyp3fVBcIH1kSE58OtK4g2YzbMJEth6Ttv9w5rqMA==,
+        integrity: sha512-YdRHWstBUHWt/eChOEM4f9LT0dPiWK5SNgtV77bLCr3JNke9M5E7metqelNYj+tXe36dH0BZrk2CMnFlWqHKng==,
       }
     cpu: [arm64]
     os: [win32]
@@ -8633,10 +8727,10 @@ packages:
         integrity: sha512-JVa5ijo+j/sOoHGjw0sxw734b1LhBkQ3bvUGNdxnVXDCX81Yx7TFgnZygxrIIWn23hbfTaMYLwRmAxFyDuFmIw==,
       }
 
-  turbo@2.9.18:
+  turbo@2.11.13:
     resolution:
       {
-        integrity: sha512-bwabv6PupzeavybzEoArBAkwq5fnzwf8OFnRtpHwnviFWuwJPFxtyH+aVp36TmIqK3aYYgtTJ3J0m2ysxxSzQg==,
+        integrity: sha512-2EZ8StW6tqaj71HGF60oUOmJrPQHidmZ5dcwv2VORofya9JthVrfZhxbzRMx/QxjPwYi754i2h5RFsZSDzpnaQ==,
       }
     hasBin: true
 
@@ -10766,22 +10860,22 @@ snapshots:
 
   '@tsconfig/node24@24.0.4': {}
 
-  '@turbo/darwin-64@2.9.18':
+  '@turbo/darwin-64@2.11.13':
     optional: true
 
-  '@turbo/darwin-arm64@2.9.18':
+  '@turbo/darwin-arm64@2.11.13':
     optional: true
 
-  '@turbo/linux-64@2.9.18':
+  '@turbo/linux-64@2.11.13':
     optional: true
 
-  '@turbo/linux-arm64@2.9.18':
+  '@turbo/linux-arm64@2.11.13':
     optional: true
 
-  '@turbo/windows-64@2.9.18':
+  '@turbo/windows-64@2.11.13':
     optional: true
 
-  '@turbo/windows-arm64@2.9.18':
+  '@turbo/windows-arm64@2.11.13':
     optional: true
 
   '@types/estree@1.0.11': {}
@@ -15328,14 +15422,14 @@ snapshots:
 
   tty-browserify@0.0.0: {}
 
-  turbo@2.9.18:
+  turbo@2.11.13:
     optionalDependencies:
-      '@turbo/darwin-64': 2.9.18
-      '@turbo/darwin-arm64': 2.9.18
-      '@turbo/linux-64': 2.9.18
-      '@turbo/linux-arm64': 2.9.18
-      '@turbo/windows-64': 2.9.18
-      '@turbo/windows-arm64': 2.9.18
+      '@turbo/darwin-64': 2.11.13
+      '@turbo/darwin-arm64': 2.11.13
+      '@turbo/linux-64': 2.11.13
+      '@turbo/linux-arm64': 2.11.13
+      '@turbo/windows-64': 2.11.13
+      '@turbo/windows-arm64': 2.11.13
 
   type-check@0.4.0:
     dependencies:
