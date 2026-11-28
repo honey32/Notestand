@@ -25,6 +25,8 @@ const accountAtom = atom('');
 
 function setAccountName(name: string) {
   _account = name;
+  // React 外から atom を触るのは本意ではないが、GDriveHandler はモジュール単体で
+  // セッション復元する都合上、ここから UI へ反映する手段が getDefaultStore しかない。
   getDefaultStore().set(accountAtom, name);
 }
 
