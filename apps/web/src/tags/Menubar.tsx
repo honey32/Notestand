@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { useCallback, useEffect, useRef } from 'react';
-import { atom, useAtom, useSetAtom } from 'jotai';
+import { useCallback } from 'react';
+import { useSetAtom } from 'jotai';
 import { Album } from '../scripts/album';
 import { DAO } from '../scripts/dao/dao';
 import { useLocale } from '../scripts/i18n';
@@ -9,47 +9,49 @@ import { useQueryParam } from '../scripts/state';
 import { useToggleTheme } from '../scripts/theme';
 import { Tune } from '../scripts/tune';
 import { activateRipple } from './commons/ripple';
-import { Cross } from './icon/Icons';
+import { Cross, Hanburger } from './icon/Icons';
 import { ctxMenuAtom } from './ctxMenuAtom';
-import { useGlobalEventListener } from './utils';
 
-export const menuOpenAtom = atom(false);
+const MENU_ID = 'menubar';
 
-function useMenuOpenState(): [boolean, (b: boolean) => void, () => boolean] {
-  const [isMenuOpen, setMenuOpen] = useAtom(menuOpenAtom);
-  const isMenuOpenDyn = useRef<boolean>();
-  useEffect(() => {
-    isMenuOpenDyn.current = isMenuOpen;
-  }, [isMenuOpen]);
-  return [isMenuOpen, setMenuOpen, () => isMenuOpenDyn.current];
+function hideMenubar() {
+  document.getElementById(MENU_ID)?.hidePopover();
 }
+
+// React 18 の JSX 型に popover 属性がないため、ref で DOM に付けている。
+// TODO: React を上げたら、これらの ref をやめて要素へ popover / popoverTarget を直書きできる。
+function attachAutoPopover(node: HTMLDivElement | null) {
+  if (!node) return;
+  node.popover = 'auto';
+}
+
+function attachMenuInvoker(node: HTMLButtonElement | null) {
+  if (!node) return;
+  node.setAttribute('popovertarget', MENU_ID);
+  node.popoverTargetAction = 'toggle';
+}
+
+export const MenuOpenButton: React.FC = () => {
+  return (
+    <button type="button" className="menu-open-button" ref={attachMenuInvoker}>
+      <Hanburger />
+    </button>
+  );
+};
 
 export const Menubar: React.FC = () => {
   const [i18n] = useLocale();
-  const [isMenuOpen, setMenuOpen, getIsMenuOpen] = useMenuOpenState();
   const [q] = useQueryParam();
   const state = q.has('score') ? 'Score' : 'Album';
   const itemId = q.get('score') ?? q.get('album');
   const closeScore = useCloseScore();
   const toggleTheme = useToggleTheme();
 
-  useGlobalEventListener(
-    () => document,
-    'click',
-    (e) => {
-      if (!(e.target as HTMLElement).closest('#menubar') && getIsMenuOpen()) {
-        setMenuOpen(false);
-        e.preventDefault();
-      }
-    },
-    false
-  );
-
   const onOpenScoreFile = useCallback(
     (e: React.MouseEvent) => {
       DAO.openOriginal({ id: itemId });
       activateRipple(e.target as HTMLElement, () => {
-        setMenuOpen(false);
+        hideMenubar();
       });
     },
     [itemId]
@@ -63,7 +65,7 @@ export const Menubar: React.FC = () => {
 
   function onCloseMenu(e: React.MouseEvent) {
     activateRipple(e.target as HTMLElement, () => {
-      setMenuOpen(false);
+      hideMenubar();
     });
   }
 
@@ -83,7 +85,7 @@ export const Menubar: React.FC = () => {
   }
 
   return (
-    <div id="menubar" hidden={!isMenuOpen}>
+    <div id={MENU_ID} ref={attachAutoPopover}>
       <div id="menu-close-button" onClick={onCloseMenu}>
         <Cross />
       </div>

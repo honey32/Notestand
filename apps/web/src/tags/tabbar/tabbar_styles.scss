@@ -86,8 +86,13 @@
 }
 
 .menu-open-button {
+  @include commons.reset-style-button;
   @include icon.icon-wrapper();
   @include tabbar.tabbar-m-interaction();
+  display: flex;
+  box-sizing: content-box;
+  flex-shrink: 0;
+  cursor: pointer;
 }
 
 .tab_tune_container {

@@ -8,25 +8,19 @@ import {
   useQueryParam,
 } from '../scripts/state';
 import { Tune } from '../scripts/tune';
-import { Arrow, Cross, Hanburger, Tabs } from './icon/Icons';
+import { Arrow, Cross, Tabs } from './icon/Icons';
 import { MbTabList, tabListOpenAtom as mbTabListOpenAtom } from './MbTabList';
-import { Menubar, menuOpenAtom } from './Menubar';
+import { MenuOpenButton, Menubar } from './Menubar';
 
 export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
   const setTabListOpen = useSetAtom(mbTabListOpenAtom);
   const scoresOpen = useOpenScores();
   const currentScoreId = useCurrentScoreId();
-  const openMenu = useSetAtom(menuOpenAtom);
-
   function onTabListOpen(_e: React.MouseEvent<HTMLDivElement>) {
     // activateRipple(e.currentTarget, () => {
     setTabListOpen((v) => !v);
     // });
   }
-
-  const handleMenuOpenButton = () => {
-    openMenu(true);
-  };
 
   return (
     <div className="tabbar">
@@ -46,7 +40,7 @@ export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
         <Tabs />
       </div>
       <MbTabList scores={scoresOpen} />
-      <MenuOpenButton onClick={handleMenuOpenButton} />
+      <MenuOpenButton />
       <Menubar />
     </div>
   );
@@ -74,14 +68,6 @@ const AlbumNameTab: React.FC<{ albumName: string }> = ({ albumName }) => {
     <Link to={url} className="tab_album_name tab" data-active={active}>
       {albumName}
     </Link>
-  );
-};
-
-const MenuOpenButton: React.FC<{ onClick: () => void }> = ({ ...props }) => {
-  return (
-    <div className="menu-open-button" {...props}>
-      <Hanburger />
-    </div>
   );
 };
 

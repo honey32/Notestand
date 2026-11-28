@@ -2,24 +2,27 @@
 @use 'icon/icon';
 
 #menubar {
-  &[hidden] {
+  &:not(:popover-open) {
     display: none;
   }
+
   display: flex;
   flex-direction: column;
   position: fixed;
+  inset: auto;
   top: 0.5rem;
   right: 0.5rem;
   width: 12rem;
+  height: fit-content;
   max-width: 100vw;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: visible;
+  color: inherit;
   background-color: var(--color-bg-popup);
   box-shadow: 0 1px 12px hsl(0 0% 0% / 0.2);
-  z-index: 20;
   border-radius: 2px;
-
-  &.hidden {
-    display: none;
-  }
 }
 
 @mixin menu-m-interaction {
