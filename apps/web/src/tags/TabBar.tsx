@@ -18,7 +18,7 @@ export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
   const currentScoreId = useCurrentScoreId();
   const openMenu = useSetAtom(menuOpenAtom);
 
-  function onTabListOpen(e: React.MouseEvent<HTMLDivElement>) {
+  function onTabListOpen(_e: React.MouseEvent<HTMLDivElement>) {
     // activateRipple(e.currentTarget, () => {
     setTabListOpen((v) => !v);
     // });

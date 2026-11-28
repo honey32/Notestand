@@ -2,13 +2,8 @@ import { Album } from '../album';
 const Dexie: new (s: string) => { version(i: number): any } =
   require('dexie').default.Dexie;
 
-interface IAlbum {
-  id: string;
-  name: string;
-}
-
 class MyDB extends Dexie {
-  albums: any; // Dexie.Table<IAlbum, string>
+  albums: any; // Dexie.Table<{ id: string; name: string }, string>
   constructor() {
     super('Notestand');
     this.version(1).stores({
@@ -24,7 +19,7 @@ export namespace persistant {
     try {
       const data = await db.albums.get(album.id);
       return !!data;
-    } catch (e) {
+    } catch {
       return false;
     }
   }

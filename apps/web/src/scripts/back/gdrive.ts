@@ -12,13 +12,12 @@ export interface GDriveFile {
 export type Request<T> = gapi.client.Request<T>;
 export type Response<T> = gapi.client.Response<T>;
 
-type GDriveException = OfflineException | WrappedException;
 export class OfflineException {}
 export class WrappedException {
   constructor(public wrapped: any) {}
 }
 
-let account: string = '';
+let _account: string = '';
 
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive';
 
@@ -102,7 +101,7 @@ class GDriveHandler {
   async #tryRestoreSession() {
     try {
       await this.#requestAccessToken({ prompt: '' });
-      account = await this.#fetchUserDisplayName();
+      _account = await this.#fetchUserDisplayName();
       this.#initialized = true;
     } catch {
       this.#initialized = false;
@@ -145,7 +144,7 @@ class GDriveHandler {
   async signIn(): Promise<string> {
     await this.#requestAccessToken({ prompt: 'select_account' });
     const displayName = await this.#fetchUserDisplayName();
-    account = displayName;
+    _account = displayName;
     this.#initialized = true;
     return displayName;
   }
@@ -159,7 +158,7 @@ class GDriveHandler {
     } else {
       gapi.client.setToken(null);
     }
-    account = '';
+    _account = '';
     this.#initialized = false;
   }
 

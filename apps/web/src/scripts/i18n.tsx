@@ -103,7 +103,7 @@ export const LocaleContextProvider: React.FC<LocaleContextProviderProps> = ({
       if (!l) return;
 
       setLocale(l);
-    } catch (e) {}
+    } catch {}
   }, []);
 
   useEffect(() => {
@@ -115,7 +115,7 @@ export const LocaleContextProvider: React.FC<LocaleContextProviderProps> = ({
       value={(s) => {
         try {
           localStorage.setItem('locale', s);
-        } catch (e) {}
+        } catch {}
         setLocale(s);
       }}
     >

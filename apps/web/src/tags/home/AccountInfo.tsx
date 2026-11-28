@@ -1,4 +1,4 @@
-import { GDrive, useAccount } from '../../scripts/back/gdrive';
+import { useAccount } from '../../scripts/back/gdrive';
 import { useLocale } from '../../scripts/i18n';
 import * as React from 'react';
 
@@ -47,11 +47,3 @@ export const SignInButton: React.FC = () => {
     </div>
   );
 };
-
-function clickSignIn() {
-  GDrive.signIn();
-}
-
-function clickSignOut() {
-  GDrive.signOut();
-}

@@ -52,23 +52,3 @@ const Tab: React.FC<{ tune: Tune }> = ({ tune }) => {
     </Link>
   );
 };
-
-function onclick(e: Event) {
-  const target = e.target as HTMLElement;
-  // e.stopPropagation();
-  // const elemCloseButton = target.closest(".tab_close_button");
-  // if (elemCloseButton) {
-  //   activateRipple(elemCloseButton, () => {
-  //     closeTune(target.closest(".tab")["bound-tab"] as Tune);
-  //     isTabListOpen.value = scoreManager.scores.value.length > 0;
-  //   });
-  //   return true;
-  // }
-  // const elemTab = target.closest(".tab");
-  // if (elemTab) {
-  //   activateRipple(elemTab, () => {
-  //     openTune((elemTab["bound-tab"] as Tune).id);
-  //     isTabListOpen.value = false;
-  //   });
-  // }
-}

@@ -10,13 +10,12 @@ import { LoadingSpinner } from './commons/LoadingSpinner';
 import { activateRipple } from './commons/ripple';
 import { SignInButton } from './home/AccountInfo';
 import { Ctxmenu } from './Menubar';
-import { getScrollOriginElement } from './utils';
 import { useScrollSave } from '../scripts/useSaveScroll';
 import { ctxMenuAtom } from './ctxMenuAtom';
 
 type AppState = 'score' | 'album' | 'else';
 
-const useTwin = <T extends unknown>(initial: [T, T]) => {
+const useTwin = <T,>(initial: [T, T]) => {
   const [[last, current], setTwin] = useState(initial);
   const update = React.useCallback(
     (next: T) => setTwin(([, current]) => [current, next]),

@@ -1,5 +1,5 @@
 export function wait(ms: number): Promise<void> {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     setTimeout(() => {
       resolve();
     }, ms);
@@ -7,10 +7,8 @@ export function wait(ms: number): Promise<void> {
 }
 
 export function waitLowPriority(ms_fallback: number = 4000): Promise<void> {
-  // @ts-ignore
   return window.requestIdleCallback
-    ? new Promise((resolve, reject) => {
-        // @ts-ignore
+    ? new Promise((resolve) => {
         window.requestIdleCallback(() => resolve());
       })
     : wait(ms_fallback);
@@ -20,7 +18,7 @@ export function run<A>(fn: () => A): A {
   return fn();
 }
 
-export function throttled<Args extends any[], R>(
+export function throttled<_Args extends any[], R>(
   fn: (...args: any[]) => R,
   spanMs: number
 ) {

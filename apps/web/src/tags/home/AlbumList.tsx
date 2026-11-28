@@ -1,4 +1,3 @@
-import { activateRipple } from '../commons/ripple';
 import { Album } from '../../scripts/album';
 import { useState, useEffect } from 'react';
 import { DAO } from '../../scripts/dao/dao';

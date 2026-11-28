@@ -119,7 +119,7 @@ export const Ctxmenu: React.FC<{
       // setMenuOpen(false);
     });
   };
-  const onCloseCtxMenu = (e) => {
+  const onCloseCtxMenu = (_e) => {
     setContextMenu(null);
   };
   return (
