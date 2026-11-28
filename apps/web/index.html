@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+  <head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-113931778-1"
+    ></script>
+    <script type="module">
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+
+      gtag('config', 'UA-113931778-1');
+
+      window.addEventListener('error', function (e) {
+        gtag('event', 'exception', { description: e.error, fatal: false });
+      });
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,max-scale=1,user-scalable=no"
+    />
+    <link rel="stylesheet" href="./src/tags/app.scss" />
+    <link rel="manifest" href="./notestand.webmanifest" />
+    <title>Notestand</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: sans-serif;
+      }
+
+      * {
+        cursor: default;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app_root"></div>
+    <script id="script_nend_params" type="text/javascript">
+      var nend_params = {
+        media: 52807,
+        site: 289529,
+        spot: 845236,
+        type: 10,
+        oriented: 1,
+      };
+    </script>
+    <script
+      id="script_nend_ad_loader"
+      type="text/javascript"
+      src="https://js1.nend.net/js/nendAdLoader.js"
+    ></script>
+
+    <script>
+      if (!Symbol['asyncIterator']) {
+        Symbol['asyncIterator'] = Symbol();
+      }
+    </script>
+    <script src="./src/scripts/r_main.ts" type="module"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js" defer></script>
+    <script>
+      // onload だと、ESModule である r_main の読み込み完了を待ってくれないっぽいので、確実な方法で待ち受ける。
+      document.addEventListener('DOMContentLoaded', () => {
+        checkGis();
+        checkAuth();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+@use 'sass:meta';
+@use 'theme';
+
+body {
+  color: #333;
+  font-family: sans-serif;
+  --color-text-hint: rgb(0 0 0 / 0.5);
+  --color-accent: hsl(18 82% 60%);
+  --color-bg: white;
+  --color-bg-popup: var(--color-bg);
+  --color-bg-hover: #f6f6f6;
+  --color-ripple: #ddd;
+  background-color: var(--color-bg);
+
+  &[data-uitheme='dark'] {
+    --color-text-hint: rgb(255 255 255 / 0.5);
+    --color-accent: hsl(18 82% 50%);
+    --color-bg: #1a1a1a;
+    --color-bg-popup: #222;
+    --color-bg-hover: #2a2a2a;
+    --color-ripple: #333;
+    color: #ddd;
+  }
+
+  &[data-uitheme='sepia'] {
+    --color-bg: #fffce8;
+    color: #504222;
+    --color-bg-hover: #f3efd6;
+    --color-ripple: #e6e1c4;
+  }
+}
+
+a:any-link,
+a:-webkit-any-link {
+  @include theme.on-dark-theme {
+    color: hsl(240 90% 80%);
+  }
+}
+
+@include meta.load-css('commons/load_spinner.scss');
+@include meta.load-css('commons/toast.scss');
+@include meta.load-css('icon/icon_styles.scss');
+
+@include meta.load-css('home/home.scss');
+@include meta.load-css('main_view.scss');
+@include meta.load-css('tabbar/tabbar_styles.scss');
+@include meta.load-css('menubar.scss');
+@include meta.load-css('mb_tab_list.scss');
+@include meta.load-css('tune_list.scss');
+@include meta.load-css('score.scss');

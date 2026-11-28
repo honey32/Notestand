@@ -1,0 +1,16 @@
+node_modules
+.rpt2_cache
+.cache
+.parcel-cache
+.turbo
+tsconfig.tsbuildinfo
+
+.env
+.env.*
+
+firebase-debug.log
+.firebase
+
+# TODO: これはやめよう…
+apps/web/public/app
+apps/web/public/carlo
