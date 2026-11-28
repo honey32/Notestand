@@ -3,7 +3,7 @@
 /// <reference path="./gapi-client-gis.d.ts" />
 
 import { wait, run, waitLowPriority } from '../util/lazy';
-import { atom, useAtom } from 'jotai';
+import { atom, getDefaultStore, useAtomValue } from 'jotai';
 
 export interface GDriveFile {
   name: string;
@@ -23,17 +23,18 @@ const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive';
 
 const accountAtom = atom('');
 
+function setAccountName(name: string) {
+  _account = name;
+  getDefaultStore().set(accountAtom, name);
+}
+
 export function useAccount() {
-  const [name, setName] = useAtom(accountAtom);
-  const signIn = async () => {
-    const displayName = await GDrive.signIn();
-    setName(displayName);
+  const name = useAtomValue(accountAtom);
+  return {
+    name,
+    signIn: () => GDrive.signIn(),
+    signOut: () => GDrive.signOut(),
   };
-  const signOut = () => {
-    GDrive.signOut();
-    setName('');
-  };
-  return { signIn, signOut, name };
 }
 
 //#region GDriveHandler
@@ -101,7 +102,7 @@ class GDriveHandler {
   async #tryRestoreSession() {
     try {
       await this.#requestAccessToken({ prompt: '' });
-      _account = await this.#fetchUserDisplayName();
+      setAccountName(await this.#fetchUserDisplayName());
       this.#initialized = true;
     } catch {
       this.#initialized = false;
@@ -144,7 +145,7 @@ class GDriveHandler {
   async signIn(): Promise<string> {
     await this.#requestAccessToken({ prompt: 'select_account' });
     const displayName = await this.#fetchUserDisplayName();
-    _account = displayName;
+    setAccountName(displayName);
     this.#initialized = true;
     return displayName;
   }
@@ -158,7 +159,7 @@ class GDriveHandler {
     } else {
       gapi.client.setToken(null);
     }
-    _account = '';
+    setAccountName('');
     this.#initialized = false;
   }
 
