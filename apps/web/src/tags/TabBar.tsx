@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useId } from 'react';
 import { Link } from 'react-router';
 import { useSetAtom } from 'jotai';
 import { useCloseScore, useOpenScores } from '../scripts/scores';
@@ -16,6 +17,7 @@ export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
   const setTabListOpen = useSetAtom(mbTabListOpenAtom);
   const scoresOpen = useOpenScores();
   const currentScoreId = useCurrentScoreId();
+  const menuId = useId();
   function onTabListOpen(_e: React.MouseEvent<HTMLDivElement>) {
     // activateRipple(e.currentTarget, () => {
     setTabListOpen((v) => !v);
@@ -40,8 +42,8 @@ export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
         <Tabs />
       </div>
       <MbTabList scores={scoresOpen} />
-      <MenuOpenButton />
-      <Menubar />
+      <MenuOpenButton menuId={menuId} />
+      <Menubar menuId={menuId} />
     </div>
   );
 };

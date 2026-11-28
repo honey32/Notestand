@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import { useSetAtom } from 'jotai';
 import { Album } from '../scripts/album';
 import { DAO } from '../scripts/dao/dao';
@@ -12,40 +12,42 @@ import { activateRipple } from './commons/ripple';
 import { Cross, Hanburger } from './icon/Icons';
 import { ctxMenuAtom } from './ctxMenuAtom';
 
-const MENU_ID = 'menubar';
-
-function hideMenubar() {
-  document.getElementById(MENU_ID)?.hidePopover();
-}
-
 // React 18 の JSX 型に popover 属性がないため、ref で DOM に付けている。
 // TODO: React を上げたら、これらの ref をやめて要素へ popover / popoverTarget を直書きできる。
-function attachAutoPopover(node: HTMLDivElement | null) {
-  if (!node) return;
-  node.popover = 'auto';
-}
+export const MenuOpenButton: React.FC<{ menuId: string }> = ({ menuId }) => {
+  const setInvoker = useCallback(
+    (node: HTMLButtonElement | null) => {
+      if (!node) return;
+      node.setAttribute('popovertarget', menuId);
+      node.popoverTargetAction = 'toggle';
+    },
+    [menuId]
+  );
 
-function attachMenuInvoker(node: HTMLButtonElement | null) {
-  if (!node) return;
-  node.setAttribute('popovertarget', MENU_ID);
-  node.popoverTargetAction = 'toggle';
-}
-
-export const MenuOpenButton: React.FC = () => {
   return (
-    <button type="button" className="menu-open-button" ref={attachMenuInvoker}>
+    <button type="button" className="menu-open-button" ref={setInvoker}>
       <Hanburger />
     </button>
   );
 };
 
-export const Menubar: React.FC = () => {
+export const Menubar: React.FC<{ menuId: string }> = ({ menuId }) => {
   const [i18n] = useLocale();
   const [q] = useQueryParam();
   const state = q.has('score') ? 'Score' : 'Album';
   const itemId = q.get('score') ?? q.get('album');
   const closeScore = useCloseScore();
   const toggleTheme = useToggleTheme();
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  const setMenuNode = useCallback((node: HTMLDivElement | null) => {
+    menuRef.current = node;
+    if (node) node.popover = 'auto';
+  }, []);
+
+  const hideMenubar = useCallback(() => {
+    menuRef.current?.hidePopover();
+  }, []);
 
   const onOpenScoreFile = useCallback(
     (e: React.MouseEvent) => {
@@ -54,7 +56,7 @@ export const Menubar: React.FC = () => {
         hideMenubar();
       });
     },
-    [itemId]
+    [itemId, hideMenubar]
   );
 
   function onCloseTab(e: React.MouseEvent) {
@@ -85,7 +87,7 @@ export const Menubar: React.FC = () => {
   }
 
   return (
-    <div id={MENU_ID} ref={attachAutoPopover}>
+    <div id={menuId} className="menubar" ref={setMenuNode}>
       <div id="menu-close-button" onClick={onCloseMenu}>
         <Cross />
       </div>

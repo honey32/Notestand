@@ -1,7 +1,7 @@
 @use 'commons/commons';
 @use 'icon/icon';
 
-#menubar {
+.menubar {
   &:not(:popover-open) {
     display: none;
   }
@@ -30,7 +30,7 @@
   @include commons.rippleable;
 }
 
-#menubar .menu_item {
+.menubar .menu_item {
   padding: 1rem 0.8rem;
   line-height: 1;
   @include menu-m-interaction();
