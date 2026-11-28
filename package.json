@@ -8,8 +8,8 @@
     "web#build": "turbo run @repo/web-app#build",
     "web#deploy": "turbo run @repo/web-app#deploy",
     "test": "turbo run test",
-    "lint": "turbo run lint && pnpm run lint:prettier",
-    "fix": "turbo run fix && pnpm run fix:prettier",
+    "lint": "pnpm run lint:prettier && turbo run lint",
+    "fix": "pnpm run fix:prettier && turbo run fix",
     "lint:prettier": "prettier --check .",
     "fix:prettier": "prettier --check . --write",
     "format": "pnpm run fix:prettier"
