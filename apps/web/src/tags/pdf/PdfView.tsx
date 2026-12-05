@@ -16,7 +16,6 @@ interface DocProps {
 
 export const PdfDocument: React.FC<DocProps> = React.memo(
   ({ pages, file, onLoadSuccess, onLoadError }) => {
-    console.log('rerender');
     return (
       <Document
         file={file}

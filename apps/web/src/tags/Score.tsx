@@ -24,13 +24,11 @@ function useWakeLock() {
     if (score && !lockRef.current) {
       if ('wakeLock' in window.navigator) {
         navigator.wakeLock.request('screen').then((wl) => {
-          console.log('locked');
           lockRef.current = wl;
         });
       }
     }
     if (!score && lockRef.current) {
-      console.log('unlocked');
       lockRef.current.release();
       lockRef.current = undefined;
     }
