@@ -16,6 +16,8 @@ export default defineConfig(
       'public/app/**',
       'node_modules/**',
       '.parcel-cache/**',
+      '.storybook/**',
+      'storybook-static/**',
       'eslint.config.mts',
       // Excluded from tsconfig / not yet linted with project service
       'src/tags/tags.ts',

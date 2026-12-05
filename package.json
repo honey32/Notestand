@@ -5,6 +5,7 @@
   "description": "Notestand monorepo",
   "scripts": {
     "web#dev": "turbo run @repo/web-app#dev",
+    "web#storybook": "turbo run @repo/web-app#storybook",
     "web#build": "turbo run @repo/web-app#build",
     "web#deploy": "turbo run @repo/web-app#deploy",
     "test": "turbo run test",

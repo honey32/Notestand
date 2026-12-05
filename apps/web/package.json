@@ -20,7 +20,9 @@
     "lint:eslint": "eslint .",
     "lint:tsc": "tsc -b --noEmit",
     "fix": "pnpm run --sequential \"/^fix:/\"",
-    "fix:eslint": "eslint . --fix"
+    "fix:eslint": "eslint . --fix",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "browserslist": [
     "> 5%"
@@ -41,6 +43,7 @@
     "@parcel/packager-raw-url": "^2.12.0",
     "@parcel/transformer-sass": "^2.12.0",
     "@parcel/transformer-webmanifest": "^2.12.0",
+    "@storybook/react-vite": "11.0.2",
     "@tsconfig/create-react-app": "^2.0.11",
     "@tsconfig/node-ts": "^23.6.4",
     "@tsconfig/node24": "^24.0.4",
@@ -61,6 +64,7 @@
     "parcel": "^2.12.0",
     "process": "^0.11.10",
     "sass": "^1.100.0",
+    "storybook": "11.0.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
   }

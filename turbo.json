@@ -11,6 +11,10 @@
       "persistent": true,
       "env": ["GD_API_KEY", "GD_CLIENT_ID"]
     },
+    "storybook": {
+      "cache": false,
+      "persistent": true
+    },
     "deploy": {
       "dependsOn": ["build"],
       "cache": false,

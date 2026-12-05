@@ -12,6 +12,7 @@
   "exclude": [
     "./tags/commons/toast.ts",
     "./tags/home/NendAd.tsx",
-    "./tags/tags.ts"
+    "./tags/tags.ts",
+    "**/*.stories.tsx"
   ]
 }
