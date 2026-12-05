@@ -16,7 +16,7 @@ import { tabListOpenAtom } from './MbTabList';
 import { PdfDocument, useScoreLoader } from './pdf/Document';
 
 function useWakeLock() {
-  const lockRef = useRef<WakeLockSentinel>();
+  const lockRef = useRef<WakeLockSentinel | undefined>(undefined);
   const { search } = useLocation();
   const [q] = useQueryParam();
   useEffect(() => {

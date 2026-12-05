@@ -1,8 +1,10 @@
 import { manifest, version } from '@parcel/service-worker';
 
+const extra = ['/app/pdf.worker.min.mjs'];
+
 async function install() {
   const cache = await caches.open(version);
-  await cache.addAll(manifest);
+  await cache.addAll(manifest.concat(extra));
 }
 addEventListener('install', (e) => e.waitUntil(install()));
 

@@ -125,7 +125,7 @@ const ItemTune: React.FC<{ tune: Tune; saveScroll: () => void }> = ({
   const albumId = useCurrentAlbumId();
   const ctxmenuOpen = contextOpenFor === tune.id;
   const navigate = useNavigate();
-  const ref = useRef<HTMLDivElement>();
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const listener = (ev: MouseEvent | TouchEvent) => {
