@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { pdfjs } from 'react-pdf';
+import type { StoryObj } from '@storybook/react-vite';
 import preview from '../../../.storybook/preview';
 import sampleUrl from './sample-score.pdf?url';
 import { PdfDocument } from './PdfView';
@@ -136,6 +137,7 @@ const meta = preview.meta({
   parameters: { layout: 'fullscreen' },
 });
 
+// composite の宣言出力が Storybook の推論型を名前にできない。
 export const ScoreLayout = meta.story({
   render: () => <PdfStory />,
-});
+}) as StoryObj;

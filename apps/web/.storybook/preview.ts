@@ -1,5 +1,11 @@
-import { definePreview } from '@storybook/react-vite';
+import {
+  definePreview,
+  type ReactPreview,
+  type ReactTypes,
+} from '@storybook/react-vite';
 
-export default definePreview({
+const preview: ReactPreview<ReactTypes> = definePreview({
   addons: [],
 });
+
+export default preview;

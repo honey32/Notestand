@@ -23,7 +23,6 @@ export default defineConfig(
       'src/tags/tags.ts',
       'src/tags/commons/toast.ts',
       'src/tags/home/NendAd.tsx',
-      '**/*.stories.tsx',
     ],
   },
   {

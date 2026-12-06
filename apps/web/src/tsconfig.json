@@ -8,11 +8,10 @@
     "jsx": "react-jsx",
     "strict": false
   },
-  "include": ["./**/*"],
+  "include": ["./**/*", "../.storybook/preview.ts"],
   "exclude": [
     "./tags/commons/toast.ts",
     "./tags/home/NendAd.tsx",
-    "./tags/tags.ts",
-    "**/*.stories.tsx"
+    "./tags/tags.ts"
   ]
 }
