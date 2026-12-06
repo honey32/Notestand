@@ -12,20 +12,14 @@ import { activateRipple } from './commons/ripple';
 import { Cross, Hanburger } from './icon/Icons';
 import { ctxMenuAtom } from './ctxMenuAtom';
 
-// React 18 の JSX 型に popover 属性がないため、ref で DOM に付けている。
-// TODO: React を上げたら、これらの ref をやめて要素へ popover / popoverTarget を直書きできる。
 export const MenuOpenButton: React.FC<{ menuId: string }> = ({ menuId }) => {
-  const setInvoker = useCallback(
-    (node: HTMLButtonElement | null) => {
-      if (!node) return;
-      node.setAttribute('popovertarget', menuId);
-      node.popoverTargetAction = 'toggle';
-    },
-    [menuId]
-  );
-
   return (
-    <button type="button" className="menu-open-button" ref={setInvoker}>
+    <button
+      type="button"
+      className="menu-open-button"
+      popoverTarget={menuId}
+      popoverTargetAction="toggle"
+    >
       <Hanburger />
     </button>
   );
@@ -39,11 +33,6 @@ export const Menubar: React.FC<{ menuId: string }> = ({ menuId }) => {
   const closeScore = useCloseScore();
   const toggleTheme = useToggleTheme();
   const menuRef = useRef<HTMLDivElement>(null);
-
-  const setMenuNode = useCallback((node: HTMLDivElement | null) => {
-    menuRef.current = node;
-    if (node) node.popover = 'auto';
-  }, []);
 
   const hideMenubar = useCallback(() => {
     menuRef.current?.hidePopover();
@@ -87,7 +76,7 @@ export const Menubar: React.FC<{ menuId: string }> = ({ menuId }) => {
   }
 
   return (
-    <div id={menuId} className="menubar" ref={setMenuNode}>
+    <div id={menuId} className="menubar" popover="auto" ref={menuRef}>
       <div id="menu-close-button" onClick={onCloseMenu}>
         <Cross />
       </div>

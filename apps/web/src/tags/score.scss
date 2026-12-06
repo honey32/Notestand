@@ -96,10 +96,16 @@
 }
 
 .react-pdf__Page {
+  // react-pdf が inline で min-width: min-content を付ける。
+  // 負けると flex が各ページを縮め、全ページの合計で横幅いっぱいになる。
+  flex: 0 0 100%;
   width: 100%;
-  min-width: 100%;
+  min-width: 100% !important;
+  max-width: 100%;
+  height: 100%;
   overflow: hidden;
-  &__svg {
+
+  &__canvas {
     scroll-snap-align: start;
     display: block;
     width: auto !important;
@@ -108,15 +114,6 @@
     margin-right: auto;
     margin-left: auto;
     object-fit: contain;
-    order: 1;
-
-    svg {
-      width: auto;
-      height: 100%;
-      max-width: 100%;
-      display: block;
-      margin: auto;
-    }
 
     @include theme.on-dark-theme {
       filter: invert(90%);
@@ -130,9 +127,11 @@
   @media screen and (orientation: landscape) {
     text-align: center;
     &:not(:only-child) {
+      flex-basis: 50%;
       width: 50%;
-      min-width: 50%;
-      .react-pdf__Page__svg {
+      min-width: 50% !important;
+      max-width: 50%;
+      .react-pdf__Page__canvas {
         min-width: 50%;
       }
     }
