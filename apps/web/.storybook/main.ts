@@ -9,7 +9,10 @@ function pdfWorkerPlugin() {
       const normalized = id.replaceAll('\\', '/');
       if (!normalized.endsWith('/src/tags/pdf/PdfView.tsx')) return null;
       if (!code.includes("'/app/pdf.worker.min.mjs'")) return null;
-      const replaced = code.replace("'/app/pdf.worker.min.mjs'", 'pdfWorkerUrl');
+      const replaced = code.replace(
+        "'/app/pdf.worker.min.mjs'",
+        'pdfWorkerUrl'
+      );
       return {
         code: `import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'\n${replaced}`,
         map: null,
