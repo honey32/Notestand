@@ -15,3 +15,6 @@ updates:
       # ESLint 10 は既存設定と互換がない
       - dependency-name: 'eslint'
         versions: ['>=10.0.0']
+      # TypeScript 7 は既存設定と互換がない
+      - dependency-name: 'typescript'
+        versions: ['>=7.0.0']
