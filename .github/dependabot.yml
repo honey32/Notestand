@@ -11,3 +11,7 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: 'development'
+    ignore:
+      # ESLint 10 は既存設定と互換がない
+      - dependency-name: 'eslint'
+        versions: ['>=10.0.0']
