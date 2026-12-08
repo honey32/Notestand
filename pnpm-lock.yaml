@@ -1,97 +1,3 @@
----
-lockfileVersion: '9.0'
-
-importers:
-
-  .:
-    configDependencies: {}
-    packageManagerDependencies:
-      '@pnpm/exe':
-        specifier: 10.34.1
-        version: 10.34.1
-      pnpm:
-        specifier: 10.34.1
-        version: 10.34.1
-
-packages:
-
-  '@pnpm/exe@10.34.1':
-    resolution: {integrity: sha512-9jXqC9yXXG+k5W8X0QaS/w0V1WxaG5YsbFKzNGf/HBVPWMCXqdS+cj7IanMF/tiH9DueGgGIlu2pYqsc1S/Qrw==}
-    hasBin: true
-
-  '@pnpm/linux-arm64@10.34.1':
-    resolution: {integrity: sha512-+43SMfHxZ2k0edYSfH2NHX1Q3XPc0eK9HYfOVpecKJT8+bqkT3Et+jFNvLON130YNbKLtMeAgouiatS4ynSj7A==}
-    cpu: [arm64]
-    os: [linux]
-    hasBin: true
-
-  '@pnpm/linux-x64@10.34.1':
-    resolution: {integrity: sha512-ntzea1dH4koiIiWiamDViXYGFgEl6n5OwV4MiEwobHM/oEcqZ8rsose6YcS+cckVX2IWCW7dMZM6RNEAH3iPOw==}
-    cpu: [x64]
-    os: [linux]
-    hasBin: true
-
-  '@pnpm/macos-arm64@10.34.1':
-    resolution: {integrity: sha512-k3omdunz+V9DGX4rscnd+Jtrx60XMgeuaVU7RyIF16T4kNSRLgB64dh6klzLgkgrJD/chpt/ftBgH7Px6dVqDw==}
-    cpu: [arm64]
-    os: [darwin]
-    hasBin: true
-
-  '@pnpm/macos-x64@10.34.1':
-    resolution: {integrity: sha512-pNknAAYbvULxhdLRKekjHZj5Xb4RekQeSBJC3W8J+WrA4Oq067uloqO6cl0D5R2vDStY79PeV0o094NqkoOfVw==}
-    cpu: [x64]
-    os: [darwin]
-    hasBin: true
-
-  '@pnpm/win-arm64@10.34.1':
-    resolution: {integrity: sha512-EKe+kI7Bx+tuCEi4E2l4GIf649m4Mrbp7gaCV9I9DKr6pui1h5KT8d2BryRwxve7rQUvTGlf5QxUlDBrDw+cJg==}
-    cpu: [arm64]
-    os: [win32]
-    hasBin: true
-
-  '@pnpm/win-x64@10.34.1':
-    resolution: {integrity: sha512-cf9NY61LEBL64ATVieMaCjXut5+lyMNwC/IFlfEDxio4RYsMR+/Pac+LlcdGq734i7W1foTRTV7xMeDZaa3dRw==}
-    cpu: [x64]
-    os: [win32]
-    hasBin: true
-
-  pnpm@10.34.1:
-    resolution: {integrity: sha512-tY+95tymapKVOAIVgfZItFcLbKGbGOfL1/LAenskRUFVOI2s3wjyrzZ46IptH+BPnWCd8kv1FzWgYOoEGzdKtw==}
-    engines: {node: '>=18.12'}
-    hasBin: true
-
-snapshots:
-
-  '@pnpm/exe@10.34.1':
-    optionalDependencies:
-      '@pnpm/linux-arm64': 10.34.1
-      '@pnpm/linux-x64': 10.34.1
-      '@pnpm/macos-arm64': 10.34.1
-      '@pnpm/macos-x64': 10.34.1
-      '@pnpm/win-arm64': 10.34.1
-      '@pnpm/win-x64': 10.34.1
-
-  '@pnpm/linux-arm64@10.34.1':
-    optional: true
-
-  '@pnpm/linux-x64@10.34.1':
-    optional: true
-
-  '@pnpm/macos-arm64@10.34.1':
-    optional: true
-
-  '@pnpm/macos-x64@10.34.1':
-    optional: true
-
-  '@pnpm/win-arm64@10.34.1':
-    optional: true
-
-  '@pnpm/win-x64@10.34.1':
-    optional: true
-
-  pnpm@10.34.1: {}
-
----
 lockfileVersion: '9.0'
 
 settings:
@@ -139,8 +45,8 @@ importers:
         specifier: ^2.0.4
         version: 2.0.4
       jotai:
-        specifier: ^2.20.1
-        version: 2.20.1(@babel/core@7.29.17)(@babel/template@7.29.17)(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^3.1.0
+        version: 3.1.0(@types/react@19.3.3)(react@19.3.1)
       pdfjs-dist:
         specifier: 6.5.438
         version: 6.5.438
@@ -3569,19 +3475,13 @@ packages:
   jose@6.3.0:
     resolution: {integrity: sha512-LlJZRLi7aBKfJWPFaikQ28HrxWWDU6a0j6zW0L/N+4rpZ5zdTWuf6QlBwGlsJufZuh/rajqt1Hx4JIZ6LaSqFg==}
 
-  jotai@2.20.1:
-    resolution: {integrity: sha512-dnuKfU/GLi8B28RRMjQ3AfoN7kfzP8o41+AX2FmITZqEMY8PHnjABq+VkEooomLwYaGjda+pgy0yFSjaHX/ZPg==}
-    engines: {node: '>=12.20.0'}
+  jotai@3.1.0:
+    resolution: {integrity: sha512-WF8XycAynX1HqDuJuyG8RVqN/oXhXB6ZAbBXkvFt32zlpdlUMZT7I2jRbDqCOP42QCYmuBUiCfpWGl39o1sTfg==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
-      '@babel/core': '>=7.0.0'
-      '@babel/template': '>=7.0.0'
-      '@types/react': '>=17.0.0'
-      react: '>=17.0.0'
+      '@types/react': '>=18.0.0'
+      react: '>=18.0.0'
     peerDependenciesMeta:
-      '@babel/core':
-        optional: true
-      '@babel/template':
-        optional: true
       '@types/react':
         optional: true
       react:
@@ -9210,10 +9110,8 @@ snapshots:
 
   jose@6.3.0: {}
 
-  jotai@2.20.1(@babel/core@7.29.17)(@babel/template@7.29.17)(@types/react@19.3.3)(react@19.3.1):
+  jotai@3.1.0(@types/react@19.3.3)(react@19.3.1):
     optionalDependencies:
-      '@babel/core': 7.29.17
-      '@babel/template': 7.29.17
       '@types/react': 19.3.3
       react: 19.3.1
 
