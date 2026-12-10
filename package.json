@@ -17,15 +17,11 @@
   },
   "author": "Mitsu Takeuchi",
   "license": "UNLICENSED",
+  "packageManager": "pnpm@10.34.1",
   "devEngines": {
     "runtime": {
       "name": "node",
       "version": "^24.13.0",
-      "onFail": "download"
-    },
-    "packageManager": {
-      "name": "pnpm",
-      "version": "10.34.1",
       "onFail": "download"
     }
   },

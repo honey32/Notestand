@@ -10,7 +10,7 @@
 
 #### Node.js のバージョン
 
-`package.json` の `devEngines` に従う。Node は `devEngines.runtime`（現在 **^24.13.0**）、pnpm は `devEngines.packageManager`（現在 **10.34.1**）。要件を満たさない場合は `onFail: "download"` により自動取得する。
+`package.json` の指定に従う。Node は `devEngines.runtime`（現在 **^24.13.0**。満たさない場合は `onFail: "download"` で取得する）。pnpm は `packageManager`（現在 **pnpm@10.34.1**）。
 
 このバージョンでは TypeScript をトランスパイルせずそのまま実行できる。
 
