@@ -58,7 +58,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "firebase-tools": "^15.40.0",
+    "firebase-tools": "^16.0.1",
     "globals": "^17.15.0",
     "jiti": "^2.7.0",
     "parcel": "^2.12.0",
