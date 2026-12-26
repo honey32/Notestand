@@ -5,10 +5,11 @@ import { SignInButton } from '../AccountInfo/SignInButton';
 import * as React from 'react';
 import { HomeHeading } from './HomeHeading';
 import { LinkToAbout } from './LinkToAbout';
+import styles from './Home.module.scss';
 
 const Home: React.FC = () => {
   return (
-    <div>
+    <div className={styles.home}>
       <HomeHeading />
       <AlbumList />
       <SignInButton />

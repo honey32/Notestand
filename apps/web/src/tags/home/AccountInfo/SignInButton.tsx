@@ -1,6 +1,7 @@
 import { useAccount } from '../../../scripts/back/gdrive';
 import { useLocale } from '../../../scripts/i18n';
 import * as React from 'react';
+import styles from './SignInButton.module.scss';
 
 /** @public */
 export const SignInButton: React.FC = () => {
@@ -9,9 +10,9 @@ export const SignInButton: React.FC = () => {
   const { signIn, name } = useAccount();
 
   return (
-    <div className="signin_button_wrapper" hidden={!!name}>
+    <div className={styles.signin_button_wrapper} hidden={!!name}>
       <button
-        className="signin_button"
+        className={styles.signin_button}
         onClick={() => {
           signIn();
         }}
@@ -19,11 +20,11 @@ export const SignInButton: React.FC = () => {
         <img
           src="/image/google_logo_signin.png"
           alt=""
-          className="signin_button_icon"
+          className={styles.signin_button_icon}
           width="96"
           height="96"
         />
-        <div className="signin_button_text">{i18n.account.signIn}</div>
+        <div className={styles.signin_button_text}>{i18n.account.signIn}</div>
       </button>
     </div>
   );

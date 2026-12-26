@@ -7,6 +7,7 @@ import { Tune } from '../../scripts/tune';
 import { activateRipple } from '../commons/ripple';
 import { Cross } from '../icon/Cross';
 import { ctxMenuAtom } from '../ctxMenuAtom';
+import styles from './Ctxmenu.module.scss';
 
 /** @public */
 export const Ctxmenu: React.FC<{
@@ -25,14 +26,17 @@ export const Ctxmenu: React.FC<{
     setContextMenu(null);
   };
   return (
-    <div className="ctxmenu_wrap">
+    <div className={styles.ctxmenu_wrap}>
       {shown ? (
         <>
-          <div className="ctxmenu" onClick={onCloseCtxMenu}></div>
-          <div className="menu_item" onClick={onOpenScoreFile}>
+          <div onClick={onCloseCtxMenu}></div>
+          <div className={styles.menu_item} onClick={onOpenScoreFile}>
             {i18n.menu.openOriginal}
           </div>
-          <div className="menu_item menu_item_close" onClick={onCloseCtxMenu}>
+          <div
+            className={`${styles.menu_item} ${styles.menu_item_close}`}
+            onClick={onCloseCtxMenu}
+          >
             <Cross />
           </div>
         </>

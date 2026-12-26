@@ -1,0 +1,36 @@
+.home {
+  min-height: 100vh;
+
+  @media screen and (min-width: 40rem) {
+    background-color: rgb(0 0 0 / 0.01);
+  }
+}
+
+.home_heading {
+  display: flex;
+  align-items: baseline;
+}
+
+.home_heading_text {
+  font-size: 1.4rem;
+  padding: 1rem;
+  font-weight: bold;
+  flex-grow: 1;
+  flex-shrink: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @media screen and (min-width: 40rem) {
+    font-size: 1.6rem;
+  }
+}
+
+.account_slot {
+  flex-grow: 0;
+}
+
+.link_to_about_wrapper {
+  text-align: center;
+  margin: 1rem 0;
+}

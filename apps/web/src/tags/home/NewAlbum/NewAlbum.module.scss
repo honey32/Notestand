@@ -1,7 +1,7 @@
-@use '../theme';
-@use '../commons/commons';
+@use '../../theme';
+@use '../../commons/commons';
 
-#home_new_album {
+.home_new_album {
   margin: 1rem auto;
   max-width: 48rem;
   box-sizing: border-box;
@@ -27,7 +27,7 @@
   }
 }
 
-#home_new_album_input {
+.home_new_album_input {
   @include commons.reset-style-input;
   padding: 0.8rem;
   border-radius: 2px;
@@ -38,7 +38,7 @@
   margin: 1rem 0;
 }
 
-#home_new_album_button {
+.home_new_album_button {
   @include commons.reset-style-button;
   padding: 0.8rem;
   background-color: #445;

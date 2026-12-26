@@ -7,6 +7,7 @@ import { useQueryParam } from '../../scripts/state';
 import { useToggleTheme } from '../../scripts/theme';
 import { activateRipple } from '../commons/ripple';
 import { Cross } from '../icon/Cross';
+import styles from './Menubar.module.scss';
 
 /** @public */
 export const Menubar: React.FC<{ menuId: string }> = ({ menuId }) => {
@@ -60,24 +61,24 @@ export const Menubar: React.FC<{ menuId: string }> = ({ menuId }) => {
   }
 
   return (
-    <div id={menuId} className="menubar" popover="auto" ref={menuRef}>
-      <div id="menu-close-button" onClick={onCloseMenu}>
+    <div id={menuId} className={styles.menubar} popover="auto" ref={menuRef}>
+      <div className={styles.menu_close_button} onClick={onCloseMenu}>
         <Cross />
       </div>
-      <div className="menu_item" onClick={onOpenScoreFile}>
+      <div className={styles.menu_item} onClick={onOpenScoreFile}>
         {i18n.menu.openOriginal}
       </div>
       <div
-        className="menu_item"
+        className={styles.menu_item}
         hidden={state !== 'Score'}
         onClick={onCloseTab}
       >
         {i18n.menu.closeScore}
       </div>
-      <div className="menu_item" onClick={onToggleTheme}>
+      <div className={styles.menu_item} onClick={onToggleTheme}>
         {i18n.menu.toggleTheme}
       </div>
-      <div className="menu_item" onClick={onCopyCurrentUrl}>
+      <div className={styles.menu_item} onClick={onCopyCurrentUrl}>
         {i18n.menu.copyCurrentUrl}
       </div>
     </div>

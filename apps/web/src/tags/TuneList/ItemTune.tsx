@@ -6,6 +6,7 @@ import { useCurrentAlbumId } from '../../scripts/state';
 import { Tune } from '../../scripts/tune';
 import { Ctxmenu } from '../Menubar/Ctxmenu';
 import { ctxMenuAtom } from '../ctxMenuAtom';
+import styles from './TuneList.module.scss';
 
 export const ItemTune: React.FC<{ tune: Tune; saveScroll: () => void }> = ({
   tune,
@@ -22,7 +23,9 @@ export const ItemTune: React.FC<{ tune: Tune; saveScroll: () => void }> = ({
       const target = ev.target;
       if (target instanceof Node) {
         if (!ref.current?.contains(target)) {
-          if (!(target instanceof Element && target.closest('.tune_wrap'))) {
+          if (!(
+            target instanceof Element && target.closest('[data-tune-wrap]')
+          )) {
             openContextMenu(null);
           }
         }
@@ -43,9 +46,9 @@ export const ItemTune: React.FC<{ tune: Tune; saveScroll: () => void }> = ({
   }, [ctxmenuOpen]);
 
   return (
-    <div className="tune_wrap" ref={ref}>
+    <div className={styles.tune_wrap} data-tune-wrap="" ref={ref}>
       <div
-        className="tune"
+        className={styles.tune}
         onClick={() => {
           saveScroll();
           navigate(`/view?score=${tune.id}&album=${albumId}`);
@@ -55,7 +58,7 @@ export const ItemTune: React.FC<{ tune: Tune; saveScroll: () => void }> = ({
           openContextMenu(tune.id);
         }}
       >
-        <div className="tune_name">{tune.name}</div>
+        <div className={styles.tune_name}>{tune.name}</div>
       </div>
       <Ctxmenu item={tune} shown={ctxmenuOpen} />
     </div>

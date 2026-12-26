@@ -4,6 +4,7 @@ import { useCloseScore } from '../../scripts/scores';
 import { useCurrentAlbumId } from '../../scripts/state';
 import { Tune } from '../../scripts/tune';
 import { Cross } from '../icon/Cross';
+import styles from './TabBar.module.scss';
 
 interface TuneTabProps {
   tune: Tune;
@@ -20,9 +21,9 @@ export const TuneTab: React.FC<TuneTabProps> = ({ tune, viewed }) => {
   };
   const url = `/view?score=${tune.id}&album=${album}`;
   return (
-    <Link to={url} className="tab tab-tune" data-active={viewed}>
-      <div className="tab_name">{tune.name}</div>
-      <div className="tab_close" onClick={closeScore}>
+    <Link to={url} className={styles.tab} data-active={viewed}>
+      <div className={styles.tab_name}>{tune.name}</div>
+      <div className={styles.tab_close} onClick={closeScore}>
         <Cross />
       </div>
     </Link>

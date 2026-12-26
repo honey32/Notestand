@@ -1,28 +1,28 @@
 @use 'icon';
 
-svg.icon {
+.icon {
   width: icon.$icon-size;
   height: icon.$icon-size;
   stroke-width: 4px;
 }
 
-.icon.arrow {
+.arrow {
   stroke: currentColor;
   stroke-linejoin: round;
   fill: none;
 }
 
-.icon.hamburger {
+.hamburger {
   stroke: currentColor;
   stroke-linecap: round;
 }
 
-.icon.cross {
+.cross {
   stroke: currentColor;
   stroke-linecap: round;
 }
 
-.icon.tabs {
+.tabs {
   stroke: currentColor;
   stroke-linecap: round;
   fill: none;

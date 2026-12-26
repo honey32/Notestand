@@ -1,5 +1,6 @@
 import { useAccount } from '../../../scripts/back/gdrive';
 import { useLocale } from '../../../scripts/i18n';
+import styles from './AccountInfo.module.scss';
 
 /** @public */
 export function AccountInfo() {
@@ -8,10 +9,10 @@ export function AccountInfo() {
   const { signOut, name } = useAccount();
 
   return (
-    <div id="account_info" hidden={!name}>
-      <div id="account_name">{name}</div>
+    <div className={styles.account_info} hidden={!name}>
+      <div className={styles.account_name}>{name}</div>
       <button
-        id="account_inout_button"
+        className={styles.account_inout_button}
         onClick={() => {
           signOut();
         }}

@@ -4,6 +4,7 @@ import { useQueryParam } from '../../scripts/state';
 import { useCloseScore } from '../../scripts/scores';
 import { Tune } from '../../scripts/tune';
 import { Cross } from '../icon/Cross';
+import styles from './MbTabList.module.scss';
 
 export const Tab: React.FC<{ tune: Tune }> = ({ tune }) => {
   const [q] = useQueryParam();
@@ -17,9 +18,9 @@ export const Tab: React.FC<{ tune: Tune }> = ({ tune }) => {
     `/view?score=${tune.id}` +
     (q.has('album') ? `&album=${q.get('album')}` : '');
   return (
-    <Link className="tab" key={tune.id} to={linkUrl}>
-      <div className="tab_name">{tune.name}</div>
-      <div className="tab_close_button" onClick={closeScore}>
+    <Link className={styles.tab} key={tune.id} to={linkUrl}>
+      <div className={styles.tab_name}>{tune.name}</div>
+      <div className={styles.tab_close_button} onClick={closeScore}>
         <Cross />
       </div>
     </Link>

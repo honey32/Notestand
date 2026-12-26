@@ -3,6 +3,7 @@ import { Tune } from '../../scripts/tune';
 import { useGlobalEventListener } from '../utils';
 import { atom, useAtom } from 'jotai';
 import { Tab } from './Tab';
+import styles from './MbTabList.module.scss';
 
 /** @public */
 export const tabListOpenAtom = atom(false);
@@ -15,7 +16,9 @@ export const MbTabList: React.FC<{ scores: Tune[] }> = ({ scores }) => {
     'click',
     (e) => {
       const elem = e.target as HTMLElement;
-      if (!elem.closest('.mob_tab_list, .mob_tablist_open_button')) {
+      if (
+        !elem.closest('[data-mob-tab-list], [data-mob-tablist-open-button]')
+      ) {
         setTabListOpen(false);
       }
     },
@@ -23,7 +26,11 @@ export const MbTabList: React.FC<{ scores: Tune[] }> = ({ scores }) => {
   );
 
   return (
-    <div className="mob_tab_list" hidden={!isTabListOpen}>
+    <div
+      className={styles.mob_tab_list}
+      data-mob-tab-list=""
+      hidden={!isTabListOpen}
+    >
       {scores.map((tune) => (
         <Tab key={tune.id} tune={tune} />
       ))}

@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Link } from 'react-router';
 import { useQueryParam } from '../../scripts/state';
 import { Arrow } from '../icon/Arrow';
+import styles from './TabBar.module.scss';
 
 export const BackButton: React.FC = () => {
   const [q, err] = useQueryParam();
@@ -9,7 +10,7 @@ export const BackButton: React.FC = () => {
   const backUrl = shouldBackToHome ? '/' : `/view?album=${q.get('album')}`;
 
   return (
-    <Link to={backUrl} className="back_home tab">
+    <Link to={backUrl} className={`${styles.back_home} ${styles.tab}`}>
       <Arrow />
     </Link>
   );

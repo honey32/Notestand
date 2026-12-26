@@ -1,5 +1,5 @@
-@use 'commons/commons';
-@use 'icon/icon';
+@use '../commons/commons';
+@use '../icon/icon';
 
 .menubar {
   &:not(:popover-open) {
@@ -30,13 +30,13 @@
   @include commons.rippleable;
 }
 
-.menubar .menu_item {
+.menu_item {
   padding: 1rem 0.8rem;
   line-height: 1;
   @include menu-m-interaction();
 }
 
-#menu-close-button {
+.menu_close_button {
   @include icon.icon-wrapper();
   @include menu-m-interaction();
   align-self: flex-end;

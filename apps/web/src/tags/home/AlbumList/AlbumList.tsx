@@ -5,6 +5,7 @@ import { run } from '../../../scripts/util/lazy';
 import * as React from 'react';
 import { useCurrentAlbumId } from '../../../scripts/state';
 import { Link } from 'react-router';
+import styles from './AlbumList.module.scss';
 
 /** @public */
 export const AlbumList: React.FC = () => {
@@ -16,10 +17,14 @@ export const AlbumList: React.FC = () => {
   }, [currentAlbumId]);
 
   return (
-    <div id="container_albums">
+    <div className={styles.container_albums}>
       {recentAlbums.map((album) => [
-        <Link to={`/view?album=${album.id}`} className="album" key={album.id}>
-          <div className="tab_album_name">{album.name}</div>
+        <Link
+          to={`/view?album=${album.id}`}
+          className={styles.album}
+          key={album.id}
+        >
+          <div>{album.name}</div>
         </Link>,
       ])}
     </div>

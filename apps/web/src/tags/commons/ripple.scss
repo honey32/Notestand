@@ -1,6 +1,7 @@
 @mixin rippleable() {
   transition: 75ms background-color ease-out;
-  &.ripple-active {
+  // JS が付ける ripple-active はハッシュしない
+  &:global(.ripple-active) {
     background-color: var(--color-ripple);
   }
 }

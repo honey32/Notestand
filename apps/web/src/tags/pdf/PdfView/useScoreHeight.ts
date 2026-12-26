@@ -6,7 +6,7 @@ export function useScoreHeight(pageElement: HTMLElement | null) {
   const [height, setHeight] = useState<number>();
 
   useEffect(() => {
-    const score = pageElement?.closest('.score');
+    const score = pageElement?.closest('[data-score]');
     if (!(score instanceof HTMLElement)) return;
     const update = () => {
       const next = Math.floor(score.clientHeight);

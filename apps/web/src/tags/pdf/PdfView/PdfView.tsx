@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import { useDevicePixelRatio } from './useDevicePixelRatio';
 import { useScoreHeight } from './useScoreHeight';
+import styles from './PdfView.module.scss';
 
 // Parcel がこのファイルをバンドルすると private field が壊れて worker が起動しない。
 // copy:pdf-worker が public/app へそのまま置く。
@@ -25,6 +26,7 @@ export const PdfDocument: React.FC<DocProps> = React.memo(
     const devicePixelRatio = useDevicePixelRatio();
     return (
       <Document
+        className={styles.document}
         file={file}
         onLoadSuccess={onLoadSuccess}
         onLoadError={onLoadError}
@@ -32,6 +34,7 @@ export const PdfDocument: React.FC<DocProps> = React.memo(
       >
         {pages.map((i) => (
           <Page
+            className={styles.page}
             key={i}
             pageNumber={i}
             height={height}

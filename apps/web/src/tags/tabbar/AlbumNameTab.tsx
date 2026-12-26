@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Link } from 'react-router';
 import { useQueryParam } from '../../scripts/state';
+import styles from './TabBar.module.scss';
 
 export const AlbumNameTab: React.FC<{ albumName: string }> = ({
   albumName,
@@ -11,7 +12,11 @@ export const AlbumNameTab: React.FC<{ albumName: string }> = ({
   const url = `/view?album=${albumId}`;
 
   return (
-    <Link to={url} className="tab_album_name tab" data-active={active}>
+    <Link
+      to={url}
+      className={`${styles.tab_album_name} ${styles.tab}`}
+      data-active={active}
+    >
       {albumName}
     </Link>
   );

@@ -6,6 +6,7 @@ import { SignInButton } from '../home/AccountInfo/SignInButton';
 import { AlbumIndicies } from './AlbumIndicies';
 import { RenderListItems } from './RenderListItems';
 import { useTuneListScrollSave } from './useTuneListScrollSave';
+import styles from './TuneList.module.scss';
 
 /** @public */
 export const TuneList: React.FC = () => {
@@ -14,9 +15,15 @@ export const TuneList: React.FC = () => {
   const cancel = useTuneListScrollSave();
 
   return (
-    <div id="album_tune_list" hidden={q.has('score') || !q.has('album')}>
+    <div
+      className={styles.album_tune_list}
+      data-album-tune-list=""
+      hidden={q.has('score') || !q.has('album')}
+    >
       <AlbumIndicies indices={indices} />
-      <SignInButton />
+      <div className={styles.signin_slot}>
+        <SignInButton />
+      </div>
       {loading ? <LoadingSpinner /> : <></>}
       <RenderListItems tunesIndexed={tunes} saveScroll={cancel} />
     </div>

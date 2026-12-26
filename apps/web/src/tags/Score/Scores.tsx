@@ -4,6 +4,7 @@ import { useQueryParam } from '../../scripts/state';
 import { PopupMessage } from './PopupMessage';
 import { Score } from './Score';
 import { useWakeLock } from './useWakeLock';
+import styles from './Score.module.scss';
 
 /** @public */
 export const Scores: React.FC = () => {
@@ -14,7 +15,7 @@ export const Scores: React.FC = () => {
   const isScoreShown = (id: string) => q.get('score') === id;
 
   return (
-    <div id="scores_container" hidden={!q.has('score')}>
+    <div className={styles.scores_container} hidden={!q.has('score')}>
       {scores.map((tune) => (
         <Score key={tune.id} tuneId={tune.id} shown={isScoreShown(tune.id)} />
       ))}

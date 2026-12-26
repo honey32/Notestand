@@ -1,12 +1,15 @@
 import { useLocale } from '../../../scripts/i18n';
 import { AccountInfo } from '../AccountInfo/AccountInfo';
+import styles from './Home.module.scss';
 
 export function HomeHeading() {
   const [i18n] = useLocale();
   return (
-    <div id="home_heading">
-      <div id="home_heading_text">{i18n.home.albumList}</div>
-      <AccountInfo />
+    <div className={styles.home_heading}>
+      <div className={styles.home_heading_text}>{i18n.home.albumList}</div>
+      <div className={styles.account_slot}>
+        <AccountInfo />
+      </div>
     </div>
   );
 }

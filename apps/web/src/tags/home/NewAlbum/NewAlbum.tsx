@@ -3,6 +3,7 @@ import { GDrive, useAccount } from '../../../scripts/back/gdrive';
 import * as React from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import styles from './NewAlbum.module.scss';
 
 /** @public */
 export const NewAlbum: React.FC = () => {
@@ -54,19 +55,23 @@ export const NewAlbum: React.FC = () => {
   }
 
   return (
-    <div id="home_new_album" hidden={!name}>
+    <div className={styles.home_new_album} hidden={!name}>
       <details>
         <summary>{i18n.newAlbumFromURL.buttonLabel}</summary>
         <form onSubmit={onsubmit}>
-          <div className="labeltext">{i18n.newAlbumFromURL.description}</div>
+          <div>{i18n.newAlbumFromURL.description}</div>
           <input
             type="text"
-            id="home_new_album_input"
+            className={styles.home_new_album_input}
             name="gdrive_id"
             onInput={oninput}
             placeholder={i18n.newAlbumFromURL.placeholder}
           />
-          <button id="home_new_album_button" type="submit" disabled={disabled}>
+          <button
+            className={styles.home_new_album_button}
+            type="submit"
+            disabled={disabled}
+          >
             {i18n.newAlbumFromURL.buttonLabel}
           </button>
         </form>

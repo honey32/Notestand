@@ -13,6 +13,7 @@ import { Menubar } from '../Menubar/Menubar';
 import { AlbumNameTab } from './AlbumNameTab';
 import { BackButton } from './BackButton';
 import { TuneTab } from './TuneTab';
+import styles from './TabBar.module.scss';
 
 /** @public */
 export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
@@ -27,17 +28,18 @@ export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
   }
 
   return (
-    <div className="tabbar">
+    <div className={styles.tabbar}>
       <BackButton />
       <AlbumNameTab albumName={albumName} />
-      <div className="tab_tune_container">
+      <div className={styles.tab_tune_container}>
         {scoresOpen.map((tune) => {
           const viewed = tune.id === currentScoreId;
           return <TuneTab key={tune.id} tune={tune} viewed={viewed} />;
         })}
       </div>
       <div
-        className="mob_tablist_open_button"
+        className={styles.mob_tablist_open_button}
+        data-mob-tablist-open-button=""
         onClick={onTabListOpen}
         hidden={!scoresOpen.length}
       >
