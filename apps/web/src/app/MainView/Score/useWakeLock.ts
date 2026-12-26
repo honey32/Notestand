@@ -1,4 +1,3 @@
-/// <reference path="../../wakelock.d.ts"/>
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import { useQueryParam } from '../../_stores';
