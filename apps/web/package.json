@@ -16,6 +16,7 @@
     "copy": "pnpm run \"/^copy:/\"",
     "copy:cmaps": "node scripts/copy-cmaps.mts",
     "copy:pdf-worker": "node scripts/copy-pdf-worker.mts",
+    "copy:pdf-wasm": "node scripts/copy-pdf-wasm.mts",
     "lint": "pnpm run lint:eslint && pnpm run lint:import",
     "lint:eslint": "eslint .",
     "lint:import": "import-lint",

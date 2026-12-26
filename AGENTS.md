@@ -10,7 +10,7 @@
 
 ### ビルド用スクリプト
 
-リポジトリ直下の `apps/web/scripts/` は、Parcel ビルドやデプロイ前処理など **Node.js 上で動くビルド用スクリプト** を置く場所。アプリ本体の TypeScript は `apps/web/src/` 配下（`src/scripts/` を含む）であり、混同しないこと。
+リポジトリ直下の `apps/web/scripts/` は、Parcel ビルドやデプロイ前処理など **Node.js 上で動くビルド用スクリプト** を置く場所。アプリ本体の TypeScript は `apps/web/src/` 配下であり、混同しないこと。
 
 #### Node.js のバージョン
 

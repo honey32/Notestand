@@ -1,0 +1,29 @@
+import * as React from 'react';
+import { useTuneList, useQueryParam } from '../../_stores';
+import { LoadingSpinner } from '../../_common/LoadingSpinner/LoadingSpinner';
+import { SignInButton } from '../../home';
+import { AlbumIndicies } from './AlbumIndicies';
+import { RenderListItems } from './RenderListItems';
+import { useTuneListScrollSave } from './useTuneListScrollSave';
+import styles from './TuneList.module.scss';
+
+export const TuneList: React.FC = () => {
+  const [q] = useQueryParam();
+  const { loading, tunes, indices } = useTuneList();
+  const cancel = useTuneListScrollSave();
+
+  return (
+    <div
+      className={styles.album_tune_list}
+      data-album-tune-list=""
+      hidden={q.has('score') || !q.has('album')}
+    >
+      <AlbumIndicies indices={indices} />
+      <div className={styles.signin_slot}>
+        <SignInButton />
+      </div>
+      {loading ? <LoadingSpinner /> : <></>}
+      <RenderListItems tunesIndexed={tunes} saveScroll={cancel} />
+    </div>
+  );
+};

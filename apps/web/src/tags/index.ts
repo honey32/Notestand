@@ -1,1 +1,0 @@
-export { getScrollOriginElement } from './utils';

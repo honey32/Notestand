@@ -1,0 +1,30 @@
+@use '../../_common/commons';
+@use '../tabbar/tabbar';
+
+.tune_wrap {
+  position: relative;
+}
+
+.tune {
+  line-height: 1;
+
+  @include tabbar.tabbar-pc {
+    grid-column: span 1;
+    @include commons.card;
+  }
+}
+
+.tune_name {
+  @include commons.rippleable;
+  padding: 0.8rem;
+  font-size: 1.2rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @include tabbar.tabbar-pc {
+    padding: 1rem !important;
+  }
+}

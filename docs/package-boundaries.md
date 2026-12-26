@@ -2,46 +2,63 @@
 
 `apps/web/src` のディレクトリ分割、import-lint のパッケージ境界、バレルの置き方を定める。設定の正は `apps/web/.importlintrc.jsonc`。
 
-## tags 以下のディレクトリ構造
+## src 以下のディレクトリ構造
 
-`apps/web/src/tags/` は画面の入れ子に合わせる。一つのコンポーネントは一つのコロケーション用ディレクトリに置き、そのディレクトリがパッケージになる。
+`apps/web/src/` は、画面とドメインを `app`、汎用ユーティリティを `_util` に分ける。起動とルーティングは `app` 直下に置く。
 
 ```
-tags/
-  App/                 ルーティングとアプリ全体
-  home/                ホーム画面
-    Home/
-    AlbumList/
-    AccountInfo/
-    LanguageSelect/
-    NewAlbum/
-    NendAd.tsx
-    index.ts
-  MainView/            閲覧画面
-    tabbar/
-      MbTabList/
-      Menubar/
+src/
+  app/                 画面、ドメイン、起動、ルーティング
+    home/              ホーム画面
+      Home/
+      AlbumList/
+      AccountInfo/
+      LanguageSelect/
+      NewAlbum/
+      NendAd.tsx
       index.ts
-    TuneList/
-    Score/
-      pdf/
-        Document/
-        PdfView/
+    MainView/          閲覧画面
+      tabbar/
+        MbTabList/
+        Menubar/
+        index.ts
+      TuneList/
+      Score/
+        pdf/
+          Document/
+          PdfView/
+          index.ts
         index.ts
       index.ts
-    index.ts
-  _commons/            非パッケージ。tags 内の共通部品
-    LoadingSpinner/
-  _icon/               非パッケージ。アイコン
-  utils.ts
-  index.ts
+    _common/           非パッケージ。app 内の共通部品
+      LoadingSpinner/
+    _models/           Album / Tune
+      index.ts
+    _icon/             アイコン
+      index.ts
+    _dao/              永続化と Drive アクセス
+      index.ts
+    _back/             Google Drive / Identity
+      index.ts
+    _stores/           スコア、テーマなどの状態
+      index.ts
+    _i18n/             国際化
+      index.ts
+    App.tsx
+    router.ts
+    main.ts
+  _util/               非パッケージ。アプリ非依存の汎用処理
 ```
 
-`home` と `MainView` は画面単位のパッケージ。その下のディレクトリは、その画面を構成する部品のパッケージ。さらに内側の `MbTabList` / `Menubar` / `pdf` / `Document` / `PdfView` も、親の構成要素としてパッケージにする。
+`app` は画面の入れ子に合わせる。一つのコンポーネントは一つのコロケーション用ディレクトリに置き、そのディレクトリがパッケージになる。`home` と `MainView` は画面単位のパッケージ。その下のディレクトリは、その画面を構成する部品のパッケージ。さらに内側の `MbTabList` / `Menubar` / `pdf` / `Document` / `PdfView` も、親の構成要素としてパッケージにする。
 
-`_commons` と `_icon` は `_` 接頭辞によりパッケージ境界の対象外。中のファイルは親パッケージ `tags` に属する。`_commons/LoadingSpinner/` も `_commons` 配下なのでパッケージにしない。
+`_models`、`_icon`、`_dao`、`_back`、`_stores`、`_i18n` もパッケージにする。
 
-`apps/web/src/scripts/` は、あとで解体するまでの移行措置として、名指しでパッケージ境界から外す。直下のファイルは親パッケージ `src` に属する。`dao/` と `back/` はパッケージのまま。`_util/` は `_` 接頭辞により非パッケージで、同じく `src` に属する。
+`_common` は非パッケージ。中のファイルは親パッケージ `app` に属する。`_common/LoadingSpinner/` も `_common` 配下なのでパッケージにしない。
+
+`_util` も非パッケージで、親パッケージ `src` に属する。
+
+`Album` と `Tune` は `app/_models` に置く。`_dao` と `_back` は `_models` だけを読み、`_stores` は読まない。スコア、テーマなど、画面から使う状態のモジュールは `app/_stores` に置く。国際化は `app/_i18n` に置く。
 
 ## import-lint のパッケージ境界
 
@@ -50,19 +67,24 @@ tags/
 `packageDirectory` は次のとおり。
 
 ```jsonc
-"packageDirectory": ["**", "!**/_*", "!**/_*/**", "!src/scripts"]
+"packageDirectory": [
+  "**",
+  "!**/_util",
+  "!**/_util/**",
+  "!**/_common",
+  "!**/_common/**"
+]
 ```
 
 - すべてのディレクトリがパッケージ候補
-- `_` で始まるディレクトリはパッケージにしない
-- `_` で始まるディレクトリの配下もパッケージにしない
-- `src/scripts` は名指しでパッケージにしない（解体までの移行措置）
+- `_util` と `_common` はパッケージにしない
+- `_util` と `_common` の配下もパッケージにしない
 
-あるファイルのパッケージは、そのファイルを含む最も近いパッケージディレクトリ。`tags/MainView/tabbar/TabBar.tsx` のパッケージは `tabbar`。`tags/_icon/Arrow.tsx` のパッケージは `tags`。`scripts/album.ts` と `scripts/_util/lazy.ts` のパッケージは `src`。
+あるファイルのパッケージは、そのファイルを含む最も近いパッケージディレクトリ。`app/MainView/tabbar/TabBar.tsx` のパッケージは `tabbar`。`app/_icon/Arrow.tsx` のパッケージは `_icon`。`app/_models/album.ts` のパッケージは `_models`。`app/_stores/state.ts` のパッケージは `_stores`。`app/_common/ripple.ts` のパッケージは `app`。`_util/lazy.ts` のパッケージは `src`。
 
 同じパッケージのファイル同士は、実装ファイルを直接 import してよい。別パッケージの無印 export は import できない。
 
-`indexLoophole` は既定の `true`。`index.ts` は、そのディレクトリ自身ではなく **親ディレクトリ** に属する。`home/AlbumList/index.ts` の所属は `home` パッケージ。`home/index.ts` の所属は `tags` パッケージ。
+`indexLoophole` は既定の `true`。`index.ts` は、そのディレクトリ自身ではなく **親ディレクトリ** に属する。`home/AlbumList/index.ts` の所属は `home` パッケージ。`home/index.ts` の所属は `app` パッケージ。`_dao/index.ts` の所属は `app` パッケージ。
 
 入れ子の `index.ts` は、一段外のパッケージにだけ公開する。さらに外側へ出すときは、祖先の `index.ts` が再エクスポートする。
 
@@ -72,17 +94,22 @@ CSS / SCSS は JSDoc を付けられないので、`nonTsFiles` で公開のま�
 
 ## バレルの規則
 
-**パッケージ境界のディレクトリには `index.ts` を置き、公開するモジュールはすべてそこから出す。** 呼び出し側はパッケージのディレクトリを import する。
+**パッケージ境界のディレクトリには `index.ts` を置き、公開するモジュールはすべてそこから出す。** 呼び出し側はパッケージのディレクトリを import する。`app` は例外で、バレルを置かず `main.ts` を直接読む。
 
 **非パッケージ境界のディレクトリにはバレルを置かない。** 実装ファイルを直接 import する。
 
 - パッケージ: `import { AlbumList } from '../AlbumList'`
-- 非パッケージ: `import { Arrow } from '../../_icon/Arrow'`
-- 非パッケージ（`src/scripts`）: `import { Tune } from '../../../scripts/tune'`
+- パッケージ（`app/_dao`）: `import { DAO } from '../../_dao'`
+- パッケージ（`app/_models`）: `import { Tune } from '../../_models'`
+- パッケージ（`app/_stores`）: `import { useQueryParam } from '../../_stores'`
+- パッケージ（`app/_i18n`）: `import { useLocale } from '../../_i18n'`
+- パッケージ（`app/_icon`）: `import { Arrow } from '../../_icon'`
+- 非パッケージ（`app/_common`）: `import { activateRipple } from '../../_common/ripple'`
+- 非パッケージ（`src/_util`）: `import { run } from '../../../_util/lazy'`
 
-入れ子のパッケージをさらに外側へ出すときは、祖先の `index.ts` が再エクスポートする。`Ctxmenu` は `Menubar/index.ts` と `tabbar/index.ts` の両方から出し、`TuneList` は `../tabbar` を import する。
+入れ子のパッケージをさらに外側へ出すときは、祖先の `index.ts` が再エクスポートする。`Ctxmenu` は `Menubar/index.ts` と `tabbar/index.ts` の両方から出し、`TuneList` は `../tabbar` を import する。`router.ts` は `./home` と `./MainView` を import する。
 
-パッケージ内部のファイルは、自分のパッケージの `index.ts` を import しない。副作用だけが必要なパッケージは、`index.ts` で実装を読み込む（`tags/App/index.ts`）。
+パッケージ内部のファイルは、自分のパッケージの `index.ts` を import しない。`app` はバレルを置かない。HTML は `main.ts` を直接読み、`main.ts` は `App.tsx` と `_back` を直接読む。`_back/index.ts` は `gdrive` を読み込み、Drive 初期化の副作用を起こす。
 
 ## 確認
 
