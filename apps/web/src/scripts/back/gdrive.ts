@@ -2,7 +2,7 @@
 /// <reference path="./google-identity.d.ts" />
 /// <reference path="./gapi-client-gis.d.ts" />
 
-import { wait, run, waitLowPriority } from '../util/lazy';
+import { wait, run, waitLowPriority } from '../_util/lazy';
 import { atom, getDefaultStore, useAtomValue } from 'jotai';
 
 /** @public */

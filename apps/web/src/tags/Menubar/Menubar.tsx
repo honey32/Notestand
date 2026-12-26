@@ -5,8 +5,8 @@ import { useLocale } from '../../scripts/i18n';
 import { useCloseScore } from '../../scripts/scores';
 import { useQueryParam } from '../../scripts/state';
 import { useToggleTheme } from '../../scripts/theme';
-import { activateRipple } from '../commons/ripple';
-import { Cross } from '../icon/Cross';
+import { activateRipple } from '../_commons/ripple';
+import { Cross } from '../_icon/Cross';
 import styles from './Menubar.module.scss';
 
 type Props = {

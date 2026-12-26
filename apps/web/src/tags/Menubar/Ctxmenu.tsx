@@ -4,8 +4,8 @@ import { Album } from '../../scripts/album';
 import { DAO } from '../../scripts/dao/dao';
 import { useLocale } from '../../scripts/i18n';
 import { Tune } from '../../scripts/tune';
-import { activateRipple } from '../commons/ripple';
-import { Cross } from '../icon/Cross';
+import { activateRipple } from '../_commons/ripple';
+import { Cross } from '../_icon/Cross';
 import { ctxMenuAtom } from '../ctxMenuAtom';
 import styles from './Ctxmenu.module.scss';
 

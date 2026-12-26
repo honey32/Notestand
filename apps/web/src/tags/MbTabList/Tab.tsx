@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useQueryParam } from '../../scripts/state';
 import { useCloseScore } from '../../scripts/scores';
 import { Tune } from '../../scripts/tune';
-import { Cross } from '../icon/Cross';
+import { Cross } from '../_icon/Cross';
 import styles from './MbTabList.module.scss';
 
 type Props = {

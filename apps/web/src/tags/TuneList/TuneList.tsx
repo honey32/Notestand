@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useTuneList } from '../../scripts/album_tunes';
 import { useQueryParam } from '../../scripts/state';
-import { LoadingSpinner } from '../commons/LoadingSpinner/LoadingSpinner';
+import { LoadingSpinner } from '../_commons/LoadingSpinner/LoadingSpinner';
 import { SignInButton } from '../home/AccountInfo/SignInButton';
 import { AlbumIndicies } from './AlbumIndicies';
 import { RenderListItems } from './RenderListItems';

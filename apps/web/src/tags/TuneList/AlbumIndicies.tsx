@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { activateRipple } from '../commons/ripple';
+import { activateRipple } from '../_commons/ripple';
 import styles from './TuneList.module.scss';
 
 type Props = {

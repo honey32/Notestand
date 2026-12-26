@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { useRef, useState } from 'react';
 import { useNextScore } from '../../scripts/scores';
-import { useThrottle } from '../../scripts/util/hooks';
-import { diff, getClientPos } from '../../scripts/util/vec2';
+import { useThrottle } from '../../scripts/_util/hooks';
+import { diff, getClientPos } from '../../scripts/_util/vec2';
 import { hideMbTabListPopover } from '../MbTabList/MbTabList';
 
 type Props = React.HTMLAttributes<HTMLElement> & { tuneId: string };

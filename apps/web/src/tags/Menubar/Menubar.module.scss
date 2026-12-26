@@ -1,5 +1,5 @@
-@use '../commons/commons';
-@use '../icon/icon';
+@use '../_commons/commons';
+@use '../_icon/icon';
 
 .menubar {
   &:not(:popover-open) {

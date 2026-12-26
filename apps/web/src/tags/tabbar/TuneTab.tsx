@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useCloseScore } from '../../scripts/scores';
 import { useCurrentAlbumId } from '../../scripts/state';
 import { Tune } from '../../scripts/tune';
-import { Cross } from '../icon/Cross';
+import { Cross } from '../_icon/Cross';
 import styles from './TabBar.module.scss';
 
 type Props = {

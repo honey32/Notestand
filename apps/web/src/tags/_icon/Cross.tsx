@@ -1,7 +1,6 @@
 import * as React from 'react';
 import styles from './Icon.module.scss';
 
-/** @public */
 export const Cross: React.FC = () => {
   return (
     <svg className={`${styles.icon} ${styles.cross}`} viewBox="0 0 100 100">

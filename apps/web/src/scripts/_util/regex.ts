@@ -1,4 +1,3 @@
-/** @public */
 export function safeExec(regex: RegExp, s: string) {
   return safeResult(regex.test(s) ? regex.exec(s) : null);
 }

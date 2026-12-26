@@ -2,7 +2,7 @@ import { useCurrentAlbumId } from './state';
 import { atom, useAtom } from 'jotai';
 import { useState, useEffect } from 'react';
 import { IndexedTunes, getAlbumKanjiHint } from './search';
-import { run } from './util/lazy';
+import { run } from './_util/lazy';
 import { DAO } from './dao/dao';
 
 export const albumTuneListAtom = atom<IndexedTunes>(IndexedTunes.Nullish());

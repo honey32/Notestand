@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Link } from 'react-router';
 import { useQueryParam } from '../../scripts/state';
-import { Arrow } from '../icon/Arrow';
+import { Arrow } from '../_icon/Arrow';
 import styles from './TabBar.module.scss';
 
 export const BackButton: React.FC = () => {

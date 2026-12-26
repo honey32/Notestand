@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useId } from 'react';
 import { useOpenScores } from '../../scripts/scores';
 import { useCurrentScoreId } from '../../scripts/state';
-import { Tabs } from '../icon/Tabs';
+import { Tabs } from '../_icon/Tabs';
 import { MbTabList } from '../MbTabList/MbTabList';
 import { MenuOpenButton } from '../Menubar/MenuOpenButton';
 import { Menubar } from '../Menubar/Menubar';

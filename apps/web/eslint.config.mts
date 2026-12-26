@@ -21,7 +21,7 @@ export default defineConfig(
       'eslint.config.mts',
       // Excluded from tsconfig / not yet linted with project service
       'src/tags/tags.ts',
-      'src/tags/commons/toast.ts',
+      'src/tags/_commons/toast.ts',
       'src/tags/home/NendAd.tsx',
     ],
   },

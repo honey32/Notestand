@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { DAO } from '../../../scripts/dao/dao';
-import { run } from '../../../scripts/util/lazy';
+import { run } from '../../../scripts/_util/lazy';
 
 /** @public */
 export { PdfDocument } from '../PdfView/PdfView';

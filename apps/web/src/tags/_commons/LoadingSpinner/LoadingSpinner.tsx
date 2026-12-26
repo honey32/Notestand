@@ -5,7 +5,6 @@ type Props = {
   contained?: boolean;
 };
 
-/** @public */
 export const LoadingSpinner: React.FC<Props> = ({ contained = false }) => {
   return (
     <div

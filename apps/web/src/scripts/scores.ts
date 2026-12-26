@@ -1,12 +1,12 @@
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useCurrentScoreId, useCurrentAlbumId, useQueryParam } from './state';
 import { useEffect } from 'react';
-import { findByKey, pushSafelyToArray } from './util/immut';
+import { findByKey, pushSafelyToArray } from './_util/immut';
 import { useNavigate } from 'react-router';
 import { Tune } from './tune';
 import { albumTuneListAtom } from './album_tunes';
 import { DAO } from './dao/dao';
-import { run } from './util/lazy';
+import { run } from './_util/lazy';
 
 const scoresOpenAtom = atom<Tune[]>([]);
 

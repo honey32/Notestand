@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Hanburger } from '../icon/Hanburger';
+import { Hanburger } from '../_icon/Hanburger';
 import styles from './MenuOpenButton.module.scss';
 
 type Props = {
