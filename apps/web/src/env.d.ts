@@ -1,6 +1,9 @@
 /// <reference types="node" />
 
-declare module '*.scss' {}
+declare module '*.module.scss' {
+  const styles: { readonly [className: string]: string };
+  export default styles;
+}
 
 declare namespace NodeJS {
   interface ProcessEnv {

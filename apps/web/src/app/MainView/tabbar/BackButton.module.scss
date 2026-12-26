@@ -1,0 +1,29 @@
+@use '../../_common/commons';
+@use '../../_icon/icon';
+@use 'tabbar';
+
+.tab {
+  flex-grow: 0;
+  flex-shrink: 0;
+  padding: 1rem 0.8rem;
+  line-height: 1;
+  display: flex;
+  --color-ripple: var(--color-bg);
+
+  color: inherit !important;
+  text-decoration: none;
+
+  @include tabbar.tabbar-pc {
+    @include commons.reveal;
+    @include commons.rippleable;
+
+    &[aria-current='page'] {
+      background-color: var(--color-bg);
+    }
+  }
+}
+
+.back_home {
+  flex-shrink: 0;
+  @include icon.icon-wrapper;
+}

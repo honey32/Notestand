@@ -20,9 +20,9 @@ export default defineConfig(
       'storybook-static/**',
       'eslint.config.mts',
       // Excluded from tsconfig / not yet linted with project service
-      'src/tags/tags.ts',
-      'src/tags/commons/toast.ts',
-      'src/tags/home/NendAd.tsx',
+      'src/app/tags.ts',
+      'src/app/_common/toast.ts',
+      'src/app/home/NendAd.tsx',
     ],
   },
   {

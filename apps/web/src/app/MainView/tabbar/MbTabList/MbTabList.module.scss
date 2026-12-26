@@ -1,0 +1,20 @@
+.mob_tab_list {
+  &:not(:popover-open) {
+    display: none;
+  }
+
+  position: fixed;
+  inset: auto;
+  top: 1.5rem;
+  right: 4rem;
+  width: 15rem;
+  height: fit-content;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: visible;
+  color: inherit;
+  background-color: var(--color-bg-popup);
+  box-shadow: 0 1px 12px hsl(0 0% 0% / 0.4);
+  border-radius: 2px;
+}

@@ -1,0 +1,20 @@
+.score {
+  height: 100%;
+  display: flex;
+  position: relative;
+  flex-wrap: nowrap;
+  overflow-x: scroll;
+  background-color: var(--color-bg);
+
+  -ms-scroll-snap-type: proximity;
+  -webkit-scroll-snap-type: proximity;
+  scroll-snap-type: x mandatory;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &::-webkit-scrollbar {
+    width: 1px;
+  }
+}

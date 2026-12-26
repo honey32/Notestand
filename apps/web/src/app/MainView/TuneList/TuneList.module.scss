@@ -1,0 +1,13 @@
+@use '../tabbar/tabbar';
+
+.album_tune_list {
+  position: relative;
+
+  @include tabbar.tabbar-mobile {
+    position: relative;
+  }
+}
+
+.signin_slot {
+  margin-top: calc(50vh - 3rem);
+}

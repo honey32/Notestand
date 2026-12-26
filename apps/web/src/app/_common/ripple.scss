@@ -1,0 +1,6 @@
+@mixin rippleable() {
+  transition: 75ms background-color ease-out;
+  &[data-ripple-active] {
+    background-color: var(--color-ripple);
+  }
+}

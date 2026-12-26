@@ -1,0 +1,9 @@
+@use 'icon';
+
+.icon {
+  width: icon.$icon-size;
+  height: icon.$icon-size;
+  stroke-width: 4px;
+  stroke: currentColor;
+  stroke-linecap: round;
+}

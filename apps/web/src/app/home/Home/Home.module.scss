@@ -1,0 +1,7 @@
+.home {
+  min-height: 100vh;
+
+  @media screen and (min-width: 40rem) {
+    background-color: rgb(0 0 0 / 0.01);
+  }
+}
