@@ -1,7 +1,7 @@
 import * as React from 'react';
-import { TabBar } from '../tabbar/TabBar';
-import { TuneList } from '../TuneList/TuneList';
-import { Scores } from '../Score/Scores';
+import { TabBar } from './tabbar/TabBar';
+import { TuneList } from './TuneList/TuneList';
+import { Scores } from './Score/Scores';
 import { useSavedAlbumName } from './useSavedAlbumName';
 import styles from './MainView.module.scss';
 

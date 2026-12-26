@@ -1,0 +1,13 @@
+@use '../../../_commons/commons';
+@use '../../../_icon/icon';
+@use '../tabbar';
+
+.menu_open_button {
+  @include commons.reset-style-button;
+  @include icon.icon-wrapper();
+  @include tabbar.tabbar-m-interaction();
+  display: flex;
+  box-sizing: content-box;
+  flex-shrink: 0;
+  cursor: pointer;
+}

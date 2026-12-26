@@ -1,0 +1,27 @@
+@use '../../../_commons/commons';
+
+.ctxmenu_wrap {
+  position: absolute;
+  display: flex;
+  justify-content: end;
+  padding: 0.5rem 0;
+  @include commons.card;
+  top: 60%;
+  left: 16px;
+  z-index: 1;
+}
+
+.menu_item {
+  @include commons.reveal;
+  @include commons.rippleable;
+  padding: 0.8rem;
+  line-height: 1;
+
+  svg {
+    margin: -0.2rem;
+  }
+}
+
+.menu_item_close {
+  // close button shares menu_item styles
+}
