@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 const getNow = () => new Date().getTime();
-/** @public */
 export function useThrottle<Args extends any[], R>(
   fn: (...args: Args) => R,
   spanMs: number

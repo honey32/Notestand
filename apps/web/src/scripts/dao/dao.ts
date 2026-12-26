@@ -20,5 +20,4 @@ export interface DAO_Albums {
 
 export type DAO = DAO_Main & DAO_Albums;
 
-/** @public */
 export const DAO: DAO = DAO_WEB();

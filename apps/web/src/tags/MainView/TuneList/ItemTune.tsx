@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import { useAtom } from 'jotai';
 import { useCurrentAlbumId } from '../../../scripts/state';
 import { Tune } from '../../../scripts/tune';
-import { Ctxmenu } from '../tabbar/Menubar/Ctxmenu';
+import { Ctxmenu } from '../tabbar';
 import { ctxMenuAtom } from '../ctxMenuAtom';
 import styles from './ItemTune.module.scss';
 

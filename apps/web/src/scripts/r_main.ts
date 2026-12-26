@@ -1,6 +1,6 @@
 import 'babel-polyfill';
-import '../tags/App/App';
-import './back/gdrive';
+import '../tags/App';
+import './back';
 // window.checkAuth, window.checkGis を、html の onLoad 等から直に呼び出したいので必要な初期化をする
 
 if ('serviceWorker' in navigator) {

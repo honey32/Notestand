@@ -1,0 +1,10 @@
+---
+description: apps/web/src のパッケージ境界とバレル規則は docs を正とする
+alwaysApply: true
+---
+
+# パッケージ境界
+
+`apps/web/src` のディレクトリ構造、import-lint のパッケージ境界、バレルの有無は `docs/package-boundaries.md` が正。
+
+ディレクトリを足す、公開シンボルを増やす、import を変える、パッケージ境界やバレルを触るときは、作業前にその文書を読む。このルールに本文を複製しない。

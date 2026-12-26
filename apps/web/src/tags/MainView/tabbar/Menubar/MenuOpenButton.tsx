@@ -6,7 +6,6 @@ type Props = {
   menuId: string;
 };
 
-/** @public */
 export const MenuOpenButton: React.FC<Props> = ({ menuId }) => {
   return (
     <button

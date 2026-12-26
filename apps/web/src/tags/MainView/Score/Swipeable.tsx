@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { useNextScore } from '../../../scripts/scores';
 import { useThrottle } from '../../../scripts/_util/hooks';
 import { diff, getClientPos } from '../../../scripts/_util/vec2';
-import { hideMbTabListPopover } from '../tabbar/MbTabList/MbTabList';
+import { hideMbTabListPopover } from '../tabbar';
 
 type Props = React.HTMLAttributes<HTMLElement> & { tuneId: string };
 

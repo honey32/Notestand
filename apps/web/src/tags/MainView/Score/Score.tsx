@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { PdfDocument, useScoreLoader } from './pdf/Document/Document';
+import { PdfDocument, useScoreLoader } from './pdf';
 import { LoadingSpinnerWrapper } from './LoadingSpinnerWrapper';
 import { Swipeable } from './Swipeable';
 import styles from './Score.module.scss';

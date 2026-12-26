@@ -13,7 +13,6 @@ class MyDB extends Dexie {
 
 const db = new MyDB();
 
-/** @public */
 export namespace persistant {
   export async function albumExists(album: Album): Promise<boolean> {
     try {

@@ -5,7 +5,6 @@ export type Theme = 'blight' | 'dark' | 'sepia';
 
 const themeAtom = atom<Theme>('blight');
 
-/** @public */
 export function useThemeInitialization() {
   const [theme, setTheme] = useAtom(themeAtom);
   useEffect(() => {
@@ -17,7 +16,6 @@ export function useThemeInitialization() {
   }, [theme]);
 }
 
-/** @public */
 export function useToggleTheme() {
   const setValue = useSetAtom(themeAtom);
   const next: Record<Theme, Theme> = {

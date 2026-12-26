@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useSetAtom } from 'jotai';
 import { Album } from '../../../../scripts/album';
-import { DAO } from '../../../../scripts/dao/dao';
+import { DAO } from '../../../../scripts/dao';
 import { useLocale } from '../../../../scripts/i18n';
 import { Tune } from '../../../../scripts/tune';
 import { activateRipple } from '../../../_commons/ripple';
@@ -14,7 +14,6 @@ type Props = {
   shown: boolean;
 };
 
-/** @public */
 export const Ctxmenu: React.FC<Props> = ({ item, shown }) => {
   const setContextMenu = useSetAtom(ctxMenuAtom);
   const [i18n] = useLocale();

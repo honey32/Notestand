@@ -1,12 +1,10 @@
 import * as React from 'react';
 import { useEffect, useState } from 'react';
-import { DAO } from '../../../../../scripts/dao/dao';
+import { DAO } from '../../../../../scripts/dao';
 import { run } from '../../../../../scripts/_util/lazy';
 
-/** @public */
-export { PdfDocument } from '../PdfView/PdfView';
+export { PdfDocument } from '../PdfView';
 
-/** @public */
 export function useScoreLoader(tuneId: string) {
   const file = useTuneContent(tuneId);
   const { numPages, completed, onLoadSuccess } = useLoadingState(tuneId);

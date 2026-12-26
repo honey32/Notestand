@@ -5,8 +5,8 @@ import {
   type LoaderFunctionArgs,
 } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
-import Home from '../home/Home/Home';
-import { MainView } from '../MainView/MainView';
+import Home from '../home';
+import { MainView } from '../MainView';
 import { useThemeInitialization } from '../../scripts/theme';
 import { NotFound } from './NotFound';
 

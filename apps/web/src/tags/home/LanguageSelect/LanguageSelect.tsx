@@ -2,7 +2,6 @@ import * as React from 'react';
 import { Selection } from './Selection';
 import styles from './LanguageSelect.module.scss';
 
-/** @public */
 export const LanguageSelect: React.FC = () => {
   return (
     <div className={styles.language_wrapper}>

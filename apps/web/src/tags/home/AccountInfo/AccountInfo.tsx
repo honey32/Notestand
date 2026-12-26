@@ -1,8 +1,7 @@
-import { useAccount } from '../../../scripts/back/gdrive';
+import { useAccount } from '../../../scripts/back';
 import { useLocale } from '../../../scripts/i18n';
 import styles from './AccountInfo.module.scss';
 
-/** @public */
 export function AccountInfo() {
   const [i18n] = useLocale();
   // const account = useAccount();

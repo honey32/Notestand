@@ -5,7 +5,7 @@ import { findByKey, pushSafelyToArray } from './_util/immut';
 import { useNavigate } from 'react-router';
 import { Tune } from './tune';
 import { albumTuneListAtom } from './album_tunes';
-import { DAO } from './dao/dao';
+import { DAO } from './dao';
 import { run } from './_util/lazy';
 
 const scoresOpenAtom = atom<Tune[]>([]);
@@ -17,7 +17,6 @@ async function getTuneDirectly(albumId: string) {
   return new Tune(name, albumId);
 }
 
-/** @public */
 export function useOpenScores() {
   const [scoresOpen, setScoresOpen] = useAtom(scoresOpenAtom);
   const s = useCurrentScoreId();
@@ -42,7 +41,6 @@ export function useOpenScores() {
   return scoresOpen;
 }
 
-/** @public */
 export function useCloseScore() {
   const [scoresOpen, setScoresOpen] = useAtom(scoresOpenAtom);
   const [q] = useQueryParam();
@@ -62,7 +60,6 @@ export function useCloseScore() {
   };
 }
 
-/** @public */
 export function useNextScore() {
   const scoresOpen = useAtomValue(scoresOpenAtom);
   const setMsg = useSetAtom(msgAtom);
@@ -92,7 +89,6 @@ export function useNextScore() {
   };
 }
 
-/** @public */
 export function usePopupMessage() {
   return useAtomValue(msgAtom);
 }

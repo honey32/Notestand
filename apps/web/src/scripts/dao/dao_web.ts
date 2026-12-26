@@ -1,7 +1,6 @@
 import { DAO_Main, DAO } from './dao';
 import { Tune } from '../tune';
-import { GDrive, GDriveFile } from '../back/gdrive';
-import { persistant } from '../back/persistent';
+import { GDrive, persistant, type GDriveFile } from '../back';
 import { safeExec } from '../_util/regex';
 
 class _DAO_WEB implements DAO_Main {

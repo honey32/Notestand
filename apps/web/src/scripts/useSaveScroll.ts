@@ -1,7 +1,6 @@
 import { useCallback, useRef } from 'react';
-import { getScrollOriginElement } from '../tags/utils';
+import { getScrollOriginElement } from '../tags';
 
-/** @public */
 export const useScrollSave = () => {
   const scrollValue = useRef(0);
   const id = useRef(0);

@@ -18,7 +18,6 @@ type Props = {
   pages: number[];
 };
 
-/** @public */
 export const PdfDocument: React.FC<Props> = React.memo(
   ({ pages, file, onLoadSuccess, onLoadError }) => {
     const [pageElement, setPageElement] = useState<HTMLDivElement | null>(null);

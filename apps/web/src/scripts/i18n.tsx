@@ -78,7 +78,6 @@ const LocaleWriteContext = React.createContext<(s: string) => void>((s) => {
   localStorage.setItem('locale', s);
 });
 
-/** @public */
 export function useLocale(): [MessageAsset, string] {
   const locale = useContext(LocaleReadContext);
   if (locale === undefined) return [en, 'en'] as const;
@@ -94,7 +93,6 @@ type Props = {
   children: React.ReactNode;
 };
 
-/** @public */
 export const LocaleContextProvider: React.FC<Props> = ({ children }) => {
   const [locale, setLocale] = useState('en');
   useEffect(() => {
@@ -126,7 +124,6 @@ export const LocaleContextProvider: React.FC<Props> = ({ children }) => {
   );
 };
 
-/** @public */
 export function useSetLocale() {
   const setLocale = useContext(LocaleWriteContext);
   return { setCurrentLocale: setLocale };

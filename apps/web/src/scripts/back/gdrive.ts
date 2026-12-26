@@ -5,7 +5,6 @@
 import { wait, run, waitLowPriority } from '../_util/lazy';
 import { atom, getDefaultStore, useAtomValue } from 'jotai';
 
-/** @public */
 export interface GDriveFile {
   name: string;
   id: string;
@@ -31,7 +30,6 @@ function setAccountName(name: string) {
   getDefaultStore().set(accountAtom, name);
 }
 
-/** @public */
 export function useAccount() {
   const name = useAtomValue(accountAtom);
   return {
@@ -300,5 +298,4 @@ class RequestHandler {
   }
 }
 
-/** @public */
 export const GDrive: GDriveHandler = new GDriveHandler();

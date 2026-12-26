@@ -3,9 +3,8 @@ import { useId } from 'react';
 import { useOpenScores } from '../../../scripts/scores';
 import { useCurrentScoreId } from '../../../scripts/state';
 import { Tabs } from '../../_icon/Tabs';
-import { MbTabList } from './MbTabList/MbTabList';
-import { MenuOpenButton } from './Menubar/MenuOpenButton';
-import { Menubar } from './Menubar/Menubar';
+import { MbTabList } from './MbTabList';
+import { MenuOpenButton, Menubar } from './Menubar';
 import { AlbumNameTab } from './AlbumNameTab';
 import { BackButton } from './BackButton';
 import { TuneTab } from './TuneTab';
@@ -15,7 +14,6 @@ type Props = {
   albumName: string;
 };
 
-/** @public */
 export const TabBar: React.FC<Props> = ({ albumName }) => {
   const scoresOpen = useOpenScores();
   const currentScoreId = useCurrentScoreId();

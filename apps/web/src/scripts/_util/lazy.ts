@@ -14,7 +14,6 @@ export function waitLowPriority(ms_fallback: number = 4000): Promise<void> {
     : wait(ms_fallback);
 }
 
-/** @public */
 export function run<A>(fn: () => A): A {
   return fn();
 }

@@ -1,5 +1,5 @@
 import { Tune } from './tune';
-import { DAO } from './dao/dao';
+import { DAO } from './dao';
 
 function pipe(s: string, fns: ((s: string) => string)[]) {
   let current = s;
@@ -9,7 +9,6 @@ function pipe(s: string, fns: ((s: string) => string)[]) {
   return current;
 }
 
-/** @public */
 export class IndexedTunes implements Iterable<[string, Tune[]]> {
   static Nullish() {
     return new NullAlbumTunes();

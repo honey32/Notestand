@@ -1,7 +1,7 @@
-import { LanguageSelect } from '../LanguageSelect/LanguageSelect';
-import { NewAlbum } from '../NewAlbum/NewAlbum';
-import { AlbumList } from '../AlbumList/AlbumList';
-import { SignInButton } from '../AccountInfo/SignInButton';
+import { LanguageSelect } from '../LanguageSelect';
+import { NewAlbum } from '../NewAlbum';
+import { AlbumList } from '../AlbumList';
+import { SignInButton } from '../AccountInfo';
 import * as React from 'react';
 import { HomeHeading } from './HomeHeading';
 import { LinkToAbout } from './LinkToAbout';
@@ -20,5 +20,4 @@ const Home: React.FC = () => {
   );
 };
 
-/** @public */
 export default Home;

@@ -13,7 +13,8 @@
       // ディレクトリをパッケージとし、無印の export はパッケージプライベート
       "defaultImportability": "package",
       // _ で始まる common 系ディレクトリとその配下はパッケージ境界にしない
-      "packageDirectory": ["**", "!**/_*", "!**/_*/**"],
+      // src/scripts は解体予定のため、移行措置として名指しで除外する
+      "packageDirectory": ["**", "!**/_*", "!**/_*/**", "!src/scripts"],
       // CSS / SCSS は JSDoc を付けられないので公開のまま扱う
       "nonTsFiles": {
         "**": { "default": "public", "*": "public" },

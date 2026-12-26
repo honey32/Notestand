@@ -3,11 +3,10 @@ import { atom, useAtom } from 'jotai';
 import { useState, useEffect } from 'react';
 import { IndexedTunes, getAlbumKanjiHint } from './search';
 import { run } from './_util/lazy';
-import { DAO } from './dao/dao';
+import { DAO } from './dao';
 
 export const albumTuneListAtom = atom<IndexedTunes>(IndexedTunes.Nullish());
 
-/** @public */
 export function useTuneList() {
   const currentAlbumId = useCurrentAlbumId();
   const [tunes, setTunes] = useAtom(albumTuneListAtom);

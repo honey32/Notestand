@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useCallback, useRef } from 'react';
-import { DAO } from '../../../../scripts/dao/dao';
+import { DAO } from '../../../../scripts/dao';
 import { useLocale } from '../../../../scripts/i18n';
 import { useCloseScore } from '../../../../scripts/scores';
 import { useQueryParam } from '../../../../scripts/state';
@@ -13,7 +13,6 @@ type Props = {
   menuId: string;
 };
 
-/** @public */
 export const Menubar: React.FC<Props> = ({ menuId }) => {
   const [i18n] = useLocale();
   const [q] = useQueryParam();

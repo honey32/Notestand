@@ -1,9 +1,8 @@
-import { useAccount } from '../../../scripts/back/gdrive';
+import { useAccount } from '../../../scripts/back';
 import { useLocale } from '../../../scripts/i18n';
 import * as React from 'react';
 import styles from './SignInButton.module.scss';
 
-/** @public */
 export const SignInButton: React.FC = () => {
   const [i18n] = useLocale();
   // const account = useAccount();

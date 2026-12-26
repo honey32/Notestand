@@ -1,11 +1,10 @@
+import { GDrive, useAccount } from '../../../scripts/back';
 import { useLocale } from '../../../scripts/i18n';
-import { GDrive, useAccount } from '../../../scripts/back/gdrive';
 import * as React from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import styles from './NewAlbum.module.scss';
 
-/** @public */
 export const NewAlbum: React.FC = () => {
   const [disabled, setDisabled] = useState(true);
   const [i18n] = useLocale();
