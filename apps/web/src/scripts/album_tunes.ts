@@ -7,6 +7,7 @@ import { DAO } from './dao/dao';
 
 export const albumTuneListAtom = atom<IndexedTunes>(IndexedTunes.Nullish());
 
+/** @public */
 export function useTuneList() {
   const currentAlbumId = useCurrentAlbumId();
   const [tunes, setTunes] = useAtom(albumTuneListAtom);

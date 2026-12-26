@@ -1,3 +1,4 @@
+/** @public */
 export class Tune {
   constructor(
     public name: string,

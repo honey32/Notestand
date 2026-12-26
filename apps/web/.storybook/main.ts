@@ -7,7 +7,8 @@ function pdfWorkerPlugin() {
     enforce: 'pre',
     transform(code, id) {
       const normalized = id.replaceAll('\\', '/');
-      if (!normalized.endsWith('/src/tags/pdf/PdfView.tsx')) return null;
+      if (!normalized.endsWith('/src/tags/pdf/PdfView/PdfView.tsx'))
+        return null;
       if (!code.includes("'/app/pdf.worker.min.mjs'")) return null;
       const replaced = code.replace(
         "'/app/pdf.worker.min.mjs'",

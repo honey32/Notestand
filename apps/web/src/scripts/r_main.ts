@@ -1,5 +1,5 @@
 import 'babel-polyfill';
-import '../tags/App';
+import '../tags/App/App';
 import './back/gdrive';
 // window.checkAuth, window.checkGis を、html の onLoad 等から直に呼び出したいので必要な初期化をする
 

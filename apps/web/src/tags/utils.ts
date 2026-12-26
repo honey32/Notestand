@@ -21,6 +21,7 @@ export function _if<V>(cond: boolean | any, v: V): V[] {
   return cond ? [v] : [];
 }
 
+/** @public */
 export function getScrollOriginElement() {
   if (navigator.userAgent.toLowerCase().match(/webkit|msie 5/)) {
     // Webkit系（Safari, Chrome, iOS）判定

@@ -17,6 +17,7 @@ async function getTuneDirectly(albumId: string) {
   return new Tune(name, albumId);
 }
 
+/** @public */
 export function useOpenScores() {
   const [scoresOpen, setScoresOpen] = useAtom(scoresOpenAtom);
   const s = useCurrentScoreId();
@@ -41,6 +42,7 @@ export function useOpenScores() {
   return scoresOpen;
 }
 
+/** @public */
 export function useCloseScore() {
   const [scoresOpen, setScoresOpen] = useAtom(scoresOpenAtom);
   const [q] = useQueryParam();
@@ -60,6 +62,7 @@ export function useCloseScore() {
   };
 }
 
+/** @public */
 export function useNextScore() {
   const scoresOpen = useAtomValue(scoresOpenAtom);
   const setMsg = useSetAtom(msgAtom);
@@ -89,6 +92,7 @@ export function useNextScore() {
   };
 }
 
+/** @public */
 export function usePopupMessage() {
   return useAtomValue(msgAtom);
 }

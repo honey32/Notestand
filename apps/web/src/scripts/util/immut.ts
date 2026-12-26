@@ -19,6 +19,7 @@ export function removeFromArray<V>(value: V) {
   };
 }
 
+/** @public */
 export function pushSafelyToArray<V>(value: V, idKey?: keyof V) {
   const idPred = !idKey
     ? (v: V) => v === value
@@ -30,6 +31,7 @@ export function findById<V extends { id: string }>(arr: V[], id: string) {
   return arr.find((v) => v.id === id);
 }
 
+/** @public */
 export function findByKey<T, K extends keyof T>(
   arr: Iterable<T>,
   key: K,

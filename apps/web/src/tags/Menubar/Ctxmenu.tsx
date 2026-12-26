@@ -1,0 +1,44 @@
+import * as React from 'react';
+import { useSetAtom } from 'jotai';
+import { Album } from '../../scripts/album';
+import { DAO } from '../../scripts/dao/dao';
+import { useLocale } from '../../scripts/i18n';
+import { Tune } from '../../scripts/tune';
+import { activateRipple } from '../commons/ripple';
+import { Cross } from '../icon/Cross';
+import { ctxMenuAtom } from '../ctxMenuAtom';
+
+/** @public */
+export const Ctxmenu: React.FC<{
+  item: Album | Tune;
+  shown: boolean;
+}> = ({ item, shown }) => {
+  const setContextMenu = useSetAtom(ctxMenuAtom);
+  const [i18n] = useLocale();
+  const onOpenScoreFile = (e: React.MouseEvent) => {
+    DAO.openOriginal(item);
+    activateRipple(e.target as HTMLElement, () => {
+      // setMenuOpen(false);
+    });
+  };
+  const onCloseCtxMenu = (_e) => {
+    setContextMenu(null);
+  };
+  return (
+    <div className="ctxmenu_wrap">
+      {shown ? (
+        <>
+          <div className="ctxmenu" onClick={onCloseCtxMenu}></div>
+          <div className="menu_item" onClick={onOpenScoreFile}>
+            {i18n.menu.openOriginal}
+          </div>
+          <div className="menu_item menu_item_close" onClick={onCloseCtxMenu}>
+            <Cross />
+          </div>
+        </>
+      ) : (
+        <></>
+      )}
+    </div>
+  );
+};

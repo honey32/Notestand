@@ -1,3 +1,4 @@
+/** @public */
 export function activateRipple(target: Element, action: () => void) {
   target.classList.add('ripple-active');
   setTimeout(() => {

@@ -9,6 +9,7 @@ function pipe(s: string, fns: ((s: string) => string)[]) {
   return current;
 }
 
+/** @public */
 export class IndexedTunes implements Iterable<[string, Tune[]]> {
   static Nullish() {
     return new NullAlbumTunes();

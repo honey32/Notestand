@@ -8,4 +8,5 @@ const preview: ReactPreview<ReactTypes> = definePreview({
   addons: [],
 });
 
+/** @public */
 export default preview;
