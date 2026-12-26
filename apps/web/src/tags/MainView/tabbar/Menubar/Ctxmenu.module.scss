@@ -1,14 +1,30 @@
 @use '../../../_commons/commons';
+@use '../tabbar';
 
 .ctxmenu_wrap {
-  position: absolute;
+  &:not(:popover-open) {
+    display: none;
+  }
+
   display: flex;
   justify-content: end;
+  position: fixed;
+  inset: auto;
+  top: calc(anchor(top) + anchor-size(height) * 0.6);
+  left: calc(anchor(left) + 16px);
+
+  @include tabbar.tabbar-pc {
+    top: var(--ctxmenu-y);
+    left: var(--ctxmenu-x);
+  }
+  width: max-content;
+  height: fit-content;
+  margin: 0;
   padding: 0.5rem 0;
+  border: none;
+  overflow: visible;
+  color: inherit;
   @include commons.card;
-  top: 60%;
-  left: 16px;
-  z-index: 1;
 }
 
 .menu_item {
