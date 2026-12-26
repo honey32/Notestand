@@ -1,22 +1,36 @@
 import * as React from 'react';
-import { useState } from 'react';
-import { useSetAtom } from 'jotai';
+import { useRef, useState } from 'react';
 import { useNextScore } from '../../scripts/scores';
 import { useThrottle } from '../../scripts/util/hooks';
 import { diff, getClientPos } from '../../scripts/util/vec2';
-import { tabListOpenAtom } from '../MbTabList/MbTabList';
+import { hideMbTabListPopover } from '../MbTabList/MbTabList';
 
 type Props = React.HTMLAttributes<HTMLElement> & { tuneId: string };
 
-export const Swipeable: React.FC<Props> = ({ children, tuneId, ...props }) => {
+export const Swipeable: React.FC<Props> = ({
+  children,
+  tuneId,
+  onScroll,
+  ...props
+}) => {
   const [start, setStart] = useState<[number, number]>([0, 0]);
   const [lock, setLock] = useState(false);
-  const setOpen = useSetAtom(tabListOpenAtom);
+  const gestureRef = useRef<'none' | 'horizontal' | 'vertical'>('none');
   const openNextScore = useNextScore();
 
   const touchStart = (e: React.TouchEvent) => {
-    setOpen(false);
+    gestureRef.current = 'none';
     setStart(getClientPos(e.touches[0]));
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    const [dx, dy] = diff(getClientPos(e.touches[0]), start);
+    if (Math.abs(dy) > Math.abs(dx)) {
+      gestureRef.current = 'vertical';
+    } else if (Math.abs(dx) > Math.abs(dy)) {
+      gestureRef.current = 'horizontal';
+    }
+    handleOverSwipe(e);
   };
 
   const handleOverSwipe = useThrottle((e: React.TouchEvent) => {
@@ -45,13 +59,21 @@ export const Swipeable: React.FC<Props> = ({ children, tuneId, ...props }) => {
     setLock(false);
   };
 
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    if (gestureRef.current !== 'vertical') {
+      hideMbTabListPopover();
+    }
+    onScroll?.(e);
+  };
+
   return (
     <div
+      {...props}
       onTouchStart={touchStart}
-      onTouchMove={handleOverSwipe}
+      onTouchMove={handleTouchMove}
       onTouchEnd={releaseLock}
       onTouchCancel={releaseLock}
-      {...props}
+      onScroll={handleScroll}
     >
       {children}
     </div>

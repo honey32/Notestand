@@ -1,13 +1,9 @@
 import * as React from 'react';
 import { useId } from 'react';
-import { useSetAtom } from 'jotai';
 import { useOpenScores } from '../../scripts/scores';
 import { useCurrentScoreId } from '../../scripts/state';
 import { Tabs } from '../icon/Tabs';
-import {
-  MbTabList,
-  tabListOpenAtom as mbTabListOpenAtom,
-} from '../MbTabList/MbTabList';
+import { MbTabList } from '../MbTabList/MbTabList';
 import { MenuOpenButton } from '../Menubar/MenuOpenButton';
 import { Menubar } from '../Menubar/Menubar';
 import { AlbumNameTab } from './AlbumNameTab';
@@ -21,15 +17,10 @@ type Props = {
 
 /** @public */
 export const TabBar: React.FC<Props> = ({ albumName }) => {
-  const setTabListOpen = useSetAtom(mbTabListOpenAtom);
   const scoresOpen = useOpenScores();
   const currentScoreId = useCurrentScoreId();
   const menuId = useId();
-  function onTabListOpen(_e: React.MouseEvent<HTMLDivElement>) {
-    // activateRipple(e.currentTarget, () => {
-    setTabListOpen((v) => !v);
-    // });
-  }
+  const tabListId = useId();
 
   return (
     <div className={styles.tabbar}>
@@ -41,15 +32,16 @@ export const TabBar: React.FC<Props> = ({ albumName }) => {
           return <TuneTab key={tune.id} tune={tune} viewed={viewed} />;
         })}
       </div>
-      <div
+      <button
+        type="button"
         className={styles.mob_tablist_open_button}
-        data-mob-tablist-open-button=""
-        onClick={onTabListOpen}
+        popoverTarget={tabListId}
+        popoverTargetAction="toggle"
         hidden={!scoresOpen.length}
       >
         <Tabs />
-      </div>
-      <MbTabList scores={scoresOpen} />
+      </button>
+      <MbTabList scores={scoresOpen} tabListId={tabListId} />
       <MenuOpenButton menuId={menuId} />
       <Menubar menuId={menuId} />
     </div>

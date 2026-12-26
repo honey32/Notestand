@@ -1,39 +1,32 @@
 import * as React from 'react';
 import { Tune } from '../../scripts/tune';
-import { useGlobalEventListener } from '../utils';
-import { atom, useAtom } from 'jotai';
 import { Tab } from './Tab';
 import styles from './MbTabList.module.scss';
 
+let tabListElement: HTMLDivElement | null = null;
+
 /** @public */
-export const tabListOpenAtom = atom(false);
+export function hideMbTabListPopover() {
+  if (tabListElement?.matches(':popover-open')) {
+    tabListElement.hidePopover();
+  }
+}
 
 type Props = {
   scores: Tune[];
+  tabListId: string;
 };
 
 /** @public */
-export const MbTabList: React.FC<Props> = ({ scores }) => {
-  const [isTabListOpen, setTabListOpen] = useAtom(tabListOpenAtom);
-  useGlobalEventListener(
-    () => document,
-    'click',
-    (e) => {
-      const elem = e.target as HTMLElement;
-      if (
-        !elem.closest('[data-mob-tab-list], [data-mob-tablist-open-button]')
-      ) {
-        setTabListOpen(false);
-      }
-    },
-    false
-  );
-
+export const MbTabList: React.FC<Props> = ({ scores, tabListId }) => {
   return (
     <div
+      id={tabListId}
       className={styles.mob_tab_list}
-      data-mob-tab-list=""
-      hidden={!isTabListOpen}
+      popover="auto"
+      ref={(el) => {
+        tabListElement = el;
+      }}
     >
       {scores.map((tune) => (
         <Tab key={tune.id} tune={tune} />
