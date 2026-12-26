@@ -1,5 +1,5 @@
 import * as React from 'react';
-import styles from './Score.module.scss';
+import styles from './PopupMessage.module.scss';
 
 type Props = {
   msg: string;

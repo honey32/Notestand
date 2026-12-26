@@ -26,69 +26,6 @@
   }
 }
 
-.tab {
-  flex-grow: 0;
-  flex-shrink: 0;
-  padding: 1rem 0.8rem;
-  line-height: 1;
-  display: flex;
-  --color-ripple: var(--color-bg);
-
-  color: inherit !important;
-  text-decoration: none;
-
-  @include tabbar.tabbar-pc {
-    @include commons.reveal;
-    @include commons.rippleable;
-
-    &:not(.back_home) {
-      min-width: 8rem;
-    }
-
-    &[aria-current='page'] {
-      background-color: var(--color-bg);
-    }
-  }
-
-  & > .tab_name {
-    margin-right: 0.8rem;
-  }
-
-  & > .tab_close {
-    @include icon.icon-wrapper;
-    @include commons.reveal;
-    @include commons.rippleable;
-    width: 1rem;
-    height: 1rem;
-    padding: 0;
-    margin-left: auto;
-
-    & > svg {
-      width: 1rem;
-      height: 1rem;
-    }
-
-    @include tabbar.tabbar-mobile {
-      display: none;
-    }
-  }
-}
-
-.back_home {
-  flex-shrink: 0;
-  @include icon.icon-wrapper;
-}
-
-@include tabbar.tabbar-mobile {
-  .tab_album_name:not([aria-current='page']) {
-    display: none;
-  }
-
-  .tab_tune_container .tab:not([aria-current='page']) {
-    display: none;
-  }
-}
-
 .tab_tune_container {
   flex-shrink: 1;
   flex-grow: 1;

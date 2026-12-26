@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { LoadingSpinner } from '../../_commons/LoadingSpinner/LoadingSpinner';
-import styles from './Score.module.scss';
+import styles from './LoadingSpinnerWrapper.module.scss';
 
 type Props = {
   hidden: boolean;

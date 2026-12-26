@@ -4,6 +4,7 @@ import type { StoryObj } from '@storybook/react-vite';
 import preview from '../../../../../../.storybook/preview';
 import sampleUrl from '../sample-score.pdf?url';
 import { PdfDocument } from './PdfView';
+import scoresStyles from '../../Scores.module.scss';
 import scoreStyles from '../../Score.module.scss';
 
 type Theme = 'light' | 'dark' | 'sepia';
@@ -108,7 +109,7 @@ function PdfStory() {
         {error && <span style={{ color: '#b00020' }}>{error}</span>}
       </div>
       <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
-        <div className={scoreStyles.scores_container}>
+        <div className={scoresStyles.scores_container}>
           <div className={scoreStyles.score} data-score="">
             {file && (
               <PdfDocument

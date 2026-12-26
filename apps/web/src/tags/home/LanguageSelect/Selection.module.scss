@@ -1,0 +1,23 @@
+@use '../../theme';
+
+.selection {
+  padding: 0.5rem 1rem;
+  margin: 0 0.5rem;
+  border-radius: 2px;
+
+  &:not([aria-current='true']) {
+    color: #555;
+  }
+
+  &[aria-current='true'] {
+    background-color: var(--color-accent);
+    color: white;
+  }
+
+  &:not([aria-current='true']):hover {
+    background-color: #d6d6d6;
+    @include theme.on-sepia-theme {
+      background-color: rgb(100 80 0 / 0.2);
+    }
+  }
+}

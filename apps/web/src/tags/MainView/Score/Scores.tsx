@@ -4,7 +4,7 @@ import { useQueryParam } from '../../../scripts/state';
 import { PopupMessage } from './PopupMessage';
 import { Score } from './Score';
 import { useWakeLock } from './useWakeLock';
-import styles from './Score.module.scss';
+import styles from './Scores.module.scss';
 
 /** @public */
 export const Scores: React.FC = () => {

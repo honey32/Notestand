@@ -4,7 +4,7 @@ import { useQueryParam } from '../../../../scripts/state';
 import { useCloseScore } from '../../../../scripts/scores';
 import { Tune } from '../../../../scripts/tune';
 import { Cross } from '../../../_icon/Cross';
-import styles from './MbTabList.module.scss';
+import styles from './Tab.module.scss';
 
 type Props = {
   tune: Tune;

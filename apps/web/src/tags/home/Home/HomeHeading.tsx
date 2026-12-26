@@ -1,6 +1,6 @@
 import { useLocale } from '../../../scripts/i18n';
 import { AccountInfo } from '../AccountInfo/AccountInfo';
-import styles from './Home.module.scss';
+import styles from './HomeHeading.module.scss';
 
 export function HomeHeading() {
   const [i18n] = useLocale();

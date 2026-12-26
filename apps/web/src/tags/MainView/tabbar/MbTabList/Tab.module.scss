@@ -1,0 +1,29 @@
+@use '../../../_commons/commons';
+@use '../../../_icon/icon';
+
+.tab {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+
+  @include commons.rippleable;
+  @include commons.reveal;
+}
+
+.tab_name {
+  flex-shrink: 1;
+  flex-grow: 1;
+  padding: 0;
+  line-height: 1;
+}
+
+.tab_close_button {
+  flex-shrink: 0;
+  flex-grow: 0;
+  margin: -1rem -1rem -1rem 0;
+  @include icon.icon-wrapper;
+  @include commons.rippleable;
+  @include commons.reveal;
+}

@@ -1,5 +1,5 @@
 import { useLocale } from '../../../scripts/i18n';
-import styles from './Home.module.scss';
+import styles from './LinkToAbout.module.scss';
 
 export function LinkToAbout() {
   const [i18n] = useLocale();

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Link } from 'react-router';
 import { useQueryParam } from '../../../scripts/state';
-import styles from './TabBar.module.scss';
+import styles from './AlbumNameTab.module.scss';
 
 type Props = {
   albumName: string;
@@ -16,7 +16,7 @@ export const AlbumNameTab: React.FC<Props> = ({ albumName }) => {
   return (
     <Link
       to={url}
-      className={`${styles.tab_album_name} ${styles.tab}`}
+      className={styles.tab}
       aria-current={active ? 'page' : undefined}
     >
       {albumName}

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { IndexedTunes } from '../../../scripts/search';
 import { ItemTune } from './ItemTune';
-import styles from './TuneList.module.scss';
+import styles from './RenderListItems.module.scss';
 
 type Props = {
   tunesIndexed: IndexedTunes;

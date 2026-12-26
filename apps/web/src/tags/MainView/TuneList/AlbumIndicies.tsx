@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { activateRipple } from '../../_commons/ripple';
-import styles from './TuneList.module.scss';
+import styles from './AlbumIndicies.module.scss';
 
 type Props = {
   indices: string[];

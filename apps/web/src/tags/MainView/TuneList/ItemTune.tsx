@@ -6,7 +6,7 @@ import { useCurrentAlbumId } from '../../../scripts/state';
 import { Tune } from '../../../scripts/tune';
 import { Ctxmenu } from '../tabbar/Menubar/Ctxmenu';
 import { ctxMenuAtom } from '../ctxMenuAtom';
-import styles from './TuneList.module.scss';
+import styles from './ItemTune.module.scss';
 
 type Props = {
   tune: Tune;

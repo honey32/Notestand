@@ -1,6 +1,6 @@
 import { useLocale, useSetLocale } from '../../../scripts/i18n';
 import * as React from 'react';
-import styles from './LanguageSelect.module.scss';
+import styles from './Selection.module.scss';
 
 type Props = {
   code: string;

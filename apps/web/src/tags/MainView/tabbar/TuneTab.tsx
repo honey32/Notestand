@@ -4,7 +4,7 @@ import { useCloseScore } from '../../../scripts/scores';
 import { useCurrentAlbumId } from '../../../scripts/state';
 import { Tune } from '../../../scripts/tune';
 import { Cross } from '../../_icon/Cross';
-import styles from './TabBar.module.scss';
+import styles from './TuneTab.module.scss';
 
 type Props = {
   tune: Tune;

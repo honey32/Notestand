@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Link } from 'react-router';
 import { useQueryParam } from '../../../scripts/state';
 import { Arrow } from '../../_icon/Arrow';
-import styles from './TabBar.module.scss';
+import styles from './BackButton.module.scss';
 
 export const BackButton: React.FC = () => {
   const [q, err] = useQueryParam();
