@@ -1,7 +1,12 @@
+import * as React from 'react';
 import styles from './LoadingSpinner.module.scss';
 
+type Props = {
+  contained?: boolean;
+};
+
 /** @public */
-export function LoadingSpinner({ contained = false }: { contained?: boolean }) {
+export const LoadingSpinner: React.FC<Props> = ({ contained = false }) => {
   const className = contained
     ? `${styles.loading_spinner} ${styles.contained}`
     : styles.loading_spinner;
@@ -12,4 +17,4 @@ export function LoadingSpinner({ contained = false }: { contained?: boolean }) {
       ))}
     </div>
   );
-}
+};

@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { LocaleContextProvider } from '../../scripts/i18n';
 
-type ContextWrapProps = {
+type Props = {
   children: React.ReactNode;
 };
 
-export const ContextWrap: React.FC<ContextWrapProps> = ({ children }) => {
+export const ContextWrap: React.FC<Props> = ({ children }) => {
   return <LocaleContextProvider>{children}</LocaleContextProvider>;
 };

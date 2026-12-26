@@ -3,9 +3,11 @@ import { Link } from 'react-router';
 import { useQueryParam } from '../../scripts/state';
 import styles from './TabBar.module.scss';
 
-export const AlbumNameTab: React.FC<{ albumName: string }> = ({
-  albumName,
-}) => {
+type Props = {
+  albumName: string;
+};
+
+export const AlbumNameTab: React.FC<Props> = ({ albumName }) => {
   const [q, err] = useQueryParam();
   const active = !err && q.has('album') && !q.has('score');
   const albumId = q.get('album');

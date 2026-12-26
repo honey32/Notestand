@@ -9,11 +9,13 @@ import { Cross } from '../icon/Cross';
 import { ctxMenuAtom } from '../ctxMenuAtom';
 import styles from './Ctxmenu.module.scss';
 
-/** @public */
-export const Ctxmenu: React.FC<{
+type Props = {
   item: Album | Tune;
   shown: boolean;
-}> = ({ item, shown }) => {
+};
+
+/** @public */
+export const Ctxmenu: React.FC<Props> = ({ item, shown }) => {
   const setContextMenu = useSetAtom(ctxMenuAtom);
   const [i18n] = useLocale();
   const onOpenScoreFile = (e: React.MouseEvent) => {

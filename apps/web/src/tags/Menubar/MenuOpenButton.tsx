@@ -2,8 +2,12 @@ import * as React from 'react';
 import { Hanburger } from '../icon/Hanburger';
 import styles from './MenuOpenButton.module.scss';
 
+type Props = {
+  menuId: string;
+};
+
 /** @public */
-export const MenuOpenButton: React.FC<{ menuId: string }> = ({ menuId }) => {
+export const MenuOpenButton: React.FC<Props> = ({ menuId }) => {
   return (
     <button
       type="button"

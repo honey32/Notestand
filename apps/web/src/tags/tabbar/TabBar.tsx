@@ -15,8 +15,12 @@ import { BackButton } from './BackButton';
 import { TuneTab } from './TuneTab';
 import styles from './TabBar.module.scss';
 
+type Props = {
+  albumName: string;
+};
+
 /** @public */
-export const TabBar: React.FC<{ albumName: string }> = ({ albumName }) => {
+export const TabBar: React.FC<Props> = ({ albumName }) => {
   const setTabListOpen = useSetAtom(mbTabListOpenAtom);
   const scoresOpen = useOpenScores();
   const currentScoreId = useCurrentScoreId();

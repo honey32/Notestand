@@ -4,12 +4,12 @@ import { LoadingSpinnerWrapper } from './LoadingSpinnerWrapper';
 import { Swipeable } from './Swipeable';
 import styles from './Score.module.scss';
 
-type ScoreProps = {
+type Props = {
   tuneId: string;
   shown: boolean;
 };
 
-export const Score: React.FC<ScoreProps> = ({ tuneId, shown }) => {
+export const Score: React.FC<Props> = ({ tuneId, shown }) => {
   const socreLoader = useScoreLoader(tuneId);
   const { completed, file } = socreLoader;
 

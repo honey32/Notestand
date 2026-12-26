@@ -2,7 +2,11 @@ import * as React from 'react';
 import { activateRipple } from '../commons/ripple';
 import styles from './TuneList.module.scss';
 
-export const AlbumIndicies: React.FC<{ indices: string[] }> = ({ indices }) => {
+type Props = {
+  indices: string[];
+};
+
+export const AlbumIndicies: React.FC<Props> = ({ indices }) => {
   return (
     <div className={styles.album_indices}>
       {indices.map((idx) => (

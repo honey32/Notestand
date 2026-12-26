@@ -9,8 +9,12 @@ import { activateRipple } from '../commons/ripple';
 import { Cross } from '../icon/Cross';
 import styles from './Menubar.module.scss';
 
+type Props = {
+  menuId: string;
+};
+
 /** @public */
-export const Menubar: React.FC<{ menuId: string }> = ({ menuId }) => {
+export const Menubar: React.FC<Props> = ({ menuId }) => {
   const [i18n] = useLocale();
   const [q] = useQueryParam();
   const state = q.has('score') ? 'Score' : 'Album';

@@ -6,13 +6,9 @@ import { useThrottle } from '../../scripts/util/hooks';
 import { diff, getClientPos } from '../../scripts/util/vec2';
 import { tabListOpenAtom } from '../MbTabList/MbTabList';
 
-type SwipeableProps = React.HTMLAttributes<HTMLElement> & { tuneId: string };
+type Props = React.HTMLAttributes<HTMLElement> & { tuneId: string };
 
-export const Swipeable: React.FC<SwipeableProps> = ({
-  children,
-  tuneId,
-  ...props
-}) => {
+export const Swipeable: React.FC<Props> = ({ children, tuneId, ...props }) => {
   const [start, setStart] = useState<[number, number]>([0, 0]);
   const [lock, setLock] = useState(false);
   const setOpen = useSetAtom(tabListOpenAtom);

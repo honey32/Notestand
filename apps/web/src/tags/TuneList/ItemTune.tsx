@@ -8,10 +8,12 @@ import { Ctxmenu } from '../Menubar/Ctxmenu';
 import { ctxMenuAtom } from '../ctxMenuAtom';
 import styles from './TuneList.module.scss';
 
-export const ItemTune: React.FC<{ tune: Tune; saveScroll: () => void }> = ({
-  tune,
-  saveScroll,
-}) => {
+type Props = {
+  tune: Tune;
+  saveScroll: () => void;
+};
+
+export const ItemTune: React.FC<Props> = ({ tune, saveScroll }) => {
   const [contextOpenFor, openContextMenu] = useAtom(ctxMenuAtom);
   const albumId = useCurrentAlbumId();
   const ctxmenuOpen = contextOpenFor === tune.id;

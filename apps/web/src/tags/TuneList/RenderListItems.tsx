@@ -3,10 +3,15 @@ import { IndexedTunes } from '../../scripts/search';
 import { ItemTune } from './ItemTune';
 import styles from './TuneList.module.scss';
 
-export const RenderListItems: React.FC<{
+type Props = {
   tunesIndexed: IndexedTunes;
-  saveScroll;
-}> = ({ tunesIndexed, saveScroll }) => {
+  saveScroll: () => void;
+};
+
+export const RenderListItems: React.FC<Props> = ({
+  tunesIndexed,
+  saveScroll,
+}) => {
   return (
     <div className={styles.album_container_tunes} data-album-container-tunes="">
       {Array.from(tunesIndexed).map(([index, tunes]) => (

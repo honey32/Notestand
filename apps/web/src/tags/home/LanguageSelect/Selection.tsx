@@ -2,12 +2,12 @@ import { useLocale, useSetLocale } from '../../../scripts/i18n';
 import * as React from 'react';
 import styles from './LanguageSelect.module.scss';
 
-type SelectionProps = {
+type Props = {
   code: string;
   children: React.ReactNode;
 };
 
-export const Selection: React.FC<SelectionProps> = ({ code, children }) => {
+export const Selection: React.FC<Props> = ({ code, children }) => {
   const [, current] = useLocale();
   const { setCurrentLocale } = useSetLocale();
   const active = current === code;

@@ -6,12 +6,12 @@ import { Tune } from '../../scripts/tune';
 import { Cross } from '../icon/Cross';
 import styles from './TabBar.module.scss';
 
-interface TuneTabProps {
+type Props = {
   tune: Tune;
   viewed: boolean;
-}
+};
 
-export const TuneTab: React.FC<TuneTabProps> = ({ tune, viewed }) => {
+export const TuneTab: React.FC<Props> = ({ tune, viewed }) => {
   const album = useCurrentAlbumId();
   const _closeScore = useCloseScore();
   const closeScore = (e: React.MouseEvent) => {

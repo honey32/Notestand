@@ -6,7 +6,11 @@ import { Tune } from '../../scripts/tune';
 import { Cross } from '../icon/Cross';
 import styles from './MbTabList.module.scss';
 
-export const Tab: React.FC<{ tune: Tune }> = ({ tune }) => {
+type Props = {
+  tune: Tune;
+};
+
+export const Tab: React.FC<Props> = ({ tune }) => {
   const [q] = useQueryParam();
   const _closeScore = useCloseScore();
   const closeScore = (e: React.MouseEvent) => {

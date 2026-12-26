@@ -90,14 +90,12 @@ export function useLocale(): [MessageAsset, string] {
   return [asset, locale] as const;
 }
 
-type LocaleContextProviderProps = {
+type Props = {
   children: React.ReactNode;
 };
 
 /** @public */
-export const LocaleContextProvider: React.FC<LocaleContextProviderProps> = ({
-  children,
-}) => {
+export const LocaleContextProvider: React.FC<Props> = ({ children }) => {
   const [locale, setLocale] = useState('en');
   useEffect(() => {
     try {

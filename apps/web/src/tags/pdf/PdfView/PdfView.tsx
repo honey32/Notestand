@@ -11,15 +11,15 @@ if (typeof window !== 'undefined' && 'Worker' in window) {
   pdfjs.GlobalWorkerOptions.workerSrc = '/app/pdf.worker.min.mjs';
 }
 
-interface DocProps {
+type Props = {
   file: { data: Uint8Array };
   onLoadSuccess: (p: { numPages: number }) => void;
   onLoadError?: (error: Error) => void;
   pages: number[];
-}
+};
 
 /** @public */
-export const PdfDocument: React.FC<DocProps> = React.memo(
+export const PdfDocument: React.FC<Props> = React.memo(
   ({ pages, file, onLoadSuccess, onLoadError }) => {
     const [pageElement, setPageElement] = useState<HTMLDivElement | null>(null);
     const height = useScoreHeight(pageElement);

@@ -8,8 +8,12 @@ import styles from './MbTabList.module.scss';
 /** @public */
 export const tabListOpenAtom = atom(false);
 
+type Props = {
+  scores: Tune[];
+};
+
 /** @public */
-export const MbTabList: React.FC<{ scores: Tune[] }> = ({ scores }) => {
+export const MbTabList: React.FC<Props> = ({ scores }) => {
   const [isTabListOpen, setTabListOpen] = useAtom(tabListOpenAtom);
   useGlobalEventListener(
     () => document,
