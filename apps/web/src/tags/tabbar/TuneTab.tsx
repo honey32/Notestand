@@ -21,7 +21,11 @@ export const TuneTab: React.FC<Props> = ({ tune, viewed }) => {
   };
   const url = `/view?score=${tune.id}&album=${album}`;
   return (
-    <Link to={url} className={styles.tab} data-active={viewed}>
+    <Link
+      to={url}
+      className={styles.tab}
+      aria-current={viewed ? 'page' : undefined}
+    >
       <div className={styles.tab_name}>{tune.name}</div>
       <div className={styles.tab_close} onClick={closeScore}>
         <Cross />

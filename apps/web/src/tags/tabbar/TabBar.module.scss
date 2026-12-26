@@ -45,7 +45,7 @@
       min-width: 8rem;
     }
 
-    &[data-active='true'] {
+    &[aria-current='page'] {
       background-color: var(--color-bg);
     }
   }
@@ -80,11 +80,11 @@
 }
 
 @include tabbar.tabbar-mobile {
-  .tab_album_name:not([data-active='true']) {
+  .tab_album_name:not([aria-current='page']) {
     display: none;
   }
 
-  .tab_tune_container .tab:not([data-active='true']) {
+  .tab_tune_container .tab:not([aria-current='page']) {
     display: none;
   }
 }

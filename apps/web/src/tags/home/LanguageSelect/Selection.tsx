@@ -17,7 +17,7 @@ export const Selection: React.FC<Props> = ({ code, children }) => {
       className={styles.selection}
       key={code}
       onClick={() => setCurrentLocale(code)}
-      data-active={active}
+      aria-current={active ? 'true' : undefined}
     >
       {children}
     </div>

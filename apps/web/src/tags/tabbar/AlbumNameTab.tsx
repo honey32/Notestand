@@ -17,7 +17,7 @@ export const AlbumNameTab: React.FC<Props> = ({ albumName }) => {
     <Link
       to={url}
       className={`${styles.tab_album_name} ${styles.tab}`}
-      data-active={active}
+      aria-current={active ? 'page' : undefined}
     >
       {albumName}
     </Link>

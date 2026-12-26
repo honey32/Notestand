@@ -1,8 +1,8 @@
 /** @public */
 export function activateRipple(target: Element, action: () => void) {
-  target.classList.add('ripple-active');
+  target.setAttribute('data-ripple-active', '');
   setTimeout(() => {
     action();
-    target.classList.remove('ripple-active');
+    target.removeAttribute('data-ripple-active');
   }, 200);
 }

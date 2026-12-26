@@ -8,7 +8,7 @@
   animation: spin 2s ease-in-out infinite;
 }
 
-.contained {
+.loading_spinner[data-contained] {
   position: absolute;
   top: calc(50% - 20px);
   left: calc(50% - 20px);
