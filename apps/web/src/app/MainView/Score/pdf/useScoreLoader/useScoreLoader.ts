@@ -1,48 +1,28 @@
-import * as React from 'react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DAO } from '../../../../_dao';
 import { run } from '../../../../../_util/lazy';
 
 export function useScoreLoader(tuneId: string) {
-  const file = useTuneContent(tuneId);
-  const { numPages, completed, onLoadSuccess } = useLoadingState(tuneId);
-  const pages = usePageIndices(numPages);
-  return { file, pages, completed, onLoadSuccess };
-}
+  const [file, setFile] = useState<{ data: Uint8Array }>(null);
+  const [numPages, setNumPages] = useState(0);
+  const [completed, setCompleted] = useState(false);
 
-interface DocumentFile {
-  data: Uint8Array;
-}
-function useTuneContent(tuneId: string) {
-  const [file, setFile] = useState<DocumentFile>(null);
   useEffect(() => {
     run(async () => {
       const data = await DAO.getTuneContent(tuneId);
       setFile({ data });
     });
   }, [tuneId]);
-  return file;
-}
 
-function useLoadingState(tuneId: string) {
-  const [numPages, setNumPages] = useState(0);
-  const [completed, setCompleted] = useState(false);
-
-  const _onLoadSuccess = ({ numPages }: { numPages: number }) => {
+  const onLoadSuccess = useCallback(({ numPages }: { numPages: number }) => {
     setCompleted(true);
     setNumPages(numPages);
-  };
-  const onLoadSuccess = React.useCallback(_onLoadSuccess, [tuneId]);
-  return { numPages, completed, onLoadSuccess };
-}
+  }, []);
 
-function usePageIndices(num: number) {
-  return React.useMemo(() => {
-    function* range() {
-      for (let i = 0; i < num; i++) {
-        yield i + 1;
-      }
-    }
-    return Array.from(range());
-  }, [num]);
+  const pages = useMemo(
+    () => Array.from({ length: numPages }, (_, i) => i + 1),
+    [numPages]
+  );
+
+  return { file, pages, completed, onLoadSuccess };
 }
