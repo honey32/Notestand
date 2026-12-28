@@ -28,7 +28,7 @@ export const TuneList: React.FC = () => {
   return (
     <div className={styles.root} data-album-tune-list="">
       <AlbumIndicies indices={indices} />
-      <div className={styles.signin_slot}>
+      <div className={styles.signInSlot}>
         <SignInButton />
       </div>
       {loading ? <LoadingSpinner /> : <></>}

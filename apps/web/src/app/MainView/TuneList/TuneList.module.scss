@@ -9,8 +9,10 @@
   }
 }
 
-.signin_slot {
-  margin-top: calc(50vh - 3rem);
+.signInSlot {
+  &:has(> :not([hidden])) {
+    margin-top: calc(50vh - 3rem);
+  }
 }
 
 .list {
