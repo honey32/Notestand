@@ -6,6 +6,7 @@ type Props = {
   children: React.ReactNode;
 };
 
+//#region ShowPopupMessageContext
 type ShowPopupMessageContextValue = {
   showPopupMessage: (msg: string) => void;
 };
@@ -18,7 +19,9 @@ const ShowPopupMessageContext =
 export function useShowPopupMessage(): ShowPopupMessageContextValue {
   return use(ShowPopupMessageContext);
 }
+//#endregion
 
+//#region PopupMessageProvider
 type PopupState = {
   msg: string;
   showId: number;
@@ -41,7 +44,9 @@ export const PopupMessageProvider: React.FC<Props> = ({ children }) => {
     </ShowPopupMessageContext.Provider>
   );
 };
+//#endregion
 
+//#region PopupMessage
 class PopupHideTimer {
   #id: ReturnType<typeof setTimeout> | undefined;
 
@@ -97,3 +102,4 @@ const PopupMessage: React.FC<PopupState> = ({ msg, showId }) => {
     </div>
   );
 };
+//#endregion
