@@ -54,23 +54,19 @@ export const NewAlbum: React.FC = () => {
   }
 
   return (
-    <div className={styles.home_new_album} hidden={!name}>
+    <div className={styles.root} hidden={!name}>
       <details>
         <summary>{i18n.newAlbumFromURL.buttonLabel}</summary>
         <form onSubmit={onsubmit}>
           <div>{i18n.newAlbumFromURL.description}</div>
           <input
             type="text"
-            className={styles.home_new_album_input}
+            className={styles.input}
             name="gdrive_id"
             onInput={oninput}
             placeholder={i18n.newAlbumFromURL.placeholder}
           />
-          <button
-            className={styles.home_new_album_button}
-            type="submit"
-            disabled={disabled}
-          >
+          <button className={styles.button} type="submit" disabled={disabled}>
             {i18n.newAlbumFromURL.buttonLabel}
           </button>
         </form>

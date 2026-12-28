@@ -17,9 +17,9 @@ export const TuneListItem: React.FC<Props> = ({ tune }) => {
   const anchorName = `--ctxmenu-tune-list-item-${menuId}`;
 
   return (
-    <div className={styles.tune_wrap} style={{ anchorName }}>
+    <div className={styles.root} style={{ anchorName }}>
       <div
-        className={styles.tune}
+        className={styles.item}
         onClick={() => {
           navigate(`/view?score=${tune.id}&album=${albumId}`);
         }}
@@ -33,7 +33,7 @@ export const TuneListItem: React.FC<Props> = ({ tune }) => {
           }
         }}
       >
-        <div className={styles.tune_name}>{tune.name}</div>
+        <div className={styles.name}>{tune.name}</div>
       </div>
       <Ctxmenu item={tune} id={menuId} anchorName={anchorName} />
     </div>

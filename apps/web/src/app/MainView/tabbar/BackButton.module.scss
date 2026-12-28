@@ -2,7 +2,7 @@
 @use '../../_icon/icon';
 @use 'tabbar';
 
-.tab {
+.root {
   flex-grow: 0;
   flex-shrink: 0;
   padding: 1rem 0.8rem;
@@ -23,7 +23,7 @@
   }
 }
 
-.back_home {
+.icon {
   flex-shrink: 0;
   @include icon.icon-wrapper;
 }

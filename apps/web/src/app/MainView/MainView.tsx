@@ -13,9 +13,9 @@ export const MainView: React.FC = () => {
   const tuneListShown = q.has('album') && !q.has('score');
 
   return (
-    <div className={styles.mainview}>
+    <div className={styles.root}>
       <TabBar albumName={name} />
-      <div className={styles.main_contents}>
+      <div className={styles.contents}>
         <Activity mode={tuneListShown ? 'visible' : 'hidden'}>
           <TuneList />
         </Activity>

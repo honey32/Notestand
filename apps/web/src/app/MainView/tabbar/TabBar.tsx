@@ -20,10 +20,10 @@ export const TabBar: React.FC<Props> = ({ albumName }) => {
   const tabListId = useId();
 
   return (
-    <div className={styles.tabbar}>
+    <div className={styles.root}>
       <BackButton />
       <AlbumNameTab albumName={albumName} />
-      <div className={styles.tab_tune_container}>
+      <div className={styles.tunes}>
         {scoresOpen.map((tune) => {
           const viewed = tune.id === currentScoreId;
           return <TuneTab key={tune.id} tune={tune} viewed={viewed} />;
@@ -31,7 +31,7 @@ export const TabBar: React.FC<Props> = ({ albumName }) => {
       </div>
       <button
         type="button"
-        className={styles.mob_tablist_open_button}
+        className={styles.openList}
         popoverTarget={tabListId}
         popoverTargetAction="toggle"
         hidden={!scoresOpen.length}

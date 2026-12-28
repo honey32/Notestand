@@ -21,9 +21,9 @@ export const Tab: React.FC<Props> = ({ tune }) => {
     `/view?score=${tune.id}` +
     (q.has('album') ? `&album=${q.get('album')}` : '');
   return (
-    <Link className={styles.tab} key={tune.id} to={linkUrl}>
-      <div className={styles.tab_name}>{tune.name}</div>
-      <div className={styles.tab_close_button} onClick={closeScore}>
+    <Link className={styles.root} key={tune.id} to={linkUrl}>
+      <div className={styles.name}>{tune.name}</div>
+      <div className={styles.close} onClick={closeScore}>
         <Cross />
       </div>
     </Link>

@@ -1,11 +1,11 @@
 @use '../../_common/commons';
 @use '../tabbar/tabbar';
 
-.tune_wrap {
+.root {
   position: relative;
 }
 
-.tune {
+.item {
   line-height: 1;
 
   @include tabbar.tabbar-pc {
@@ -14,7 +14,7 @@
   }
 }
 
-.tune_name {
+.name {
   @include commons.rippleable;
   padding: 0.8rem;
   font-size: 1.2rem;

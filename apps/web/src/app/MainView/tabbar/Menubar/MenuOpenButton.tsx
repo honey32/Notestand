@@ -10,7 +10,7 @@ export const MenuOpenButton: React.FC<Props> = ({ menuId }) => {
   return (
     <button
       type="button"
-      className={styles.menu_open_button}
+      className={styles.root}
       popoverTarget={menuId}
       popoverTargetAction="toggle"
     >

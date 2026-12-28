@@ -4,8 +4,8 @@ import styles from './LanguageSelect.module.scss';
 
 export const LanguageSelect: React.FC = () => {
   return (
-    <div className={styles.language_wrapper}>
-      <div className={styles.language}>
+    <div className={styles.root}>
+      <div className={styles.row}>
         <Selection code="ja">日本語</Selection>
         <Selection code="en">English</Selection>
         <Selection code="zh-CN">简体中文</Selection>

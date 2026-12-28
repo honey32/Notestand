@@ -8,10 +8,10 @@ export function AccountInfo() {
   const { signOut, name } = useAccount();
 
   return (
-    <div className={styles.account_info} hidden={!name}>
-      <div className={styles.account_name}>{name}</div>
+    <div className={styles.root} hidden={!name}>
+      <div className={styles.name}>{name}</div>
       <button
-        className={styles.account_inout_button}
+        className={styles.button}
         onClick={() => {
           signOut();
         }}

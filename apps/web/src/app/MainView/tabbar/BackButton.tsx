@@ -10,7 +10,7 @@ export const BackButton: React.FC = () => {
   const backUrl = shouldBackToHome ? '/' : `/view?album=${q.get('album')}`;
 
   return (
-    <Link to={backUrl} className={`${styles.back_home} ${styles.tab}`}>
+    <Link to={backUrl} className={`${styles.root} ${styles.icon}`}>
       <Arrow />
     </Link>
   );

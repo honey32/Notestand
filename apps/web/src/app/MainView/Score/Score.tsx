@@ -15,7 +15,7 @@ export const Score: React.FC<Props> = ({ tuneId, shown }) => {
 
   return (
     <Swipeable
-      className={styles.score}
+      className={styles.root}
       data-score=""
       hidden={!shown}
       tuneId={tuneId}

@@ -1,7 +1,7 @@
 @use '../../_common/commons';
 @use '../tabbar/tabbar';
 
-.album_indices {
+.root {
   position: sticky;
   top: 3rem;
   background-color: var(--color-bg);
@@ -29,14 +29,14 @@
     flex-direction: column;
     padding-top: 0.1rem;
 
-    .album_index_jump {
+    .jump {
       display: block;
       font-size: 0.75rem;
     }
   }
 }
 
-.album_index_jump {
+.jump {
   display: inline-block;
   padding: 0.5rem;
   line-height: 1;

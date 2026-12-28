@@ -7,7 +7,7 @@ type Props = {
 };
 
 export const LoadingSpinnerWrapper: React.FC<Props> = ({ hidden }) => (
-  <div className={styles.score_loading_spinner_wrapper} hidden={hidden}>
+  <div className={styles.root} hidden={hidden}>
     <LoadingSpinner contained />
   </div>
 );

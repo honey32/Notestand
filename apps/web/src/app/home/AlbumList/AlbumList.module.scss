@@ -1,6 +1,6 @@
 @use '../../_common/commons';
 
-.container_albums {
+.root {
   @include commons.thin-scroll-bar;
 
   @media screen and (min-width: 40rem) {
@@ -11,7 +11,7 @@
   }
 }
 
-.album {
+.item {
   @include commons.rippleable;
   display: block;
   font-size: 1.4rem;

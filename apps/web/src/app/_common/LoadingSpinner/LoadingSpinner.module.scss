@@ -1,4 +1,4 @@
-.loading_spinner {
+.root {
   position: fixed;
   width: 40px;
   height: 40px;
@@ -8,13 +8,13 @@
   animation: spin 2s ease-in-out infinite;
 }
 
-.loading_spinner[data-contained] {
+.root[data-contained] {
   position: absolute;
   top: calc(50% - 20px);
   left: calc(50% - 20px);
 }
 
-.loading_spinner_dot {
+.dot {
   height: 8px;
   width: 8px;
   border-radius: 4px;

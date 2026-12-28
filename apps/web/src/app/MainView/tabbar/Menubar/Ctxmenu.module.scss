@@ -1,7 +1,7 @@
 @use '../../../_common/commons';
 @use '../tabbar';
 
-.ctxmenu_wrap {
+.root {
   &:not(:popover-open) {
     display: none;
   }
@@ -27,7 +27,7 @@
   @include commons.card;
 }
 
-.menu_item {
+.item {
   @include commons.reveal;
   @include commons.rippleable;
   padding: 0.8rem;
@@ -38,6 +38,6 @@
   }
 }
 
-.menu_item_close {
-  // close button shares menu_item styles
+.close {
+  // close button shares .item styles
 }

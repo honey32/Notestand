@@ -2,7 +2,7 @@
 @use '../../_icon/icon';
 @use 'tabbar';
 
-.tab {
+.root {
   flex-grow: 0;
   flex-shrink: 0;
   padding: 1rem 0.8rem;
@@ -30,11 +30,11 @@
   }
 }
 
-.tab_name {
+.name {
   margin-right: 0.8rem;
 }
 
-.tab_close {
+.close {
   @include icon.icon-wrapper;
   @include commons.reveal;
   @include commons.rippleable;
