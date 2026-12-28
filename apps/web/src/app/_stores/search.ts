@@ -19,26 +19,27 @@ export class IndexedTunes implements Iterable<[string, Tune[]]> {
     return false;
   }
 
-  constructor(private tunesIndexed: { [index: string]: Tune[] }) {
-    this.indices = Object.keys(this.tunesIndexed);
+  #tunesIndexed: Map<string, Tune[]>;
+
+  constructor(tunesIndexed: Map<string, Tune[]>) {
+    this.#tunesIndexed = tunesIndexed;
+    this.indices = Array.from(this.#tunesIndexed.keys());
   }
 
   *[Symbol.iterator]() {
-    for (const i of this.indices) {
-      yield [i, this.tunesIndexed[i]] as [string, Tune[]];
-    }
+    yield* this.#tunesIndexed;
   }
 
   *getTunesSorted() {
-    for (const i of this.indices) {
-      yield* this.tunesIndexed[i];
+    for (const tunes of this.#tunesIndexed.values()) {
+      yield* tunes;
     }
   }
 }
 
 class NullAlbumTunes extends IndexedTunes {
   constructor() {
-    super({});
+    super(new Map());
   }
   get isEmpty() {
     return true;
@@ -50,34 +51,37 @@ class NullAlbumTunes extends IndexedTunes {
 }
 
 export class KanjiHint {
-  private cache: { [key: string]: string } = Object.create(null);
+  #cache = new Map<string, string>();
+  #transformTable: ((s: string) => string)[];
 
-  constructor(private transformTable: ((s: string) => string)[]) {}
+  constructor(transformTable: ((s: string) => string)[]) {
+    this.#transformTable = transformTable;
+  }
 
-  private transform(s: string) {
-    const cached = this.cache[s];
+  #transform(s: string) {
+    const cached = this.#cache.get(s);
 
-    if (cached) {
-      return this.cache[s];
+    if (cached !== undefined) {
+      return cached;
     }
 
-    const result = pipe(s, this.transformTable);
-    this.cache[s] = result;
+    const result = pipe(s, this.#transformTable);
+    this.#cache.set(s, result);
     return result;
   }
 
-  private getIndexName(tune: Tune): string {
+  #getIndexName(tune: Tune): string {
     return pipe(tune.name, [
       (name) =>
         name.replace(/[ァ-ン]/g, (s) =>
           String.fromCharCode(s.charCodeAt(0) - 0x60)
         ),
-      (name) => this.transform(name),
+      (name) => this.#transform(name),
     ]);
   }
 
-  private getSectionIndex(tune: Tune): string {
-    const name = this.getIndexName(tune);
+  #getSectionIndex(tune: Tune): string {
+    const name = this.#getIndexName(tune);
 
     if (/^[ぁ-お]/.test(name)) return 'あ';
     if (/^[か-ご]/.test(name)) return 'か';
@@ -95,16 +99,23 @@ export class KanjiHint {
   }
 
   indexTunes(tunes: Tune[]): IndexedTunes {
-    const mapping: { [k: string]: string } = {};
-    tunes.forEach((t) => (mapping[t.id] = this.getSectionIndex(t)));
-    tunes.sort((a, b) =>
-      this.transform(a.name).localeCompare(this.transform(b.name))
-    );
-    const grouped: { [idx: string]: Tune[] } = {};
+    const mapping = new Map<string, string>();
     for (const t of tunes) {
-      const i = mapping[t.id];
-      if (grouped[i] === undefined) grouped[i] = [];
-      grouped[i].push(t);
+      mapping.set(t.id, this.#getSectionIndex(t));
+    }
+    tunes.sort((a, b) =>
+      this.#transform(a.name).localeCompare(this.#transform(b.name))
+    );
+    const grouped = new Map<string, Tune[]>();
+    for (const t of tunes) {
+      const i = mapping.get(t.id);
+      if (i === undefined) continue;
+      const section = grouped.get(i);
+      if (section === undefined) {
+        grouped.set(i, [t]);
+      } else {
+        section.push(t);
+      }
     }
     return new IndexedTunes(grouped);
   }
