@@ -1,6 +1,6 @@
 import { useCurrentAlbumId } from './state';
 import { atom, useAtom } from 'jotai';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { IndexedTunes, getAlbumKanjiHint } from './search';
 import { run } from '../../_util/lazy';
 import { DAO } from '../_dao';
@@ -11,9 +11,15 @@ export function useTuneList() {
   const currentAlbumId = useCurrentAlbumId();
   const [tunes, setTunes] = useAtom(albumTuneListAtom);
   const [loading, setLoading] = useState(true);
+  const loadedAlbumId = useRef<string | undefined>(undefined);
   useEffect(() => {
     if (!currentAlbumId) {
+      loadedAlbumId.current = undefined;
       setTunes(IndexedTunes.Nullish());
+      return;
+    }
+    // Activity の再表示で effect が張り直されても、同じアルバムなら再取得しない
+    if (loadedAlbumId.current === currentAlbumId) {
       return;
     }
     run(async () => {
@@ -21,6 +27,7 @@ export function useTuneList() {
       const kanjiHint = getAlbumKanjiHint(currentAlbumId);
       const tunes = DAO.lookupTunesInAlbum(currentAlbumId);
       const indexed = (await kanjiHint).indexTunes(await tunes);
+      loadedAlbumId.current = currentAlbumId;
       setLoading(false);
       setTunes(indexed);
     });

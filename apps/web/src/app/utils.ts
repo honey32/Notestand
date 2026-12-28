@@ -21,22 +21,6 @@ export function _if<V>(cond: boolean | any, v: V): V[] {
   return cond ? [v] : [];
 }
 
-export function getScrollOriginElement() {
-  if (navigator.userAgent.toLowerCase().match(/webkit|msie 5/)) {
-    // Webkit系（Safari, Chrome, iOS）判定
-    if (navigator.userAgent.indexOf('Chrome') != -1) {
-      // Chromeはhtml要素
-      return document.documentElement;
-    } else {
-      // Chrome以外はbody要素
-      return document.body;
-    }
-  } else {
-    // IE（6以上）、Firefox、Operaはhtml要素
-    return document.documentElement;
-  }
-}
-
 type Handler = (e: Event) => void;
 
 export function keyedHandlerMemo<K, H = Handler>(provider: (key: K) => H) {
