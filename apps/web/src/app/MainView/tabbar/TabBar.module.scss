@@ -3,7 +3,7 @@
 @use '../../_icon/icon';
 @use 'tabbar';
 
-.tabbar {
+.root {
   display: flex;
   position: sticky;
   top: 0;
@@ -26,7 +26,7 @@
   }
 }
 
-.tab_tune_container {
+.tunes {
   flex-shrink: 1;
   flex-grow: 1;
   display: flex;
@@ -38,7 +38,7 @@
   }
 }
 
-.mob_tablist_open_button {
+.openList {
   @include commons.reset-style-button;
   @include commons.rippleable;
   @include commons.reveal;

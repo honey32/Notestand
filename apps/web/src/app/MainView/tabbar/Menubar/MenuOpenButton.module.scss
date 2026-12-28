@@ -2,7 +2,7 @@
 @use '../../../_icon/icon';
 @use '../tabbar';
 
-.menu_open_button {
+.root {
   @include commons.reset-style-button;
   @include icon.icon-wrapper();
   @include tabbar.tabbar-m-interaction();

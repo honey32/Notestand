@@ -1,11 +1,11 @@
 @use '../../_common/commons';
 
-.account_info:not([hidden]) {
+.root:not([hidden]) {
   margin-right: 1rem;
   display: flex;
 }
 
-.account_name {
+.name {
   padding: 1rem;
   flex-grow: 10;
   line-height: 1;
@@ -18,7 +18,7 @@
   }
 }
 
-.account_inout_button {
+.button {
   @include commons.reset-style-button;
   flex-grow: 1;
   flex-shrink: 0;

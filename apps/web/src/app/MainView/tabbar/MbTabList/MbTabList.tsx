@@ -20,7 +20,7 @@ export const MbTabList: React.FC<Props> = ({ scores, tabListId }) => {
   return (
     <div
       id={tabListId}
-      className={styles.mob_tab_list}
+      className={styles.root}
       popover="auto"
       ref={(el) => {
         tabListElement = el;

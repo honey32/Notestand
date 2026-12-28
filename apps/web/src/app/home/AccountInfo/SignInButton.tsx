@@ -9,9 +9,9 @@ export const SignInButton: React.FC = () => {
   const { signIn, name } = useAccount();
 
   return (
-    <div className={styles.signin_button_wrapper} hidden={!!name}>
+    <div className={styles.root} hidden={!!name}>
       <button
-        className={styles.signin_button}
+        className={styles.button}
         onClick={() => {
           signIn();
         }}
@@ -19,11 +19,11 @@ export const SignInButton: React.FC = () => {
         <img
           src="/image/google_logo_signin.png"
           alt=""
-          className={styles.signin_button_icon}
+          className={styles.icon}
           width="96"
           height="96"
         />
-        <div className={styles.signin_button_text}>{i18n.account.signIn}</div>
+        <div className={styles.text}>{i18n.account.signIn}</div>
       </button>
     </div>
   );

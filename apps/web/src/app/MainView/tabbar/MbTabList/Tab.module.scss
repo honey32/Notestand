@@ -1,7 +1,7 @@
 @use '../../../_common/commons';
 @use '../../../_icon/icon';
 
-.tab {
+.root {
   display: flex;
   align-items: center;
   padding: 1rem 1.5rem;
@@ -12,14 +12,14 @@
   @include commons.reveal;
 }
 
-.tab_name {
+.name {
   flex-shrink: 1;
   flex-grow: 1;
   padding: 0;
   line-height: 1;
 }
 
-.tab_close_button {
+.close {
   flex-shrink: 0;
   flex-grow: 0;
   margin: -1rem -1rem -1rem 0;

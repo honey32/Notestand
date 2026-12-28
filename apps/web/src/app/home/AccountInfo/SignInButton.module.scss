@@ -1,11 +1,11 @@
 @use '../../theme';
 @use '../../_common/commons';
 
-.signin_button_wrapper {
+.root {
   margin: 1rem;
 }
 
-.signin_button {
+.button {
   @include commons.reset-style-button;
   display: flex;
   margin: 2rem auto;
@@ -33,7 +33,7 @@
   }
 }
 
-.signin_button_icon {
+.icon {
   flex-shrink: 0;
   height: 2rem;
   width: 2rem;
@@ -42,7 +42,7 @@
   background-color: white;
 }
 
-.signin_button_text {
+.text {
   padding: 0 2rem;
   flex-grow: 1;
 }

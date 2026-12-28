@@ -6,7 +6,7 @@ type Props = {
 };
 
 export const PopupMessage: React.FC<Props> = ({ msg }) => (
-  <div className={styles.popup_message} hidden={!msg}>
+  <div className={styles.root} hidden={!msg}>
     {msg}
   </div>
 );

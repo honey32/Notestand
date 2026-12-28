@@ -62,24 +62,24 @@ export const Menubar: React.FC<Props> = ({ menuId }) => {
   }
 
   return (
-    <div id={menuId} className={styles.menubar} popover="auto" ref={menuRef}>
-      <div className={styles.menu_close_button} onClick={onCloseMenu}>
+    <div id={menuId} className={styles.root} popover="auto" ref={menuRef}>
+      <div className={styles.close} onClick={onCloseMenu}>
         <Cross />
       </div>
-      <div className={styles.menu_item} onClick={onOpenScoreFile}>
+      <div className={styles.item} onClick={onOpenScoreFile}>
         {i18n.menu.openOriginal}
       </div>
       <div
-        className={styles.menu_item}
+        className={styles.item}
         hidden={state !== 'Score'}
         onClick={onCloseTab}
       >
         {i18n.menu.closeScore}
       </div>
-      <div className={styles.menu_item} onClick={onToggleTheme}>
+      <div className={styles.item} onClick={onToggleTheme}>
         {i18n.menu.toggleTheme}
       </div>
-      <div className={styles.menu_item} onClick={onCopyCurrentUrl}>
+      <div className={styles.item} onClick={onCopyCurrentUrl}>
         {i18n.menu.copyCurrentUrl}
       </div>
     </div>

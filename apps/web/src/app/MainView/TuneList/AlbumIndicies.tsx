@@ -8,13 +8,9 @@ type Props = {
 
 export const AlbumIndicies: React.FC<Props> = ({ indices }) => {
   return (
-    <div className={styles.album_indices}>
+    <div className={styles.root}>
       {indices.map((idx) => (
-        <div
-          className={styles.album_index_jump}
-          key={idx}
-          onClick={jumpToIndex(idx)}
-        >
+        <div className={styles.jump} key={idx} onClick={jumpToIndex(idx)}>
           {idx}
         </div>
       ))}

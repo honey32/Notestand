@@ -32,7 +32,7 @@ export const PdfDocument: React.FC<Props> = React.memo(
     const devicePixelRatio = useDevicePixelRatio();
     return (
       <Document
-        className={styles.document}
+        className={styles.root}
         file={file}
         options={pdfOptions}
         onLoadSuccess={onLoadSuccess}

@@ -3,7 +3,7 @@ import styles from './Cross.module.scss';
 
 export const Cross: React.FC = () => {
   return (
-    <svg className={styles.icon} viewBox="0 0 100 100">
+    <svg className={styles.root} viewBox="0 0 100 100">
       <path d="M20 20 80 80" />
       <path d="M20 80 80 20" />
     </svg>

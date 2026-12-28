@@ -1,10 +1,10 @@
-.mainview {
+.root {
   display: grid;
   grid-template-rows: 3rem 1fr;
   min-height: 100vh;
 }
 
-.main_contents {
+.contents {
   position: relative;
   min-height: 0;
 }

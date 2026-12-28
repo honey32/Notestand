@@ -16,11 +16,11 @@ export const AlbumList: React.FC = () => {
   }, [currentAlbumId]);
 
   return (
-    <div className={styles.container_albums}>
+    <div className={styles.root}>
       {recentAlbums.map((album) => [
         <Link
           to={`/view?album=${album.id}`}
-          className={styles.album}
+          className={styles.item}
           key={album.id}
         >
           <div>{album.name}</div>

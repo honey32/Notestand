@@ -13,7 +13,7 @@ export const Scores: React.FC = () => {
   const isScoreShown = (id: string) => q.get('score') === id;
 
   return (
-    <div className={styles.scores_container} hidden={!q.has('score')}>
+    <div className={styles.root} hidden={!q.has('score')}>
       {scores.map((tune) => (
         <Score key={tune.id} tuneId={tune.id} shown={isScoreShown(tune.id)} />
       ))}

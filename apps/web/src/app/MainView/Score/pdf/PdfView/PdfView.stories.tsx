@@ -109,8 +109,8 @@ function PdfStory() {
         {error && <span style={{ color: '#b00020' }}>{error}</span>}
       </div>
       <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
-        <div className={scoresStyles.scores_container}>
-          <div className={scoreStyles.score} data-score="">
+        <div className={scoresStyles.root}>
+          <div className={scoreStyles.root} data-score="">
             {file && (
               <PdfDocument
                 file={file}

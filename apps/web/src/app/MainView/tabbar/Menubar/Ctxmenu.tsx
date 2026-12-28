@@ -47,16 +47,16 @@ export const Ctxmenu: React.FC<Props> = ({ item, id, anchorName }) => {
   return (
     <div
       id={id}
-      className={styles.ctxmenu_wrap}
+      className={styles.root}
       popover="auto"
       ref={menuRef}
       style={{ positionAnchor: anchorName }}
     >
-      <div className={styles.menu_item} onClick={onOpenScoreFile}>
+      <div className={styles.item} onClick={onOpenScoreFile}>
         {i18n.menu.openOriginal}
       </div>
       <div
-        className={`${styles.menu_item} ${styles.menu_item_close}`}
+        className={`${styles.item} ${styles.close}`}
         onClick={onCloseCtxMenu}
       >
         <Cross />

@@ -1,6 +1,6 @@
 @use '../../_common/commons';
 
-.scores_container {
+.root {
   @include commons.fill-parent;
   z-index: 0;
   overflow-y: hidden;
