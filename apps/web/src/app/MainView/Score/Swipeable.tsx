@@ -4,6 +4,7 @@ import { useNextScore } from '../../_stores';
 import { useThrottle } from '../../../_util/hooks';
 import { diff, getClientPos } from '../../../_util/vec2';
 import { hideMbTabListPopover } from '../tabbar';
+import { useShowPopupMessage } from './PopupMessage';
 
 type Props = React.HTMLAttributes<HTMLElement> & { tuneId: string };
 
@@ -17,6 +18,7 @@ export const Swipeable: React.FC<Props> = ({
   const [lock, setLock] = useState(false);
   const gestureRef = useRef<'none' | 'horizontal' | 'vertical'>('none');
   const openNextScore = useNextScore();
+  const { showPopupMessage } = useShowPopupMessage();
 
   const touchStart = (e: React.TouchEvent) => {
     gestureRef.current = 'none';
@@ -51,7 +53,10 @@ export const Swipeable: React.FC<Props> = ({
 
     setLock(true);
     e.stopPropagation();
-    openNextScore(tuneId, ward);
+    const name = openNextScore(tuneId, ward);
+    if (name) {
+      showPopupMessage(name);
+    }
   }, 100);
 
   const releaseLock = (e: React.TouchEvent) => {
