@@ -1,6 +1,6 @@
 import * as React from 'react';
+import { LoadingSpinner } from '../../_common/LoadingSpinner/LoadingSpinner';
 import { PdfDocument, useScoreLoader } from './pdf';
-import { LoadingSpinnerWrapper } from './LoadingSpinnerWrapper';
 import { Swipeable } from './Swipeable';
 import styles from './Score.module.scss';
 
@@ -20,7 +20,9 @@ export const Score: React.FC<Props> = ({ tuneId, shown }) => {
       hidden={!shown}
       tuneId={tuneId}
     >
-      <LoadingSpinnerWrapper hidden={completed} />
+      <div className={styles.loading} hidden={completed}>
+        <LoadingSpinner />
+      </div>
       {file && <PdfDocument {...socreLoader} />}
     </Swipeable>
   );

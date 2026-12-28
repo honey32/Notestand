@@ -1,1 +1,2 @@
-export { PdfDocument, useScoreLoader } from './Document';
+export { PdfDocument } from './PdfView';
+export { useScoreLoader } from './_useScoreLoader';
