@@ -125,8 +125,7 @@ function* parseKanjiHintText(lines: string) {
   for (const line of lines.split(/\r\n|\n|\r/)) {
     try {
       const [_, key, value] = /^([^:]+):\s*(.+)$/.exec(line);
-      const regexp = RegExp(key);
-      yield (s: string) => (regexp.test(s) ? s.replace(regexp, value) : s);
+      yield (s: string) => (s.includes(key) ? s.replace(key, value) : s);
     } catch {}
   }
 }
