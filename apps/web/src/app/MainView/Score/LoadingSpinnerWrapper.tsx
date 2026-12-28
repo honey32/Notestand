@@ -8,6 +8,6 @@ type Props = {
 
 export const LoadingSpinnerWrapper: React.FC<Props> = ({ hidden }) => (
   <div className={styles.root} hidden={hidden}>
-    <LoadingSpinner contained />
+    <LoadingSpinner />
   </div>
 );

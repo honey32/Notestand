@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
+import { LoadingSpinner } from '../../../../_common/LoadingSpinner/LoadingSpinner';
 import { useDevicePixelRatio } from './useDevicePixelRatio';
 import { useScoreHeight } from './useScoreHeight';
 import styles from './PdfView.module.scss';
@@ -37,6 +38,8 @@ export const PdfDocument: React.FC<Props> = React.memo(
         options={pdfOptions}
         onLoadSuccess={onLoadSuccess}
         onLoadError={onLoadError}
+        // デフォルトは左上のテキスト。スピナーは出現を遅らせるので、すぐ描けば何も出ない。
+        loading={<LoadingSpinner />}
         suspense={false}
       >
         {pages.map((i) => (

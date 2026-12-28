@@ -9,6 +9,12 @@
   }
 }
 
+.loading {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
 .signInSlot {
   &:has(> :not([hidden])) {
     margin-top: calc(50vh - 3rem);

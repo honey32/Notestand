@@ -1,17 +1,15 @@
 .root {
-  position: fixed;
+  position: absolute;
+  inset: 0;
   width: 40px;
   height: 40px;
-  top: calc(50vh - 20px);
-  left: calc(50vw - 20px);
+  margin: auto;
   border-radius: 20px;
-  animation: spin 2s ease-in-out infinite;
-}
-
-.root[data-contained] {
-  position: absolute;
-  top: calc(50% - 20px);
-  left: calc(50% - 20px);
+  // フリッカーを避けるため、すぐ消える読み込みでは出さない。
+  opacity: 0;
+  animation:
+    spin 2s ease-in-out infinite,
+    appear 0s linear 0.4s forwards;
 }
 
 .dot {
@@ -42,6 +40,12 @@
   &:nth-child(4) {
     top: 16px;
     left: 26px;
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
   }
 }
 

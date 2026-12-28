@@ -31,7 +31,13 @@ export const TuneList: React.FC = () => {
       <div className={styles.signInSlot}>
         <SignInButton />
       </div>
-      {loading ? <LoadingSpinner /> : <></>}
+      {loading ? (
+        <div className={styles.loading}>
+          <LoadingSpinner />
+        </div>
+      ) : (
+        <></>
+      )}
       <div className={styles.list} data-album-container-tunes="">
         {Array.from(tunes).map(([index, sectionTunes]) => (
           <React.Fragment key={index}>
