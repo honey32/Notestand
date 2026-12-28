@@ -1,4 +1,4 @@
-import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { atom, useAtom, useAtomValue } from 'jotai';
 import { useCurrentScoreId, useCurrentAlbumId, useQueryParam } from './state';
 import { useEffect } from 'react';
 import { findByKey, pushSafelyToArray } from '../../_util/immut';
@@ -9,8 +9,6 @@ import { DAO } from '../_dao';
 import { run } from '../../_util/lazy';
 
 const scoresOpenAtom = atom<Tune[]>([]);
-
-const msgAtom = atom('');
 
 async function getTuneDirectly(albumId: string) {
   const name = await DAO.getEntityName(albumId);
@@ -62,7 +60,6 @@ export function useCloseScore() {
 
 export function useNextScore() {
   const scoresOpen = useAtomValue(scoresOpenAtom);
-  const setMsg = useSetAtom(msgAtom);
   const [q] = useQueryParam();
   const navigate = useNavigate();
   return (id: string, ward: 'forward' | 'backward') => {
@@ -82,13 +79,6 @@ export function useNextScore() {
     const urlSuffix = q.has('album') ? `&album=${q.get('album')}` : '';
     const url = `/view?score=${targetId}` + urlSuffix;
     navigate(url);
-    setMsg(scoresOpen[targetIdx].name);
-    setTimeout(() => {
-      setMsg('');
-    }, 500);
+    return scoresOpen[targetIdx].name;
   };
-}
-
-export function usePopupMessage() {
-  return useAtomValue(msgAtom);
 }
