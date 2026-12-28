@@ -5,13 +5,9 @@ import styles from './RenderListItems.module.scss';
 
 type Props = {
   tunesIndexed: IndexedTunes;
-  saveScroll: () => void;
 };
 
-export const RenderListItems: React.FC<Props> = ({
-  tunesIndexed,
-  saveScroll,
-}) => {
+export const RenderListItems: React.FC<Props> = ({ tunesIndexed }) => {
   return (
     <div className={styles.album_container_tunes} data-album-container-tunes="">
       {Array.from(tunesIndexed).map(([index, tunes]) => (
@@ -24,7 +20,7 @@ export const RenderListItems: React.FC<Props> = ({
             {index}
           </div>
           {tunes.map((tune) => (
-            <ItemTune key={tune.id} tune={tune} saveScroll={saveScroll} />
+            <ItemTune key={tune.id} tune={tune} />
           ))}
         </React.Fragment>
       ))}

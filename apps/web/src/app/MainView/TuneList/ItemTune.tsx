@@ -8,10 +8,9 @@ import styles from './ItemTune.module.scss';
 
 type Props = {
   tune: Tune;
-  saveScroll: () => void;
 };
 
-export const ItemTune: React.FC<Props> = ({ tune, saveScroll }) => {
+export const ItemTune: React.FC<Props> = ({ tune }) => {
   const albumId = useCurrentAlbumId();
   const navigate = useNavigate();
   const menuId = useId();
@@ -22,7 +21,6 @@ export const ItemTune: React.FC<Props> = ({ tune, saveScroll }) => {
       <div
         className={styles.tune}
         onClick={() => {
-          saveScroll();
           navigate(`/view?score=${tune.id}&album=${albumId}`);
         }}
         onContextMenu={(e) => {
