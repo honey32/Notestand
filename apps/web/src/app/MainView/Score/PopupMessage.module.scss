@@ -2,7 +2,6 @@
 
 .root {
   &:not(:popover-open) {
-    transform: translate(-50%, 0%);
     opacity: 0;
     pointer-events: none;
   }
@@ -18,7 +17,6 @@
   border: none;
   overflow: visible;
   transition:
-    transform 200ms ease-out,
     opacity 200ms ease-out,
     overlay 200ms ease-out allow-discrete,
     display 200ms ease-out allow-discrete;
@@ -34,7 +32,6 @@
 
   @starting-style {
     &:popover-open {
-      transform: translate(-50%, 0%);
       opacity: 0;
     }
   }
