@@ -39,7 +39,7 @@ export const PdfDocument: React.FC<Props> = React.memo(
         onLoadSuccess={onLoadSuccess}
         onLoadError={onLoadError}
         // デフォルトは左上のテキスト。スピナーは出現を遅らせるので、すぐ描けば何も出ない。
-        loading={<LoadingSpinner contained />}
+        loading={<LoadingSpinner />}
         suspense={false}
       >
         {pages.map((i) => (
