@@ -25,8 +25,8 @@ src/
       TuneList/
       Score/
         pdf/
-          useScoreLoader/
           PdfView/
+          _useScoreLoader.ts
           index.ts
         index.ts
       index.ts
@@ -50,7 +50,7 @@ src/
   _util/               非パッケージ。アプリ非依存の汎用処理
 ```
 
-`app` は画面の入れ子に合わせる。一つのコンポーネントは一つのコロケーション用ディレクトリに置き、そのディレクトリがパッケージになる。`home` と `MainView` は画面単位のパッケージ。その下のディレクトリは、その画面を構成する部品のパッケージ。さらに内側の `MbTabList` / `Menubar` / `pdf` / `useScoreLoader` / `PdfView` も、親の構成要素としてパッケージにする。
+`app` は画面の入れ子に合わせる。一つのコンポーネントは一つのコロケーション用ディレクトリに置き、そのディレクトリがパッケージになる。`home` と `MainView` は画面単位のパッケージ。その下のディレクトリは、その画面を構成する部品のパッケージ。さらに内側の `MbTabList` / `Menubar` / `pdf` / `PdfView` も、親の構成要素としてパッケージにする。
 
 `_models`、`_icon`、`_dao`、`_back`、`_stores`、`_i18n` もパッケージにする。
 
