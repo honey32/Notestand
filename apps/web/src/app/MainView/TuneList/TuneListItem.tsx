@@ -4,13 +4,13 @@ import { useNavigate } from 'react-router';
 import { Tune } from '../../_models';
 import { useCurrentAlbumId } from '../../_stores';
 import { Ctxmenu } from '../tabbar';
-import styles from './ItemTune.module.scss';
+import styles from './TuneListItem.module.scss';
 
 type Props = {
   tune: Tune;
 };
 
-export const ItemTune: React.FC<Props> = ({ tune }) => {
+export const TuneListItem: React.FC<Props> = ({ tune }) => {
   const albumId = useCurrentAlbumId();
   const navigate = useNavigate();
   const menuId = useId();

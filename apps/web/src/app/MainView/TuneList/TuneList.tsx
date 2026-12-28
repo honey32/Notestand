@@ -4,7 +4,7 @@ import { useTuneList } from '../../_stores';
 import { LoadingSpinner } from '../../_common/LoadingSpinner/LoadingSpinner';
 import { SignInButton } from '../../home';
 import { AlbumIndicies } from './AlbumIndicies';
-import { RenderListItems } from './RenderListItems';
+import { TuneListItem } from './TuneListItem';
 import styles from './TuneList.module.scss';
 
 export const TuneList: React.FC = () => {
@@ -26,13 +26,28 @@ export const TuneList: React.FC = () => {
   }
 
   return (
-    <div className={styles.album_tune_list} data-album-tune-list="">
+    <div className={styles.root} data-album-tune-list="">
       <AlbumIndicies indices={indices} />
       <div className={styles.signin_slot}>
         <SignInButton />
       </div>
       {loading ? <LoadingSpinner /> : <></>}
-      <RenderListItems tunesIndexed={tunes} />
+      <div className={styles.list} data-album-container-tunes="">
+        {Array.from(tunes).map(([index, sectionTunes]) => (
+          <React.Fragment key={index}>
+            <div
+              className={styles.listSectionLabel}
+              data-section-label=""
+              data-anchor={index}
+            >
+              {index}
+            </div>
+            {sectionTunes.map((tune) => (
+              <TuneListItem key={tune.id} tune={tune} />
+            ))}
+          </React.Fragment>
+        ))}
+      </div>
     </div>
   );
 };
