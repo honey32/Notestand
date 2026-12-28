@@ -3,8 +3,6 @@ import { useEffect, useState } from 'react';
 import { DAO } from '../../../../_dao';
 import { run } from '../../../../../_util/lazy';
 
-export { PdfDocument } from '../PdfView';
-
 export function useScoreLoader(tuneId: string) {
   const file = useTuneContent(tuneId);
   const { numPages, completed, onLoadSuccess } = useLoadingState(tuneId);
