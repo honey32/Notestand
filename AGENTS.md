@@ -49,10 +49,10 @@
 
 `@repo/web-app` の GAPI 連携で `GD_API_KEY` と `GD_CLIENT_ID` を使う。Vite が `process.env.*` に差し込む。`.env*` はリポジトリ直下にあり、`apps/web/vite.config.mts` の `envDir` がそこを読む。
 
-| 変数           | 用途                  |
-| -------------- | --------------------- |
-| `GD_API_KEY`   | Google API キー       |
-| `GD_CLIENT_ID` | OAuth クライアント ID |
+- `GD_API_KEY`
+  - 用途: Google API キー
+- `GD_CLIENT_ID`
+  - 用途: OAuth クライアント ID
 
 `.env` / `.env.development` / `.env.production` に書く（gitignore 済み）。開発と本番で `GD_CLIENT_ID` を分ける。
 

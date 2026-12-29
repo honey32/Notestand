@@ -2,12 +2,18 @@
 
 pnpm workspaces と Turborepo でパッケージを置く。ワークスペースの一覧は `pnpm-workspace.yaml`。`apps/*` はアプリ、`packages/*` は内部ライブラリ。
 
-| パッケージ           | パス                | 役割                                            |
-| -------------------- | ------------------- | ----------------------------------------------- |
-| `notestand_monorepo` | ルート              | Turbo オーケストレーション、Prettier            |
-| `@repo/web-app`      | `apps/web`          | Notestand Web アプリ（Vite + Firebase Hosting） |
-| `@repo/util`         | `packages/util`     | アプリ非依存の汎用処理                          |
-| `@repo/tsconfig`     | `packages/tsconfig` | 共有 TypeScript 設定                            |
+- `notestand_monorepo`
+  - パス: ルート
+  - 役割: Turbo オーケストレーション、Prettier
+- `@repo/web-app`
+  - パス: `apps/web`
+  - 役割: Notestand Web アプリ（Vite + Firebase Hosting）
+- `@repo/util`
+  - パス: `packages/util`
+  - 役割: アプリ非依存の汎用処理
+- `@repo/tsconfig`
+  - パス: `packages/tsconfig`
+  - 役割: 共有 TypeScript 設定
 
 `apps/web/src` のディレクトリ分割と import-lint のパッケージ境界は `docs/package-boundaries.md` が正。ここでの「パッケージ」は pnpm のワークスペースパッケージを指す。
 
