@@ -17,7 +17,6 @@ src/
       AccountInfo/
       LanguageSelect/
       NewAlbum/
-      NendAd.tsx
       index.ts
     MainView/          閲覧画面
       tabbar/

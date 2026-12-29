@@ -1,7 +1,6 @@
 {
   "$schema": "./node_modules/@import-lint/cli/config.schema.json",
   "include": ["src"],
-  "exclude": ["src/app/tags.ts", "src/app/home/NendAd.tsx"],
   "tsconfig": "./src/tsconfig.json",
   "rules": {
     "package-access": {

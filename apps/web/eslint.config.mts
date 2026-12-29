@@ -21,9 +21,6 @@ export default defineConfig(
       '.storybook/**',
       'storybook-static/**',
       'eslint.config.mts',
-      // Excluded from tsconfig / not yet linted with project service
-      'src/app/tags.ts',
-      'src/app/home/NendAd.tsx',
     ],
   },
   //#endregion
