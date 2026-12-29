@@ -38,6 +38,11 @@
   margin: 1rem 0;
 }
 
+.error {
+  color: #b00020;
+  margin: -0.5rem 0 1rem;
+}
+
 .button {
   @include commons.reset-style-button;
   padding: 0.8rem;
