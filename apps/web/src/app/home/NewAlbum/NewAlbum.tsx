@@ -1,8 +1,9 @@
-import { GDrive, useAccount } from '#app/_back';
+import { useAccount } from '#app/_back';
 import { useLocale } from '#app/_i18n';
 import * as React from 'react';
 import { useActionState } from 'react';
 import { useNavigate } from 'react-router';
+import { ensureNewAlbumByFolderId } from './ensureNewAlbumByFolderId';
 import styles from './NewAlbum.module.scss';
 
 type CreateAlbumState = {
@@ -28,7 +29,7 @@ export const NewAlbum: React.FC = () => {
       const raw = formData.get('gdrive_id');
       const partURL = typeof raw === 'string' ? raw : '';
       try {
-        const id = await confirmedId(decodeURIComponent(partURL));
+        const id = await ensureNewAlbumByFolderId(decodeURIComponent(partURL));
         navigate(`/view?album=${id}`);
         return { submitted: null, invalid: false };
       } catch {
@@ -68,11 +69,3 @@ export const NewAlbum: React.FC = () => {
     </div>
   );
 };
-
-async function confirmedId(partURL: string) {
-  if (!partURL) throw new Error('error');
-  const result = /.*(?:[=/])(.+)$/.exec(partURL);
-  const id = result ? result[1] : partURL;
-  await GDrive.getFileItself(id);
-  return id;
-}

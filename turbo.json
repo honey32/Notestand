@@ -20,6 +20,9 @@
       "cache": false,
       "env": ["GD_API_KEY", "GD_CLIENT_ID"]
     },
+    "test": {
+      "dependsOn": ["^test"]
+    },
     "lint": {
       "dependsOn": ["lint:tsc"]
     },
