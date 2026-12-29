@@ -13,7 +13,7 @@ pnpm workspaces + [Turborepo](https://turborepo.dev/).
 
 ```bash
 pnpm install
-pnpm run dev      # start web app
-pnpm run build    # production build
-pnpm run deploy   # build + firebase deploy
+pnpm run web#dev      # start web app
+pnpm run web#build    # production build
+pnpm run web#deploy   # build + firebase deploy
 ```

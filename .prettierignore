@@ -1,6 +1,7 @@
 node_modules
 .turbo
 .parcel-cache
+.vite
 apps/web/public/app
 .github/workflows/actions.lock
 pnpm-lock.yaml

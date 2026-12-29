@@ -10,7 +10,7 @@
 
 ### ビルド用スクリプト
 
-リポジトリ直下の `apps/web/scripts/` は、Parcel ビルドやデプロイ前処理など **Node.js 上で動くビルド用スクリプト** を置く場所。アプリ本体の TypeScript は `apps/web/src/` 配下であり、混同しないこと。
+リポジトリ直下の `apps/web/scripts/` は、Vite ビルドの前後処理やデプロイ前処理など **Node.js 上で動くビルド用スクリプト** を置く場所。アプリ本体の TypeScript は `apps/web/src/` 配下であり、混同しないこと。
 
 #### Node.js のバージョン
 
@@ -41,16 +41,16 @@
 
 [Turborepo](https://turborepo.dev/) + pnpm workspaces。
 
-| パッケージ           | パス       | 役割                                              |
-| -------------------- | ---------- | ------------------------------------------------- |
-| `notestand_monorepo` | ルート     | Turbo オーケストレーション、Prettier              |
-| `@repo/web-app`      | `apps/web` | Notestand Web アプリ（Parcel + Firebase Hosting） |
+| パッケージ           | パス       | 役割                                            |
+| -------------------- | ---------- | ----------------------------------------------- |
+| `notestand_monorepo` | ルート     | Turbo オーケストレーション、Prettier            |
+| `@repo/web-app`      | `apps/web` | Notestand Web アプリ（Vite + Firebase Hosting） |
 
-ルートから `pnpm run dev` / `pnpm run build` / `pnpm run deploy` を実行する。個別に走らせる場合は `pnpm --filter @repo/web-app dev`。
+ルートから `pnpm run web#dev` / `pnpm run web#build` / `pnpm run web#deploy` を実行する。個別に走らせる場合は `pnpm --filter @repo/web-app dev`。
 
 ### 環境変数（Google Drive API）
 
-`@repo/web-app` の GAPI 連携で `GD_API_KEY` と `GD_CLIENT_ID` を使う。Parcel が `process.env.*` に差し込む。
+`@repo/web-app` の GAPI 連携で `GD_API_KEY` と `GD_CLIENT_ID` を使う。Vite が `process.env.*` に差し込む。`.env*` はリポジトリ直下にあり、`apps/web/vite.config.mts` の `envDir` がそこを読む。
 
 | 変数           | 用途                  |
 | -------------- | --------------------- |
