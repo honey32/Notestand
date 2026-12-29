@@ -2,6 +2,7 @@ import { useLocale, useSetLocale } from '#app/_i18n';
 import { Radio } from '@base-ui/react/radio';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import * as React from 'react';
+import { startTransition, useOptimistic } from 'react';
 import styles from './LanguageSelect.module.scss';
 
 const languages = [
@@ -14,14 +15,26 @@ export const LanguageSelect: React.FC = () => {
   const [, current] = useLocale();
   const { setCurrentLocale } = useSetLocale();
 
+  const [optimisticCurrent, setOptimisticCurrent] = useOptimistic(current);
+
+  const handleChange = (value: string) => {
+    startTransition(() => {
+      setOptimisticCurrent(value);
+
+      startTransition(() => {
+        setCurrentLocale(value);
+      });
+    });
+  };
+
   return (
     <div className={styles.root}>
       <RadioGroup
         className={styles.row}
-        value={current}
+        value={optimisticCurrent}
         onValueChange={(value) => {
           if (typeof value === 'string') {
-            setCurrentLocale(value);
+            handleChange(value);
           }
         }}
         aria-label="Language"

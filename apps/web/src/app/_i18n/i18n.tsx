@@ -1,4 +1,4 @@
-import { useContext, useState, useEffect } from 'react';
+import { useContext, useEffect, useState, startTransition } from 'react';
 import * as React from 'react';
 
 const en = {
@@ -87,7 +87,7 @@ export function useLocale(): [MessageAsset, string] {
   const asset: MessageAsset =
     {
       ja: ja,
-      'ch-CN': zh_s,
+      'zh-CN': zh_s,
     }[locale] ?? en;
   return [asset, locale] as const;
 }
@@ -96,30 +96,32 @@ type Props = {
   children: React.ReactNode;
 };
 
-export const LocaleContextProvider: React.FC<Props> = ({ children }) => {
-  const [locale, setLocale] = useState('en');
-  useEffect(() => {
-    try {
-      const l = localStorage.getItem('locale');
-      if (!l) return;
+function initializeLocale(): string {
+  try {
+    return localStorage.getItem('locale') || 'en';
+  } catch {
+    return 'en';
+  }
+}
 
-      setLocale(l);
-    } catch {}
-  }, []);
+export const LocaleContextProvider: React.FC<Props> = ({ children }) => {
+  const [locale, setLocale] = useState(initializeLocale);
 
   useEffect(() => {
     document.body.setAttribute('lang', locale);
   }, [locale]);
 
+  const setCurrentLocale = (s: string) => {
+    startTransition(() => {
+      try {
+        localStorage.setItem('locale', s);
+      } catch {}
+      setLocale(s);
+    });
+  };
+
   return (
-    <LocaleWriteContext.Provider
-      value={(s) => {
-        try {
-          localStorage.setItem('locale', s);
-        } catch {}
-        setLocale(s);
-      }}
-    >
+    <LocaleWriteContext.Provider value={setCurrentLocale}>
       <LocaleReadContext.Provider value={locale}>
         {children}
       </LocaleReadContext.Provider>
