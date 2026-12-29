@@ -38,10 +38,10 @@ export const PopupMessageProvider: React.FC<Props> = ({ children }) => {
   });
 
   return (
-    <ShowPopupMessageContext.Provider value={{ showPopupMessage }}>
+    <ShowPopupMessageContext value={{ showPopupMessage }}>
       {children}
       <PopupMessage msg={msg} showId={showId} />
-    </ShowPopupMessageContext.Provider>
+    </ShowPopupMessageContext>
   );
 };
 //#endregion

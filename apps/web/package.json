@@ -32,6 +32,7 @@
     "> 5%"
   ],
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@repo/util": "workspace:*",
     "babel-polyfill": "^6.26.0",
     "dexie": "^4.4.7",
@@ -44,8 +45,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@repo/tsconfig": "workspace:*",
     "@import-lint/cli": "^0.2.0",
+    "@repo/tsconfig": "workspace:*",
     "@storybook/react-vite": "11.1.0",
     "@types/gapi.client": "^1.0.5",
     "@types/gapi.client.drive-v3": "^0.0.5",
@@ -64,7 +65,7 @@
     "storybook": "11.1.0",
     "typescript": "catalog:",
     "typescript-eslint": "^8.77.0",
-    "vitest": "catalog:",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "vitest": "catalog:"
   }
 }
