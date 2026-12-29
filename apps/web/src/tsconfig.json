@@ -10,7 +10,6 @@
   },
   "include": ["./**/*", "../.storybook/preview.ts"],
   "exclude": [
-    "./app/_common/toast.ts",
     "./app/home/NendAd.tsx",
     "./app/tags.ts"
   ]

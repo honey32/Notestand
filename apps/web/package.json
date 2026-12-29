@@ -7,8 +7,7 @@
     "#app/*": "./src/app/*/index.ts",
     "#_util/*": "./src/_util/*.ts",
     "#_common/*": "./src/app/_common/*.ts",
-    "#_common/LoadingSpinner": "./src/app/_common/LoadingSpinner/LoadingSpinner.tsx",
-    "#app/utils": "./src/app/utils.ts"
+    "#_common/LoadingSpinner": "./src/app/_common/LoadingSpinner/LoadingSpinner.tsx"
   },
   "scripts": {
     "dev": "vite",

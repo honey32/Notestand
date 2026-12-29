@@ -3,7 +3,6 @@
   "include": ["src"],
   "exclude": [
     "src/app/tags.ts",
-    "src/app/_common/toast.ts",
     "src/app/home/NendAd.tsx",
   ],
   "tsconfig": "./src/tsconfig.json",
