@@ -96,19 +96,9 @@ CSS / SCSS は JSDoc を付けられないので、`nonTsFiles` で公開のま�
 
 **パッケージ境界のディレクトリには `index.ts` を置き、公開するモジュールはすべてそこから出す。** 呼び出し側はパッケージの公開面を import する。同じディレクトリなら相対パス、それ以外は subpath import の別名を使う。`apps/web/package.json` の `imports` がワイルドカードで、`#app/*` は `index.ts` へ対応させる。対応先に実ファイルを書くので、呼び出し側は `index.ts` を省略できる。`app` は例外で、バレルを置かず `main.ts` を直接読む。
 
-**非パッケージ境界のディレクトリにはバレルを置かない。** `_common` の部品は、ほかの部品と同じく `index.ts` から出し、`#app/_common/...` で読む。
+**非パッケージ境界のディレクトリにはバレルを置かない。** `_common` の部品は、ほかの部品と同じく `index.ts` から出し、`#app/_common/...` で読む。ワークスペースパッケージはパッケージ名で読む。
 
-- パッケージ: `import { AlbumList } from '#app/home/AlbumList'`
-- パッケージ（`app/_dao`）: `import { DAO } from '#app/_dao'`
-- パッケージ（`app/_models`）: `import { Tune } from '#app/_models'`
-- パッケージ（`app/_stores`）: `import { useQueryParam } from '#app/_stores'`
-- パッケージ（`app/_i18n`）: `import { useLocale } from '#app/_i18n'`
-- パッケージ（`app/_icon`）: `import { Arrow } from '#app/_icon'`
-- ワークスペース（`@repo/util`）: `import { run } from '@repo/util/lazy'`
-- 非パッケージ（`app/_common`）: `import { activateRipple } from '#app/_common/ripple'`
-- 同じディレクトリ: `import { Score } from './Score'`
-
-入れ子のパッケージをさらに外側へ出すときは、祖先の `index.ts` が再エクスポートする。`Ctxmenu` は `Menubar/index.ts` と `tabbar/index.ts` の両方から出し、`TuneList` は `#app/MainView/tabbar` を import する。`router.ts` は `./home` と `./MainView` を import する。
+入れ子のパッケージをさらに外側へ出すときは、祖先の `index.ts` が再エクスポートする。
 
 パッケージ内部のファイルは、自分のパッケージの `index.ts` を import しない。`app` はバレルを置かない。HTML は `main.ts` を直接読み、`main.ts` は `App.tsx` と `_back` を直接読む。`_back/index.ts` は `gdrive` を読み込み、Drive 初期化の副作用を起こす。
 
