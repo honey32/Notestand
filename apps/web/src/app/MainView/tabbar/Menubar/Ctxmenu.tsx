@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { useCallback, useRef } from 'react';
-import { Album, Tune } from '../../../_models';
-import { DAO } from '../../../_dao';
-import { useLocale } from '../../../_i18n';
-import { activateRipple } from '../../../_common/ripple';
-import { Cross } from '../../../_icon';
+import { Album, Tune } from '#app/_models';
+import { DAO } from '#app/_dao';
+import { useLocale } from '#app/_i18n';
+import { activateRipple } from '#_common/ripple';
+import { Cross } from '#app/_icon';
 import { PopoverCloseOnScroll } from './PopoverCloseOnScroll';
 import styles from './Ctxmenu.module.scss';
 

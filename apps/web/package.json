@@ -3,6 +3,13 @@
   "version": "0.0.0",
   "private": true,
   "description": "Notestand web app",
+  "imports": {
+    "#app/*": "./src/app/*/index.ts",
+    "#_util/*": "./src/_util/*.ts",
+    "#_common/*": "./src/app/_common/*.ts",
+    "#_common/LoadingSpinner": "./src/app/_common/LoadingSpinner/LoadingSpinner.tsx",
+    "#app/utils": "./src/app/utils.ts"
+  },
   "scripts": {
     "dev": "vite",
     "test": "echo \"Error: no test specified\" && exit 1",

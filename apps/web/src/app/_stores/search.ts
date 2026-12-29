@@ -1,5 +1,5 @@
-import { Tune } from '../_models';
-import { DAO } from '../_dao';
+import { Tune } from '#app/_models';
+import { DAO } from '#app/_dao';
 
 function pipe(s: string, fns: ((s: string) => string)[]) {
   let current = s;

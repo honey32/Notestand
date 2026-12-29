@@ -1,7 +1,7 @@
-import { Album } from '../_models';
-import { useCurrentAlbumId } from '../_stores';
-import { DAO } from '../_dao';
-import { run } from '../../_util/lazy';
+import { Album } from '#app/_models';
+import { useCurrentAlbumId } from '#app/_stores';
+import { DAO } from '#app/_dao';
+import { run } from '#_util/lazy';
 import { useEffect, useState } from 'react';
 
 export function useSavedAlbumName() {

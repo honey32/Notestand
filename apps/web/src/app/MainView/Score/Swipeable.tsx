@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { useRef, useState } from 'react';
-import { useNextScore } from '../../_stores';
-import { useThrottle } from '../../../_util/hooks';
-import { diff, getClientPos } from '../../../_util/vec2';
-import { hideMbTabListPopover } from '../tabbar';
+import { useNextScore } from '#app/_stores';
+import { useThrottle } from '#_util/hooks';
+import { diff, getClientPos } from '#_util/vec2';
+import { hideMbTabListPopover } from '#app/MainView/tabbar';
 import { useShowPopupMessage } from './PopupMessage';
 
 type Props = React.HTMLAttributes<HTMLElement> & { tuneId: string };

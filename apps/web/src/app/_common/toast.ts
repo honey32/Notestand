@@ -1,5 +1,5 @@
 import { VNode, h } from 'maquette';
-import { _if } from '../utils';
+import { _if } from '#app/utils';
 import { toastShown } from '../store';
 
 export function toast(): VNode {

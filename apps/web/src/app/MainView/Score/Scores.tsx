@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Activity } from 'react';
-import { useOpenScores, useQueryParam } from '../../_stores';
+import { useOpenScores, useQueryParam } from '#app/_stores';
 import { PopupMessageProvider } from './PopupMessage';
 import { Score } from './Score';
 import { useWakeLock } from './useWakeLock';

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
-import { LoadingSpinner } from '../../../../_common/LoadingSpinner/LoadingSpinner';
+import { LoadingSpinner } from '#_common/LoadingSpinner';
 import { useDevicePixelRatio } from './useDevicePixelRatio';
 import { useScoreHeight } from './useScoreHeight';
 import styles from './PdfView.module.scss';

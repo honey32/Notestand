@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { useCallback, useRef } from 'react';
-import { DAO } from '../../../_dao';
-import { useLocale } from '../../../_i18n';
-import { useCloseScore, useQueryParam, useToggleTheme } from '../../../_stores';
-import { activateRipple } from '../../../_common/ripple';
-import { Cross } from '../../../_icon';
+import { DAO } from '#app/_dao';
+import { useLocale } from '#app/_i18n';
+import { useCloseScore, useQueryParam, useToggleTheme } from '#app/_stores';
+import { activateRipple } from '#_common/ripple';
+import { Cross } from '#app/_icon';
 import styles from './Menubar.module.scss';
 
 type Props = {

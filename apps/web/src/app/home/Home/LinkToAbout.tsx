@@ -1,4 +1,4 @@
-import { useLocale } from '../../_i18n';
+import { useLocale } from '#app/_i18n';
 import styles from './LinkToAbout.module.scss';
 
 export function LinkToAbout() {

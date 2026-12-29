@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { Activity } from 'react';
-import { useQueryParam } from '../_stores';
-import { TabBar } from './tabbar';
-import { TuneList } from './TuneList';
-import { Scores } from './Score';
+import { useQueryParam } from '#app/_stores';
+import { TabBar } from '#app/MainView/tabbar';
+import { TuneList } from '#app/MainView/TuneList';
+import { Scores } from '#app/MainView/Score';
 import { useSavedAlbumName } from './useSavedAlbumName';
 import styles from './MainView.module.scss';
 

@@ -1,5 +1,5 @@
 import { Dexie } from 'dexie';
-import { Album } from '../_models';
+import { Album } from '#app/_models';
 
 class MyDB extends Dexie {
   albums: any; // Dexie.Table<{ id: string; name: string }, string>

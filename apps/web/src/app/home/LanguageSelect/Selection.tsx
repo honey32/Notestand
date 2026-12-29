@@ -1,4 +1,4 @@
-import { useLocale, useSetLocale } from '../../_i18n';
+import { useLocale, useSetLocale } from '#app/_i18n';
 import * as React from 'react';
 import styles from './Selection.module.scss';
 
