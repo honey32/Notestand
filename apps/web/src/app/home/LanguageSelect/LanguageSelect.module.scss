@@ -1,3 +1,6 @@
+@use '../../theme';
+@use '../../_common/commons';
+
 .root {
   margin-top: 1rem;
   text-align: center;
@@ -5,4 +8,33 @@
 
 .row {
   display: inline-flex;
+}
+
+.option {
+  @include commons.reset-style-button;
+  padding: 0.5rem 1rem;
+  margin: 0 0.5rem;
+  border-radius: 2px;
+  cursor: pointer;
+
+  &[data-unchecked] {
+    color: #555;
+  }
+
+  &[data-checked] {
+    background-color: var(--color-accent);
+    color: white;
+  }
+
+  &[data-unchecked]:hover {
+    background-color: #d6d6d6;
+    @include theme.on-sepia-theme {
+      background-color: rgb(100 80 0 / 0.2);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
