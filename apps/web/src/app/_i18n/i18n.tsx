@@ -11,6 +11,7 @@ const en = {
       'Put URL or a part of URL of Google Drive(tm) folder to create a new album.',
     placeholder: 'example: drive.google.com/open?id=<Id Goes Here>',
     buttonLabel: 'Create New Album',
+    invalidFormat: 'The format is invalid.',
   },
   menu: {
     openOriginal: 'Open Original',
@@ -36,6 +37,7 @@ const ja: MessageAsset = {
     description: 'Google DriveのURLまたはその一部からアルバムを作成できます。',
     placeholder: '例: drive.google.com/open?id=<ここにIdが入ります>',
     buttonLabel: 'アルバムを作成',
+    invalidFormat: 'フォーマットが不正です。',
   },
   menu: {
     openOriginal: '元ファイルを開く',
@@ -59,6 +61,7 @@ const zh_s: MessageAsset = {
     description: '从Google Drive的URL或URL一部分, 能制作谱册',
     placeholder: '例: drive.google.com/open?id=<这儿Id>',
     buttonLabel: '制作谱册',
+    invalidFormat: '格式不正确。',
   },
   menu: {
     openOriginal: '打开原版',
