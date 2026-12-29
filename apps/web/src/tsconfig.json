@@ -5,6 +5,5 @@
     "declaration": true,
     "declarationMap": true
   },
-  "include": ["./**/*", "../.storybook/preview.ts"],
-  "exclude": ["./app/home/NendAd.tsx", "./app/tags.ts"]
+  "include": ["./**/*", "../.storybook/preview.ts"]
 }
