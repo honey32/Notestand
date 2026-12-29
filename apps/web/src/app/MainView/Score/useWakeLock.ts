@@ -1,24 +1,28 @@
-import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router';
+import { useEffect } from 'react';
 
-import { useQueryParam } from '#app/_stores';
+import { useCurrentScoreId } from '#app/_stores';
 
 export function useWakeLock() {
-  const lockRef = useRef<WakeLockSentinel | undefined>(undefined);
-  const { search } = useLocation();
-  const [q] = useQueryParam();
+  const score = useCurrentScoreId();
   useEffect(() => {
-    const score = q.get('score');
-    if (score && !lockRef.current) {
-      if ('wakeLock' in window.navigator) {
-        navigator.wakeLock.request('screen').then((wl) => {
-          lockRef.current = wl;
-        });
+    if (!score || !('wakeLock' in window.navigator)) {
+      return;
+    }
+
+    let cancelled = false;
+    let sentinel: WakeLockSentinel | undefined;
+
+    void navigator.wakeLock.request('screen').then((wl) => {
+      if (cancelled) {
+        void wl.release();
+        return;
       }
-    }
-    if (!score && lockRef.current) {
-      lockRef.current.release();
-      lockRef.current = undefined;
-    }
-  }, [search]);
+      sentinel = wl;
+    });
+
+    return () => {
+      cancelled = true;
+      void sentinel?.release();
+    };
+  }, [score]);
 }
