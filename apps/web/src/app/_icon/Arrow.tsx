@@ -1,4 +1,5 @@
 import * as React from 'react';
+
 import styles from './Arrow.module.scss';
 
 export const Arrow: React.FC = () => {

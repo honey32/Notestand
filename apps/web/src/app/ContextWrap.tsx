@@ -1,4 +1,5 @@
 import * as React from 'react';
+
 import { LocaleContextProvider } from './_i18n';
 
 type Props = {

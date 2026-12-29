@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import eslintConfigPrettier from 'eslint-config-prettier/flat';
+import { importX } from 'eslint-plugin-import-x';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
@@ -61,6 +62,51 @@ export default defineConfig(
     name: 'react-hooks',
     files: sourceFiles,
     extends: [reactHooks.configs.flat.recommended],
+  },
+  //#endregion
+  //#region import-x
+  {
+    name: 'import-x',
+    files: sourceFiles,
+    plugins: {
+      'import-x': importX,
+    },
+    settings: {
+      // `#app/*` と `@repo/*` を internal として扱う
+      'import-x/internal-regex': '^(@repo/|#app/)',
+    },
+    rules: {
+      'import-x/order': [
+        'error',
+        {
+          groups: [
+            'builtin',
+            'external',
+            'internal',
+            'parent',
+            'sibling',
+            'index',
+          ],
+          pathGroups: [
+            { pattern: '@repo/**', group: 'internal', position: 'before' },
+            { pattern: '#app/**', group: 'internal' },
+            {
+              pattern: '*.{css,scss,sass}',
+              patternOptions: { matchBase: true, nocomment: true },
+              group: 'index',
+              position: 'after',
+            },
+          ],
+          pathGroupsExcludedImportTypes: ['builtin'],
+          alphabetize: {
+            order: 'asc',
+            caseInsensitive: true,
+          },
+          named: true,
+          'newlines-between': 'always',
+        },
+      ],
+    },
   },
   //#endregion
   //#region env

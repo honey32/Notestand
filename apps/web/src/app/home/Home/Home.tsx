@@ -1,10 +1,13 @@
+import * as React from 'react';
+
+import { SignInButton } from '#app/home/AccountInfo';
+import { AlbumList } from '#app/home/AlbumList';
 import { LanguageSelect } from '#app/home/LanguageSelect';
 import { NewAlbum } from '#app/home/NewAlbum';
-import { AlbumList } from '#app/home/AlbumList';
-import { SignInButton } from '#app/home/AccountInfo';
-import * as React from 'react';
+
 import { HomeHeading } from './HomeHeading';
 import { LinkToAbout } from './LinkToAbout';
+
 import styles from './Home.module.scss';
 
 const Home: React.FC = () => {

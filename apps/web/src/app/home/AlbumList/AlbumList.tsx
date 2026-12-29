@@ -1,10 +1,13 @@
-import { Album } from '#app/_models';
-import { useCurrentAlbumId } from '#app/_stores';
-import { DAO } from '#app/_dao';
-import { run } from '@repo/util/lazy';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import * as React from 'react';
 import { Link } from 'react-router';
+
+import { run } from '@repo/util/lazy';
+
+import { DAO } from '#app/_dao';
+import { Album } from '#app/_models';
+import { useCurrentAlbumId } from '#app/_stores';
+
 import styles from './AlbumList.module.scss';
 
 export const AlbumList: React.FC = () => {

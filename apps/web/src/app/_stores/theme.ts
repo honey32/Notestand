@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import { atom, useAtom, useSetAtom } from 'jotai';
+import { useEffect } from 'react';
 
 export type Theme = 'blight' | 'dark' | 'sepia';
 

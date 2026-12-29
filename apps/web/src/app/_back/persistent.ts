@@ -1,4 +1,5 @@
 import { Dexie } from 'dexie';
+
 import { Album } from '#app/_models';
 
 class MyDB extends Dexie {

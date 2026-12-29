@@ -1,6 +1,9 @@
 import * as React from 'react';
+
 import { Tune } from '#app/_models';
+
 import { Tab } from './Tab';
+
 import styles from './MbTabList.module.scss';
 
 let tabListElement: HTMLDivElement | null = null;

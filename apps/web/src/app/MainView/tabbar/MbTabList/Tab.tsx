@@ -1,8 +1,10 @@
 import * as React from 'react';
 import { Link } from 'react-router';
+
+import { Cross } from '#app/_icon';
 import { Tune } from '#app/_models';
 import { useCloseScore, useQueryParam } from '#app/_stores';
-import { Cross } from '#app/_icon';
+
 import styles from './Tab.module.scss';
 
 type Props = {

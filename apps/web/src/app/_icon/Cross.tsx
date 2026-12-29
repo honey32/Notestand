@@ -1,4 +1,5 @@
 import * as React from 'react';
+
 import styles from './Cross.module.scss';
 
 export const Cross: React.FC = () => {

@@ -1,9 +1,12 @@
-import { useAccount } from '#app/_back';
-import { useLocale } from '#app/_i18n';
 import * as React from 'react';
 import { useActionState } from 'react';
 import { useNavigate } from 'react-router';
+
+import { useAccount } from '#app/_back';
+import { useLocale } from '#app/_i18n';
+
 import { ensureNewAlbumByFolderId } from './ensureNewAlbumByFolderId';
+
 import styles from './NewAlbum.module.scss';
 
 type CreateAlbumState = {

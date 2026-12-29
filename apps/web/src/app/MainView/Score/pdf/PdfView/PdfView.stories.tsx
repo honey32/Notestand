@@ -1,11 +1,14 @@
+import type { StoryObj } from '@storybook/react-vite';
 import { useEffect, useMemo, useState } from 'react';
 import { pdfjs } from 'react-pdf';
-import type { StoryObj } from '@storybook/react-vite';
+
 import preview from '../../../../../../.storybook/preview';
 import sampleUrl from '../sample-score.pdf?url';
+
 import { PdfDocument } from './PdfView';
-import scoresStyles from '../../Scores.module.scss';
+
 import scoreStyles from '../../Score.module.scss';
+import scoresStyles from '../../Scores.module.scss';
 
 type Theme = 'light' | 'dark' | 'sepia';
 
