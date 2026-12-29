@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { use, useLayoutEffect, useReducer, useRef } from 'react';
+
 import styles from './PopupMessage.module.scss';
 
 type Props = {

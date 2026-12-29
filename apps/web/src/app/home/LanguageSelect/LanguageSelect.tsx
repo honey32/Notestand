@@ -1,8 +1,10 @@
-import { useLocale, useSetLocale } from '#app/_i18n';
 import { Radio } from '@base-ui/react/radio';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import * as React from 'react';
 import { startTransition, useOptimistic } from 'react';
+
+import { useLocale, useSetLocale } from '#app/_i18n';
+
 import styles from './LanguageSelect.module.scss';
 
 const languages = [

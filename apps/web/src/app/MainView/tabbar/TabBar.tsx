@@ -1,12 +1,15 @@
 import * as React from 'react';
 import { useId } from 'react';
-import { useOpenScores, useCurrentScoreId } from '#app/_stores';
+
 import { Tabs } from '#app/_icon';
+import { useCurrentScoreId, useOpenScores } from '#app/_stores';
 import { MbTabList } from '#app/MainView/tabbar/MbTabList';
-import { MenuOpenButton, Menubar } from '#app/MainView/tabbar/Menubar';
+import { Menubar, MenuOpenButton } from '#app/MainView/tabbar/Menubar';
+
 import { AlbumNameTab } from './AlbumNameTab';
 import { BackButton } from './BackButton';
 import { TuneTab } from './TuneTab';
+
 import styles from './TabBar.module.scss';
 
 type Props = {

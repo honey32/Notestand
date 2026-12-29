@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
+
 import { useQueryParam } from '#app/_stores';
 
 export function useWakeLock() {

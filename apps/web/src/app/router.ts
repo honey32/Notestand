@@ -1,8 +1,9 @@
 import {
   createBrowserRouter,
-  replace,
   type LoaderFunctionArgs,
+  replace,
 } from 'react-router';
+
 import Home from './home';
 import { MainView } from './MainView';
 import { NotFound } from './NotFound';

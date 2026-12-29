@@ -1,10 +1,13 @@
 import * as React from 'react';
 import { Activity } from 'react';
+
 import { useQueryParam } from '#app/_stores';
+import { Scores } from '#app/MainView/Score';
 import { TabBar } from '#app/MainView/tabbar';
 import { TuneList } from '#app/MainView/TuneList';
-import { Scores } from '#app/MainView/Score';
+
 import { useSavedAlbumName } from './useSavedAlbumName';
+
 import styles from './MainView.module.scss';
 
 export const MainView: React.FC = () => {

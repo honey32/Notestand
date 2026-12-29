@@ -1,6 +1,8 @@
+import * as React from 'react';
+
 import { useAccount } from '#app/_back';
 import { useLocale } from '#app/_i18n';
-import * as React from 'react';
+
 import styles from './SignInButton.module.scss';
 
 export const SignInButton: React.FC = () => {

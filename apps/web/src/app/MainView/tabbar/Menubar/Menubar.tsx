@@ -1,10 +1,12 @@
 import * as React from 'react';
 import { useCallback, useRef } from 'react';
+
+import { activateRipple } from '#app/_common/ripple';
 import { DAO } from '#app/_dao';
 import { useLocale } from '#app/_i18n';
-import { useCloseScore, useQueryParam, useToggleTheme } from '#app/_stores';
-import { activateRipple } from '#app/_common/ripple';
 import { Cross } from '#app/_icon';
+import { useCloseScore, useQueryParam, useToggleTheme } from '#app/_stores';
+
 import styles from './Menubar.module.scss';
 
 type Props = {

@@ -1,4 +1,5 @@
 import * as React from 'react';
+
 import styles from './Tabs.module.scss';
 
 export const Tabs: React.FC = () => {

@@ -1,9 +1,12 @@
 import * as React from 'react';
 import { Activity } from 'react';
+
 import { useOpenScores, useQueryParam } from '#app/_stores';
+
 import { PopupMessageProvider } from './PopupMessage';
 import { Score } from './Score';
 import { useWakeLock } from './useWakeLock';
+
 import styles from './Scores.module.scss';
 
 export const Scores: React.FC = () => {

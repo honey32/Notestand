@@ -2,8 +2,9 @@
 /// <reference path="./google-identity.d.ts" />
 /// <reference path="./gapi-client-gis.d.ts" />
 
-import { wait, run, waitLowPriority } from '@repo/util/lazy';
 import { atom, getDefaultStore, useAtomValue } from 'jotai';
+
+import { run, wait, waitLowPriority } from '@repo/util/lazy';
 
 export interface GDriveFile {
   name: string;

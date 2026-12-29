@@ -1,7 +1,9 @@
 import * as React from 'react';
 import { Link } from 'react-router';
-import { useQueryParam } from '#app/_stores';
+
 import { Arrow } from '#app/_icon';
+import { useQueryParam } from '#app/_stores';
+
 import styles from './BackButton.module.scss';
 
 export const BackButton: React.FC = () => {
