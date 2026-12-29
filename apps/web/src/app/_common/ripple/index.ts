@@ -1,0 +1,1 @@
+export { activateRipple } from './ripple';

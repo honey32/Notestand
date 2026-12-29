@@ -32,6 +32,7 @@ src/
       index.ts
     _common/           非パッケージ。app 内の共通部品
       LoadingSpinner/
+      ripple/
     _models/           Album / Tune
       index.ts
     _icon/             アイコン
@@ -54,7 +55,7 @@ src/
 
 `_models`、`_icon`、`_dao`、`_back`、`_stores`、`_i18n` もパッケージにする。
 
-`_common` は非パッケージ。中のファイルは親パッケージ `app` に属する。`_common/LoadingSpinner/` も `_common` 配下なのでパッケージにしない。公開は `index.ts` にまとめ、`#app/_common/LoadingSpinner` から読む。
+`_common` は非パッケージ。中のファイルは親パッケージ `app` に属する。`_common/LoadingSpinner/` と `_common/ripple/` も `_common` 配下なのでパッケージにしない。公開は `index.ts` にまとめ、`#app/_common/LoadingSpinner` と `#app/_common/ripple` から読む。
 
 `_util` も非パッケージで、親パッケージ `src` に属する。
 
@@ -80,7 +81,7 @@ src/
 - `_util` と `_common` はパッケージにしない
 - `_util` と `_common` の配下もパッケージにしない
 
-あるファイルのパッケージは、そのファイルを含む最も近いパッケージディレクトリ。`app/MainView/tabbar/TabBar.tsx` のパッケージは `tabbar`。`app/_icon/Arrow.tsx` のパッケージは `_icon`。`app/_models/album.ts` のパッケージは `_models`。`app/_stores/state.ts` のパッケージは `_stores`。`app/_common/ripple.ts` のパッケージは `app`。`_util/lazy.ts` のパッケージは `src`。
+あるファイルのパッケージは、そのファイルを含む最も近いパッケージディレクトリ。`app/MainView/tabbar/TabBar.tsx` のパッケージは `tabbar`。`app/_icon/Arrow.tsx` のパッケージは `_icon`。`app/_models/album.ts` のパッケージは `_models`。`app/_stores/state.ts` のパッケージは `_stores`。`app/_common/ripple/ripple.ts` のパッケージは `app`。`_util/lazy.ts` のパッケージは `src`。
 
 同じパッケージのファイル同士は、実装ファイルを直接 import してよい。別パッケージの無印 export は import できない。
 
@@ -94,9 +95,9 @@ CSS / SCSS は JSDoc を付けられないので、`nonTsFiles` で公開のま�
 
 ## バレルの規則
 
-**パッケージ境界のディレクトリには `index.ts` を置き、公開するモジュールはすべてそこから出す。** 呼び出し側はパッケージの公開面を import する。同じディレクトリなら相対パス、それ以外は subpath import の別名を使う。`apps/web/package.json` の `imports` がワイルドカードで、パッケージは `index.ts`、非パッケージは実装ファイルへ対応させる。対応先に実ファイルを書くので、呼び出し側は `index.ts` を省略できる。`app` は例外で、バレルを置かず `main.ts` を直接読む。
+**パッケージ境界のディレクトリには `index.ts` を置き、公開するモジュールはすべてそこから出す。** 呼び出し側はパッケージの公開面を import する。同じディレクトリなら相対パス、それ以外は subpath import の別名を使う。`apps/web/package.json` の `imports` がワイルドカードで、`#app/*` は `index.ts`、`#_util/*` は実装ファイルへ対応させる。対応先に実ファイルを書くので、呼び出し側は `index.ts` を省略できる。`app` は例外で、バレルを置かず `main.ts` を直接読む。
 
-**非パッケージ境界のディレクトリにはバレルを置かない。** 実装ファイルを直接 import する。`_common/LoadingSpinner/` だけは、ほかの部品と同じく `index.ts` から出す。
+**非パッケージ境界のディレクトリにはバレルを置かない。** 実装ファイルを直接 import する。`_common` の部品は、ほかの部品と同じく `index.ts` から出し、`#app/_common/...` で読む。
 
 - パッケージ: `import { AlbumList } from '#app/home/AlbumList'`
 - パッケージ（`app/_dao`）: `import { DAO } from '#app/_dao'`
@@ -104,7 +105,7 @@ CSS / SCSS は JSDoc を付けられないので、`nonTsFiles` で公開のま�
 - パッケージ（`app/_stores`）: `import { useQueryParam } from '#app/_stores'`
 - パッケージ（`app/_i18n`）: `import { useLocale } from '#app/_i18n'`
 - パッケージ（`app/_icon`）: `import { Arrow } from '#app/_icon'`
-- 非パッケージ（`app/_common`）: `import { activateRipple } from '#_common/ripple'`
+- 非パッケージ（`app/_common`）: `import { activateRipple } from '#app/_common/ripple'`
 - 非パッケージ（`src/_util`）: `import { run } from '#_util/lazy'`
 - 同じディレクトリ: `import { Score } from './Score'`
 

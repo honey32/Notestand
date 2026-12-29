@@ -5,8 +5,7 @@
   "description": "Notestand web app",
   "imports": {
     "#app/*": "./src/app/*/index.ts",
-    "#_util/*": "./src/_util/*.ts",
-    "#_common/*": "./src/app/_common/*.ts"
+    "#_util/*": "./src/_util/*.ts"
   },
   "scripts": {
     "dev": "vite",

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { activateRipple } from '#_common/ripple';
+import { activateRipple } from '#app/_common/ripple';
 import styles from './AlbumIndicies.module.scss';
 
 type Props = {
