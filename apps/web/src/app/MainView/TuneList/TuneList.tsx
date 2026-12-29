@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useLayoutEffect, useRef } from 'react';
 import { useTuneList } from '#app/_stores';
-import { LoadingSpinner } from '#_common/LoadingSpinner';
+import { LoadingSpinner } from '#app/_common/LoadingSpinner';
 import { SignInButton } from '#app/home';
 import { AlbumIndicies } from './AlbumIndicies';
 import { TuneListItem } from './TuneListItem';

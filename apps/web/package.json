@@ -6,8 +6,7 @@
   "imports": {
     "#app/*": "./src/app/*/index.ts",
     "#_util/*": "./src/_util/*.ts",
-    "#_common/*": "./src/app/_common/*.ts",
-    "#_common/LoadingSpinner": "./src/app/_common/LoadingSpinner/LoadingSpinner.tsx"
+    "#_common/*": "./src/app/_common/*.ts"
   },
   "scripts": {
     "dev": "vite",

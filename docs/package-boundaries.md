@@ -54,7 +54,7 @@ src/
 
 `_models`、`_icon`、`_dao`、`_back`、`_stores`、`_i18n` もパッケージにする。
 
-`_common` は非パッケージ。中のファイルは親パッケージ `app` に属する。`_common/LoadingSpinner/` も `_common` 配下なのでパッケージにしない。
+`_common` は非パッケージ。中のファイルは親パッケージ `app` に属する。`_common/LoadingSpinner/` も `_common` 配下なのでパッケージにしない。公開は `index.ts` にまとめ、`#app/_common/LoadingSpinner` から読む。
 
 `_util` も非パッケージで、親パッケージ `src` に属する。
 
@@ -96,7 +96,7 @@ CSS / SCSS は JSDoc を付けられないので、`nonTsFiles` で公開のま�
 
 **パッケージ境界のディレクトリには `index.ts` を置き、公開するモジュールはすべてそこから出す。** 呼び出し側はパッケージの公開面を import する。同じディレクトリなら相対パス、それ以外は subpath import の別名を使う。`apps/web/package.json` の `imports` がワイルドカードで、パッケージは `index.ts`、非パッケージは実装ファイルへ対応させる。対応先に実ファイルを書くので、呼び出し側は `index.ts` を省略できる。`app` は例外で、バレルを置かず `main.ts` を直接読む。
 
-**非パッケージ境界のディレクトリにはバレルを置かない。** 実装ファイルを直接 import する。
+**非パッケージ境界のディレクトリにはバレルを置かない。** 実装ファイルを直接 import する。`_common/LoadingSpinner/` だけは、ほかの部品と同じく `index.ts` から出す。
 
 - パッケージ: `import { AlbumList } from '#app/home/AlbumList'`
 - パッケージ（`app/_dao`）: `import { DAO } from '#app/_dao'`
