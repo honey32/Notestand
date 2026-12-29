@@ -1,5 +1,5 @@
-import { useLocale } from '../../_i18n';
-import { AccountInfo } from '../AccountInfo';
+import { useLocale } from '#app/_i18n';
+import { AccountInfo } from '#app/home/AccountInfo';
 import styles from './HomeHeading.module.scss';
 
 export function HomeHeading() {

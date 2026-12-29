@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { useLayoutEffect, useRef } from 'react';
-import { useTuneList } from '../../_stores';
-import { LoadingSpinner } from '../../_common/LoadingSpinner/LoadingSpinner';
-import { SignInButton } from '../../home';
+import { useTuneList } from '#app/_stores';
+import { LoadingSpinner } from '#app/_common/LoadingSpinner';
+import { SignInButton } from '#app/home';
 import { AlbumIndicies } from './AlbumIndicies';
 import { TuneListItem } from './TuneListItem';
 import styles from './TuneList.module.scss';

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Tune } from '../../../_models';
+import { Tune } from '#app/_models';
 import { Tab } from './Tab';
 import styles from './MbTabList.module.scss';
 

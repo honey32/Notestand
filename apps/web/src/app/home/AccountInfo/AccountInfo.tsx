@@ -1,5 +1,5 @@
-import { useAccount } from '../../_back';
-import { useLocale } from '../../_i18n';
+import { useAccount } from '#app/_back';
+import { useLocale } from '#app/_i18n';
 import styles from './AccountInfo.module.scss';
 
 export function AccountInfo() {

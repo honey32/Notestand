@@ -6,10 +6,14 @@ Pdf music score viewer — https://notestand.bearwapps.com/
 
 pnpm workspaces + [Turborepo](https://turborepo.dev/).
 
-| Package              | Path       |
-| -------------------- | ---------- |
-| `notestand_monorepo` | `.`        |
-| `@repo/web-app`      | `apps/web` |
+- `notestand_monorepo`
+  - Path: `.`
+- `@repo/web-app`
+  - Path: `apps/web`
+- `@repo/util`
+  - Path: `packages/util`
+- `@repo/tsconfig`
+  - Path: `packages/tsconfig`
 
 ```bash
 pnpm install

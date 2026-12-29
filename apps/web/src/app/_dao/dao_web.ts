@@ -1,7 +1,7 @@
 import { DAO_Main, DAO } from './dao';
-import { Tune } from '../_models';
-import { GDrive, persistant, type GDriveFile } from '../_back';
-import { safeExec } from '../../_util/regex';
+import { Tune } from '#app/_models';
+import { GDrive, persistant, type GDriveFile } from '#app/_back';
+import { safeExec } from '@repo/util/regex';
 
 class _DAO_WEB implements DAO_Main {
   async getKanjiHintNotation(albumId: string): Promise<string> {

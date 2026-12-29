@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { useId } from 'react';
-import { useOpenScores, useCurrentScoreId } from '../../_stores';
-import { Tabs } from '../../_icon';
-import { MbTabList } from './MbTabList';
-import { MenuOpenButton, Menubar } from './Menubar';
+import { useOpenScores, useCurrentScoreId } from '#app/_stores';
+import { Tabs } from '#app/_icon';
+import { MbTabList } from '#app/MainView/tabbar/MbTabList';
+import { MenuOpenButton, Menubar } from '#app/MainView/tabbar/Menubar';
 import { AlbumNameTab } from './AlbumNameTab';
 import { BackButton } from './BackButton';
 import { TuneTab } from './TuneTab';

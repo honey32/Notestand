@@ -1,17 +1,10 @@
 {
-  "extends": "@tsconfig/create-react-app/tsconfig.json",
+  "extends": "@repo/tsconfig/react.json",
   "compilerOptions": {
     "composite": true,
     "declaration": true,
-    "declarationMap": true,
-    "noEmit": true,
-    "jsx": "react-jsx",
-    "strict": false
+    "declarationMap": true
   },
   "include": ["./**/*", "../.storybook/preview.ts"],
-  "exclude": [
-    "./app/_common/toast.ts",
-    "./app/home/NendAd.tsx",
-    "./app/tags.ts"
-  ]
+  "exclude": ["./app/home/NendAd.tsx", "./app/tags.ts"]
 }

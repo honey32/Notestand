@@ -1,5 +1,5 @@
-import { GDrive, useAccount } from '../../_back';
-import { useLocale } from '../../_i18n';
+import { GDrive, useAccount } from '#app/_back';
+import { useLocale } from '#app/_i18n';
 import * as React from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';

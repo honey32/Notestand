@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { DAO } from '../../../_dao';
-import { run } from '../../../../_util/lazy';
+import { DAO } from '#app/_dao';
+import { run } from '@repo/util/lazy';
 
 export function useScoreLoader(tuneId: string) {
   const [file, setFile] = useState<{ data: Uint8Array }>(null);
