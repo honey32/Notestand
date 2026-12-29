@@ -23,7 +23,9 @@
     "lint": {
       "dependsOn": ["lint:tsc"]
     },
-    "lint:tsc": {},
+    "lint:tsc": {
+      "dependsOn": ["^lint:tsc"]
+    },
     "fix": {
       "cache": false
     }

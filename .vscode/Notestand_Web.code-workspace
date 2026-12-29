@@ -8,6 +8,14 @@
       "name": "apps/Web",
       "path": "../apps/web",
     },
+    {
+      "name": "packages/util",
+      "path": "../packages/util",
+    },
+    {
+      "name": "packages/tsconfig",
+      "path": "../packages/tsconfig",
+    },
   ],
   "settings": {
     "deno.enable": false,

@@ -1,7 +1,7 @@
 import { Album } from '#app/_models';
 import { useCurrentAlbumId } from '#app/_stores';
 import { DAO } from '#app/_dao';
-import { run } from '#_util/lazy';
+import { run } from '@repo/util/lazy';
 import { useState, useEffect } from 'react';
 import * as React from 'react';
 import { Link } from 'react-router';

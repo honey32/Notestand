@@ -1,24 +1,15 @@
 {
   "$schema": "./node_modules/@import-lint/cli/config.schema.json",
   "include": ["src"],
-  "exclude": [
-    "src/app/tags.ts",
-    "src/app/home/NendAd.tsx",
-  ],
+  "exclude": ["src/app/tags.ts", "src/app/home/NendAd.tsx"],
   "tsconfig": "./src/tsconfig.json",
   "rules": {
     "package-access": {
       "severity": "error",
       // ディレクトリをパッケージとし、無印の export はパッケージプライベート
       "defaultImportability": "package",
-      // _util と _common、およびその配下はパッケージ境界にしない
-      "packageDirectory": [
-        "**",
-        "!**/_util",
-        "!**/_util/**",
-        "!**/_common",
-        "!**/_common/**",
-      ],
+      // _common とその配下はパッケージ境界にしない
+      "packageDirectory": ["**", "!**/_common", "!**/_common/**"],
       // CSS / SCSS は JSDoc を付けられないので公開のまま扱う
       "nonTsFiles": {
         "**": { "default": "public", "*": "public" },

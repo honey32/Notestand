@@ -6,6 +6,8 @@
 
 `apps/web/src` のディレクトリ構造、import-lint のパッケージ境界、バレルの有無は `docs/package-boundaries.md` が正。作業前にその文書を読むこと。
 
+モノレポのワークスペース分割と Just-in-Time Packages は `docs/monorepo-packages.md` が正。`packages/` を足す、内部パッケージの `exports` を変えるときは、作業前にその文書を読むこと。
+
 ## 環境依存の書き方
 
 ### ビルド用スクリプト
@@ -39,12 +41,7 @@
 
 ## モノレポ
 
-[Turborepo](https://turborepo.dev/) + pnpm workspaces。
-
-| パッケージ           | パス       | 役割                                            |
-| -------------------- | ---------- | ----------------------------------------------- |
-| `notestand_monorepo` | ルート     | Turbo オーケストレーション、Prettier            |
-| `@repo/web-app`      | `apps/web` | Notestand Web アプリ（Vite + Firebase Hosting） |
+[Turborepo](https://turborepo.dev/) + pnpm workspaces。パッケージの置き場、分割、Just-in-Time の方針は `docs/monorepo-packages.md` が正。
 
 ルートから `pnpm run web#dev` / `pnpm run web#build` / `pnpm run web#deploy` を実行する。個別に走らせる場合は `pnpm --filter @repo/web-app dev`。
 

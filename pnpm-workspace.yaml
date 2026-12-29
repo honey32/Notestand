@@ -1,5 +1,14 @@
 packages:
   - 'apps/*'
+  - 'packages/*'
+
+catalog:
+  '@tsconfig/create-react-app': ^2.0.12
+  '@tsconfig/node-ts': ^23.6.5
+  '@tsconfig/node24': ^24.0.6
+  '@types/react': ^19.3.4
+  react: ^19.3.1
+  typescript: ^6.0.3
 
 allowBuilds:
   esbuild: true

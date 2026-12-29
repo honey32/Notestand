@@ -4,6 +4,27 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@tsconfig/create-react-app':
+      specifier: ^2.0.12
+      version: 2.0.12
+    '@tsconfig/node-ts':
+      specifier: ^23.6.5
+      version: 23.6.5
+    '@tsconfig/node24':
+      specifier: ^24.0.6
+      version: 24.0.6
+    '@types/react':
+      specifier: ^19.3.4
+      version: 19.3.4
+    react:
+      specifier: ^19.3.1
+      version: 19.3.1
+    typescript:
+      specifier: ^6.0.3
+      version: 6.0.3
+
 importers:
 
   .:
@@ -20,6 +41,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@repo/util':
+        specifier: workspace:*
+        version: link:../../packages/util
       babel-polyfill:
         specifier: ^6.26.0
         version: 6.26.0
@@ -33,7 +57,7 @@ importers:
         specifier: 6.5.438
         version: 6.5.438
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
         specifier: ^19.3.1
@@ -51,18 +75,12 @@ importers:
       '@import-lint/cli':
         specifier: ^0.2.0
         version: 0.2.0
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
       '@storybook/react-vite':
         specifier: 11.1.0
         version: 11.1.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0)(yaml@2.9.1))
-      '@tsconfig/create-react-app':
-        specifier: ^2.0.12
-        version: 2.0.12
-      '@tsconfig/node-ts':
-        specifier: ^23.6.5
-        version: 23.6.5
-      '@tsconfig/node24':
-        specifier: ^24.0.6
-        version: 24.0.6
       '@types/gapi.client':
         specifier: ^1.0.5
         version: 1.0.8
@@ -73,7 +91,7 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       '@types/react':
-        specifier: ^19.3.4
+        specifier: 'catalog:'
         version: 19.3.4
       '@types/react-dom':
         specifier: ^19.3.0
@@ -109,7 +127,7 @@ importers:
         specifier: 11.1.0
         version: 11.1.0(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
       typescript:
-        specifier: ^6.0.3
+        specifier: 'catalog:'
         version: 6.0.3
       typescript-eslint:
         specifier: ^8.77.0
@@ -117,6 +135,33 @@ importers:
       vite:
         specifier: ^8.4.1
         version: 8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0)(yaml@2.9.1)
+
+  packages/tsconfig:
+    dependencies:
+      '@tsconfig/create-react-app':
+        specifier: 'catalog:'
+        version: 2.0.12
+      '@tsconfig/node-ts':
+        specifier: 'catalog:'
+        version: 23.6.5
+      '@tsconfig/node24':
+        specifier: 'catalog:'
+        version: 24.0.6
+
+  packages/util:
+    devDependencies:
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.4
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
 
 packages:
 
