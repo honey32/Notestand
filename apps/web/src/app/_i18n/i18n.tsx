@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState, startTransition } from 'react';
+import { use, useEffect, useState, startTransition } from 'react';
 import * as React from 'react';
 
 const en = {
@@ -82,7 +82,7 @@ const LocaleWriteContext = React.createContext<(s: string) => void>((s) => {
 });
 
 export function useLocale(): [MessageAsset, string] {
-  const locale = useContext(LocaleReadContext);
+  const locale = use(LocaleReadContext);
   if (locale === undefined) return [en, 'en'] as const;
   const asset: MessageAsset =
     {
@@ -121,15 +121,13 @@ export const LocaleContextProvider: React.FC<Props> = ({ children }) => {
   };
 
   return (
-    <LocaleWriteContext.Provider value={setCurrentLocale}>
-      <LocaleReadContext.Provider value={locale}>
-        {children}
-      </LocaleReadContext.Provider>
-    </LocaleWriteContext.Provider>
+    <LocaleWriteContext value={setCurrentLocale}>
+      <LocaleReadContext value={locale}>{children}</LocaleReadContext>
+    </LocaleWriteContext>
   );
 };
 
 export function useSetLocale() {
-  const setLocale = useContext(LocaleWriteContext);
+  const setLocale = use(LocaleWriteContext);
   return { setCurrentLocale: setLocale };
 }
