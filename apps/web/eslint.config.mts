@@ -10,12 +10,13 @@ const sourceFiles = ['**/*.{js,mjs,cjs,ts,mts,cts,tsx}'];
 const tsFiles = ['**/*.{ts,tsx,mts,cts}'];
 
 export default defineConfig(
+  //#region ignores
   {
     name: 'ignores',
     ignores: [
       'public/app/**',
       'node_modules/**',
-      '.parcel-cache/**',
+      '.vite/**',
       '.storybook/**',
       'storybook-static/**',
       'eslint.config.mts',
@@ -25,6 +26,8 @@ export default defineConfig(
       'src/app/home/NendAd.tsx',
     ],
   },
+  //#endregion
+  //#region language
   {
     name: 'javascript',
     files: sourceFiles,
@@ -60,6 +63,8 @@ export default defineConfig(
     files: sourceFiles,
     extends: [reactHooks.configs.flat.recommended],
   },
+  //#endregion
+  //#region env
   {
     name: 'env-browser',
     files: sourceFiles,
@@ -79,6 +84,8 @@ export default defineConfig(
       },
     },
   },
+  //#endregion
+  //#region overrides
   {
     name: 'overrides-typescript',
     files: tsFiles,
@@ -130,5 +137,6 @@ export default defineConfig(
       'react-hooks/unsupported-syntax': 'off',
     },
   },
+  //#endregion
   eslintConfigPrettier
 );

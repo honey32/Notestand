@@ -2,8 +2,9 @@ node_modules
 .rpt2_cache
 .cache
 .parcel-cache
+.vite
 .turbo
-tsconfig.tsbuildinfo
+*.tsbuildinfo
 storybook-static
 
 .env

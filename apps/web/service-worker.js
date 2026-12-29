@@ -1,4 +1,5 @@
-import { manifest, version } from '@parcel/service-worker';
+const version = 'dev';
+const manifest = [];
 
 const extra = [
   '/app/pdf.worker.min.mjs',

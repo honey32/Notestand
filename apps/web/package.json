@@ -4,19 +4,18 @@
   "private": true,
   "description": "Notestand web app",
   "scripts": {
-    "dev": "pnpm run clean-and-copy && concurrently -k \"pnpm:serve\" \"pnpm:watch\"",
+    "dev": "vite",
     "test": "echo \"Error: no test specified\" && exit 1",
     "deploy": "pnpm run build && firebase deploy",
     "serve": "firebase serve",
-    "watch": "parcel watch index.html --no-hmr --dist-dir public/app --public-url /app",
-    "build": "pnpm run clean-and-copy && pnpm run build:parcel",
-    "build:parcel": "parcel build index.html --dist-dir public/app --public-url /app --no-cache",
-    "clean-and-copy": "pnpm run clean && pnpm run copy",
+    "preview": "vite preview",
+    "build": "pnpm run clean && vite build",
     "clean": "node scripts/clean.mts",
     "copy": "pnpm run \"/^copy:/\"",
     "copy:cmaps": "node scripts/copy-cmaps.mts",
     "copy:pdf-worker": "node scripts/copy-pdf-worker.mts",
     "copy:pdf-wasm": "node scripts/copy-pdf-wasm.mts",
+    "copy:static": "node scripts/copy-static.mts",
     "lint": "pnpm run lint:eslint && pnpm run lint:import",
     "lint:eslint": "eslint .",
     "lint:import": "import-lint",
@@ -30,7 +29,6 @@
     "> 5%"
   ],
   "dependencies": {
-    "@parcel/service-worker": "^2.12.0",
     "babel-polyfill": "^6.26.0",
     "dexie": "^4.4.7",
     "jotai": "^3.1.1",
@@ -43,9 +41,6 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@import-lint/cli": "^0.2.0",
-    "@parcel/packager-raw-url": "^2.12.0",
-    "@parcel/transformer-sass": "^2.12.0",
-    "@parcel/transformer-webmanifest": "^2.12.0",
     "@storybook/react-vite": "11.1.0",
     "@tsconfig/create-react-app": "^2.0.12",
     "@tsconfig/node-ts": "^23.6.5",
@@ -55,8 +50,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "buffer": "^6.0.3",
-    "concurrently": "^10.1.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.5",
@@ -64,11 +58,10 @@
     "firebase-tools": "^16.0.1",
     "globals": "^17.15.1",
     "jiti": "^2.7.0",
-    "parcel": "^2.12.0",
-    "process": "^0.11.10",
     "sass": "^2.3.0",
     "storybook": "11.1.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.77.0"
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.1"
   }
 }

@@ -6,8 +6,7 @@ import { useDevicePixelRatio } from './useDevicePixelRatio';
 import { useScoreHeight } from './useScoreHeight';
 import styles from './PdfView.module.scss';
 
-// Parcel がこのファイルをバンドルすると private field が壊れて worker が起動しない。
-// copy:pdf-worker が public/app へそのまま置く。
+// pdf.js の worker はバンドルせず、ビルド時に public/app へそのまま置く。
 if (typeof window !== 'undefined' && 'Worker' in window) {
   pdfjs.GlobalWorkerOptions.workerSrc = '/app/pdf.worker.min.mjs';
 }

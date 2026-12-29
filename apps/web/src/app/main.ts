@@ -5,7 +5,6 @@ import './App';
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register(
-    new URL('~/service-worker.js', import.meta.url),
-    { type: 'module' }
+    `${import.meta.env.BASE_URL}service-worker.js`
   );
 }
