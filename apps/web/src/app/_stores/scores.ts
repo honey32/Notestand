@@ -26,7 +26,7 @@ export function useOpenScores() {
 
   useEffect(() => {
     setScoresOpen([]);
-  }, [a]);
+  }, [a, setScoresOpen]);
 
   useEffect(() => {
     run(async () => {
