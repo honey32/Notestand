@@ -186,12 +186,29 @@ function serveFirebasePublic(urlPath: string, res: ServerResponse) {
   return false;
 }
 
+function redirectBareAppBase(reqUrl: string, res: ServerResponse) {
+  const queryIndex = reqUrl.indexOf('?');
+  const urlPath = queryIndex === -1 ? reqUrl : reqUrl.slice(0, queryIndex);
+  if (urlPath !== '/app') {
+    return false;
+  }
+  const query = queryIndex === -1 ? '' : reqUrl.slice(queryIndex);
+  res.statusCode = 301;
+  res.setHeader('Location', `/app/${query}`);
+  res.end();
+  return true;
+}
+
 function attachStaticMiddleware(
   server: ViteDevServer | PreviewServer,
   dev: boolean
 ) {
   server.middlewares.use((req, res, next) => {
-    const urlPath = req.url?.split('?')[0] ?? '';
+    const reqUrl = req.url ?? '';
+    if (redirectBareAppBase(reqUrl, res)) {
+      return;
+    }
+    const urlPath = reqUrl.split('?')[0] ?? '';
     if (dev && serveDevAsset(urlPath, res)) {
       return;
     }
