@@ -36,7 +36,9 @@ export default defineConfig(
     extends: [tseslint.configs.recommended],
     languageOptions: {
       parserOptions: {
-        projectService: true,
+        projectService: {
+          EXPERIMENTAL_backend: 'tsgo',
+        },
         // @ts-expect-error import.meta.dirname が存在しない
         tsconfigRootDir: import.meta.dirname,
       },
