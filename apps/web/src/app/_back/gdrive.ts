@@ -2,7 +2,7 @@
 /// <reference path="./google-identity.d.ts" />
 /// <reference path="./gapi-client-gis.d.ts" />
 
-import { atom, getDefaultStore, useAtomValue } from 'jotai';
+import { useSyncExternalStore } from 'react';
 
 import { run, wait, waitLowPriority } from '@repo/util/lazy';
 
@@ -17,8 +17,6 @@ export class OfflineException {}
 export class WrappedException {
   constructor(public wrapped: any) {}
 }
-
-let _account: string = '';
 
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive';
 const SESSION_STORAGE_KEY = 'notestand.gdrive.session';
@@ -54,17 +52,36 @@ function clearStoredSession() {
   sessionStorage.removeItem(SESSION_STORAGE_KEY);
 }
 
-const accountAtom = atom('');
+class Account {
+  #name = '';
+  #listeners = new Set<() => void>();
 
-function setAccountName(name: string) {
-  _account = name;
-  // React 外から atom を触るのは本意ではないが、GDriveHandler はモジュール単体で
-  // セッション復元する都合上、ここから UI へ反映する手段が getDefaultStore しかない。
-  getDefaultStore().set(accountAtom, name);
+  get name() {
+    return this.#name;
+  }
+
+  setName(name: string) {
+    if (this.#name === name) return;
+    this.#name = name;
+    for (const listener of this.#listeners) {
+      listener();
+    }
+  }
+
+  subscribe = (onStoreChange: () => void) => {
+    this.#listeners.add(onStoreChange);
+    return () => {
+      this.#listeners.delete(onStoreChange);
+    };
+  };
+
+  getSnapshot = () => this.#name;
 }
 
+const account = new Account();
+
 export function useAccount() {
-  const name = useAtomValue(accountAtom);
+  const name = useSyncExternalStore(account.subscribe, account.getSnapshot);
   return {
     name,
     signIn: () => GDrive.signIn(),
@@ -102,7 +119,7 @@ class GDriveHandler {
     }
     const stored = readStoredSession();
     if (stored?.displayName) {
-      setAccountName(stored.displayName);
+      account.setName(stored.displayName);
     }
     this.#tryInit();
   }
@@ -166,7 +183,7 @@ class GDriveHandler {
     }
     gapi.client.setToken({ access_token: stored.access_token });
     this.#tokenExpiresAt = stored.expires_at;
-    setAccountName(stored.displayName);
+    account.setName(stored.displayName);
     this.#initialized = true;
   }
 
@@ -220,7 +237,7 @@ class GDriveHandler {
     }
 
     await this.#requestAccessToken({ prompt: '' });
-    this.#persistSession(_account);
+    this.#persistSession(account.name);
   }
 
   async #fetchUserDisplayName(): Promise<string> {
@@ -233,7 +250,7 @@ class GDriveHandler {
   async signIn(): Promise<string> {
     await this.#requestAccessToken({ prompt: 'select_account' });
     const displayName = await this.#fetchUserDisplayName();
-    setAccountName(displayName);
+    account.setName(displayName);
     this.#persistSession(displayName);
     this.#initialized = true;
     return displayName;
@@ -250,7 +267,7 @@ class GDriveHandler {
     }
     clearStoredSession();
     this.#tokenExpiresAt = 0;
-    setAccountName('');
+    account.setName('');
     this.#initialized = false;
   }
 
