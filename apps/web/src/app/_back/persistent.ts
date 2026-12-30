@@ -18,7 +18,9 @@ class MyDB extends Dexie {
 
 const db = new MyDB();
 
-/** アルバムの有無確認、追加、改名、一覧、削除。 */
+/**
+ * アルバムの有無確認、追加、改名、一覧、削除。
+ */
 export namespace persistant {
   export async function albumExists(album: Album): Promise<boolean> {
     try {

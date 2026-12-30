@@ -4,19 +4,27 @@
  * Drive 連携で使う型と例外。
  */
 
-/** Drive 上のファイル。一覧とメタデータ取得で使う。 */
+/**
+ * Drive 上のファイル。一覧とメタデータ取得で使う。
+ */
 export interface GDriveFile {
   name: string;
   id: string;
 }
 
-/** gapi.client のリクエスト。 */
+/**
+ * gapi.client のリクエスト。
+ */
 export type Request<T> = gapi.client.Request<T>;
 
-/** gapi.client のレスポンス。 */
+/**
+ * gapi.client のレスポンス。
+ */
 export type Response<T> = gapi.client.Response<T>;
 
-/** Drive 初期化待ちのあいだ、オフラインが続いたときに投げる。 */
+/**
+ * Drive 初期化待ちのあいだ、オフラインが続いたときに投げる。
+ */
 export class OfflineException {}
 
 /**

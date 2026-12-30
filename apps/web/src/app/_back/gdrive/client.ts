@@ -69,7 +69,9 @@ export class GDriveClient {
     this.#tryInit();
   }
 
-  /** gapi と GIS の両方が揃ったら、一度だけクライアント初期化を始める。 */
+  /**
+   * gapi と GIS の両方が揃ったら、一度だけクライアント初期化を始める。
+   */
   #tryInit() {
     if (!this.#gapiScriptLoaded) return;
     if (!this.#gisScriptLoaded) return;
@@ -136,7 +138,9 @@ export class GDriveClient {
     this.#initialized = true;
   }
 
-  /** 現在のアクセストークンと表示名を sessionStorage に書く。 */
+  /**
+   * 現在のアクセストークンと表示名を sessionStorage に書く。
+   */
   #persistSession(displayName: string) {
     const token = gapi.client.getToken();
     if (!token?.access_token) return;
@@ -197,7 +201,9 @@ export class GDriveClient {
     this.#persistSession(account.name);
   }
 
-  /** Drive の about.get から表示名を取る。 */
+  /**
+   * Drive の about.get から表示名を取る。
+   */
   async #fetchUserDisplayName(): Promise<string> {
     const resp = await gapi.client.drive.about.get({
       fields: 'user(displayName)',

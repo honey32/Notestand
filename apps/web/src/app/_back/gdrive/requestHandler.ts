@@ -34,7 +34,9 @@ export class RequestHandler {
     });
   }
 
-  /** 有効なリクエストだけを gapi のバッチに載せる。 */
+  /**
+   * 有効なリクエストだけを gapi のバッチに載せる。
+   */
   #batch(requests: Array<Request<any> | undefined>): gapi.client.Batch<any> {
     const b = gapi.client.newBatch();
     for (let i = 0; i < requests.length; i++) {

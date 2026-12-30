@@ -3,12 +3,16 @@
  * リロード後は、期限内のトークンだけを戻す。
  */
 
-/** 期限切れ判定に使う余裕。この時間より短い残りでは使わない。 */
+/**
+ * 期限切れ判定に使う余裕。この時間より短い残りでは使わない。
+ */
 export const TOKEN_EXPIRY_SKEW_MS = 60_000;
 
 const SESSION_STORAGE_KEY = 'notestand.gdrive.session';
 
-/** sessionStorage に書くセッション。 */
+/**
+ * sessionStorage に書くセッション。
+ */
 interface StoredDriveSession {
   access_token: string;
   expires_at: number;
@@ -43,7 +47,9 @@ export function writeStoredSession(session: StoredDriveSession) {
   sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
 }
 
-/** 保存済みセッションを消す。サインアウト時に使う。 */
+/**
+ * 保存済みセッションを消す。サインアウト時に使う。
+ */
 export function clearStoredSession() {
   sessionStorage.removeItem(SESSION_STORAGE_KEY);
 }

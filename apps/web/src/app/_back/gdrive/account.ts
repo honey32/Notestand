@@ -7,7 +7,9 @@ class Account {
   #name = '';
   #listeners = new Set<() => void>();
 
-  /** 現在の表示名。未ログインなら空文字。 */
+  /**
+   * 現在の表示名。未ログインなら空文字。
+   */
   get name() {
     return this.#name;
   }
@@ -36,9 +38,13 @@ class Account {
     };
   };
 
-  /** `useSyncExternalStore` の getSnapshot。現在の表示名を返す。 */
+  /**
+   * `useSyncExternalStore` の getSnapshot。現在の表示名を返す。
+   */
   getSnapshot = () => this.#name;
 }
 
-/** アプリ全体で一つだけ持つアカウントストア。 */
+/**
+ * アプリ全体で一つだけ持つアカウントストア。
+ */
 export const account = new Account();
