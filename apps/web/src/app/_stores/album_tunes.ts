@@ -34,6 +34,6 @@ export function useTuneList() {
       setLoading(false);
       setTunes(indexed);
     });
-  }, [currentAlbumId]);
+  }, [currentAlbumId, setTunes]);
   return { loading, tunes, indices: tunes.indices };
 }

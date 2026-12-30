@@ -26,7 +26,7 @@ export function useOpenScores() {
 
   useEffect(() => {
     setScoresOpen([]);
-  }, [a]);
+  }, [a, setScoresOpen]);
 
   useEffect(() => {
     run(async () => {
@@ -35,10 +35,9 @@ export function useOpenScores() {
           ? await getTuneDirectly(s)
           : findByKey(tuneList.getTunesSorted(), 'id', s);
       if (!newScore) return;
-      if (findByKey(scoresOpen, 'id', s)) return;
       setScoresOpen(pushSafelyToArray(newScore, 'id'));
     });
-  }, [s, tuneList]);
+  }, [s, tuneList, setScoresOpen]);
   return scoresOpen;
 }
 
