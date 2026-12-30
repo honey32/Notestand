@@ -1,3 +1,7 @@
+/**
+ * IndexedDB 上のアルバム一覧。Drive 上の実体とは別に、端末内の控えを持つ。
+ */
+
 import { Dexie } from 'dexie';
 
 import { Album } from '#app/_models';
@@ -14,6 +18,9 @@ class MyDB extends Dexie {
 
 const db = new MyDB();
 
+/**
+ * アルバムの有無確認、追加、改名、一覧、削除。
+ */
 export namespace persistant {
   export async function albumExists(album: Album): Promise<boolean> {
     try {

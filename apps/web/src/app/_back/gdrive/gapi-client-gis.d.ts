@@ -9,7 +9,9 @@ declare namespace gapi.client {
   interface ClientInitOptions {
     apiKey?: string;
     discoveryDocs?: string[];
-    /** auth2 用（GIS では未使用） */
+    /**
+     * auth2 用（GIS では未使用）
+     */
     clientId?: string;
     scope?: string;
   }

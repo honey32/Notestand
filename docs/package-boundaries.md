@@ -41,6 +41,8 @@ src/
     _dao/              永続化と Drive アクセス
       index.ts
     _back/             Google Drive / Identity
+      gdrive/
+        index.ts
       index.ts
     _stores/           スコア、テーマなどの状態
       index.ts
