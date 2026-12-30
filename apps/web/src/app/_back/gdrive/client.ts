@@ -31,7 +31,7 @@ const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive';
  * コンストラクタでスクリプト読み込みのコールバックを登録し、
  * 保存済みセッションがあれば表示名だけ先に戻す。
  */
-export class GDriveHandler {
+export class GDriveClient {
   #initialized = false;
   #requestHandler = new RequestHandler(() => this.#ensureAccessToken());
 

@@ -9,13 +9,13 @@
 import { useSyncExternalStore } from 'react';
 
 import { account } from './account';
-import { GDriveHandler } from './handler';
+import { GDriveClient } from './client';
 
 /**
  * Drive API と Google ログインを扱うシングルトン。
  * 生成時に GIS / gapi の読み込み待ちと、保存済みセッションの復元を始める。
  */
-export const GDrive = new GDriveHandler();
+export const GDrive = new GDriveClient();
 export type { GDriveFile } from './types';
 
 /**
