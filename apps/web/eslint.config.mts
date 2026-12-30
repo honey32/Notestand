@@ -161,8 +161,7 @@ export default defineConfig(
     files: sourceFiles,
     rules: {
       'react-hooks/rules-of-hooks': 'error',
-      // TODO: 既存コードを直し、recommended に戻す
-      'react-hooks/exhaustive-deps': 'warn',
+      'react-hooks/exhaustive-deps': 'error',
       'react-hooks/set-state-in-effect': 'off',
       'react-hooks/immutability': 'off',
       'react-hooks/use-memo': 'off',
