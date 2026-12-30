@@ -1,4 +1,6 @@
-/** Minimal types for Google Identity Services (OAuth 2.0 token client). */
+/**
+ * Google Identity Services の OAuth 2.0 トークンクライアント向けの最小型。
+ */
 declare namespace google {
   namespace accounts {
     namespace oauth2 {

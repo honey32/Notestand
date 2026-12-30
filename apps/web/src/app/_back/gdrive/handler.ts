@@ -2,95 +2,36 @@
 /// <reference path="./google-identity.d.ts" />
 /// <reference path="./gapi-client-gis.d.ts" />
 
-import { useSyncExternalStore } from 'react';
+/**
+ * Google Identity Services による認証と、Drive API の呼び出し。
+ * シングルトンの生成は `index.ts` が行う。
+ */
 
-import { run, wait, waitLowPriority } from '@repo/util/lazy';
+import { wait } from '@repo/util/lazy';
 
-export interface GDriveFile {
-  name: string;
-  id: string;
-}
-export type Request<T> = gapi.client.Request<T>;
-export type Response<T> = gapi.client.Response<T>;
-
-export class OfflineException {}
-export class WrappedException {
-  constructor(public wrapped: any) {}
-}
+import { account } from './account';
+import { RequestHandler } from './requestHandler';
+import {
+  clearStoredSession,
+  readStoredSession,
+  TOKEN_EXPIRY_SKEW_MS,
+  writeStoredSession,
+} from './session';
+import {
+  type GDriveFile,
+  OfflineException,
+  type Request,
+  type Response,
+} from './types';
 
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive';
-const SESSION_STORAGE_KEY = 'notestand.gdrive.session';
-const TOKEN_EXPIRY_SKEW_MS = 60_000;
 
-interface StoredDriveSession {
-  access_token: string;
-  expires_at: number;
-  displayName: string;
-}
-
-function readStoredSession(): StoredDriveSession | null {
-  try {
-    const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as StoredDriveSession;
-    if (!parsed.access_token || !parsed.expires_at) return null;
-    if (parsed.expires_at <= Date.now() + TOKEN_EXPIRY_SKEW_MS) {
-      sessionStorage.removeItem(SESSION_STORAGE_KEY);
-      return null;
-    }
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-function writeStoredSession(session: StoredDriveSession) {
-  sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
-}
-
-function clearStoredSession() {
-  sessionStorage.removeItem(SESSION_STORAGE_KEY);
-}
-
-class Account {
-  #name = '';
-  #listeners = new Set<() => void>();
-
-  get name() {
-    return this.#name;
-  }
-
-  setName(name: string) {
-    if (this.#name === name) return;
-    this.#name = name;
-    for (const listener of this.#listeners) {
-      listener();
-    }
-  }
-
-  subscribe = (onStoreChange: () => void) => {
-    this.#listeners.add(onStoreChange);
-    return () => {
-      this.#listeners.delete(onStoreChange);
-    };
-  };
-
-  getSnapshot = () => this.#name;
-}
-
-const account = new Account();
-
-export function useAccount() {
-  const name = useSyncExternalStore(account.subscribe, account.getSnapshot);
-  return {
-    name,
-    signIn: () => GDrive.signIn(),
-    signOut: () => GDrive.signOut(),
-  };
-}
-
-//#region GDriveHandler
-class GDriveHandler {
+/**
+ * Drive クライアント本体。
+ * コンストラクタでスクリプト読み込みのコールバックを登録し、
+ * 保存済みセッションがあれば表示名だけ先に戻す。
+ */
+export class GDriveHandler {
   #initialized = false;
   #requestHandler = new RequestHandler(() => this.#ensureAccessToken());
 
@@ -101,6 +42,10 @@ class GDriveHandler {
   #tokenExpiresAt = 0;
   #tokenRequestReject: ((reason?: unknown) => void) | null = null;
 
+  /**
+   * `window.checkAuth` / `window.checkGis` を登録し、
+   * スクリプトが先に読み込まれていても初期化を取りこぼさない。
+   */
   constructor() {
     window['checkAuth'] = () => {
       this.#gapiScriptLoaded = true;
@@ -124,6 +69,7 @@ class GDriveHandler {
     this.#tryInit();
   }
 
+  /** gapi と GIS の両方が揃ったら、一度だけクライアント初期化を始める。 */
   #tryInit() {
     if (!this.#gapiScriptLoaded) return;
     if (!this.#gisScriptLoaded) return;
@@ -135,6 +81,9 @@ class GDriveHandler {
     });
   }
 
+  /**
+   * gapi.client と GIS の TokenClient を初期化し、保存済みセッションの復元を試す。
+   */
   async #initClients() {
     const clientId = process.env.GD_CLIENT_ID;
     if (!clientId) {
@@ -187,6 +136,7 @@ class GDriveHandler {
     this.#initialized = true;
   }
 
+  /** 現在のアクセストークンと表示名を sessionStorage に書く。 */
   #persistSession(displayName: string) {
     const token = gapi.client.getToken();
     if (!token?.access_token) return;
@@ -197,6 +147,10 @@ class GDriveHandler {
     });
   }
 
+  /**
+   * GIS にアクセストークンを要求する。
+   * `prompt: 'select_account'` はサインイン時、`prompt: ''` は期限切れ時の再取得に使う。
+   */
   #requestAccessToken(options: { prompt?: string } = {}): Promise<void> {
     return new Promise((resolve, reject) => {
       if (!this.#tokenClient) {
@@ -226,7 +180,10 @@ class GDriveHandler {
     });
   }
 
-  /** Used by API layer when access token expired (GIS does not auto-refresh). */
+  /**
+   * API 層から呼ぶ。GIS はトークンを自動更新しないので、
+   * 期限が近ければユーザー操作なしで再取得する。
+   */
   async #ensureAccessToken(): Promise<void> {
     const token = gapi.client.getToken();
     if (
@@ -240,6 +197,7 @@ class GDriveHandler {
     this.#persistSession(account.name);
   }
 
+  /** Drive の about.get から表示名を取る。 */
   async #fetchUserDisplayName(): Promise<string> {
     const resp = await gapi.client.drive.about.get({
       fields: 'user(displayName)',
@@ -247,6 +205,10 @@ class GDriveHandler {
     return resp.result.user?.displayName || '';
   }
 
+  /**
+   * アカウント選択のあとトークンを取り、表示名をストアと sessionStorage に残す。
+   * @returns ログインしたユーザーの表示名
+   */
   async signIn(): Promise<string> {
     await this.#requestAccessToken({ prompt: 'select_account' });
     const displayName = await this.#fetchUserDisplayName();
@@ -256,6 +218,9 @@ class GDriveHandler {
     return displayName;
   }
 
+  /**
+   * アクセストークンを破棄し、保存済みセッションと表示名を消す。
+   */
   signOut() {
     const token = gapi.client.getToken();
     if (token?.access_token) {
@@ -271,6 +236,9 @@ class GDriveHandler {
     this.#initialized = false;
   }
 
+  /**
+   * 初期化が終わるまで待つ。オフラインが続くときは `OfflineException` を投げる。
+   */
   async #loadGdrive() {
     let offlineCnt = 0;
     while (!this.#initialized) {
@@ -282,6 +250,11 @@ class GDriveHandler {
     }
   }
 
+  /**
+   * Drive の files.list をページングして全件返す。
+   * @param q Drive の検索クエリ
+   * @param pageSize 1 ページあたりの件数
+   */
   async listFiles(q: string, pageSize: number = 120) {
     await this.#loadGdrive();
 
@@ -305,6 +278,10 @@ class GDriveHandler {
     return files;
   }
 
+  /**
+   * クエリに一致する最初の 1 件を返す。無ければ `null`。
+   * @param q Drive の検索クエリ
+   */
   async findOneFile(q: string) {
     const files = await this.listFiles(q, 1);
     if (files.length) {
@@ -313,6 +290,10 @@ class GDriveHandler {
     return null;
   }
 
+  /**
+   * ファイル ID から名前と ID を取る。
+   * @param fileId Drive のファイル ID
+   */
   async getFileItself(fileId: string): Promise<GDriveFile> {
     await this.#loadGdrive();
     const resp: Response<Partial<GDriveFile>> =
@@ -322,6 +303,11 @@ class GDriveHandler {
     return resp.result as GDriveFile;
   }
 
+  /**
+   * ファイル本文を取る。
+   * @param id Drive のファイル ID
+   * @param type `'typed-array'` ならバイト列、省略時は文字列
+   */
   async getContent(id: string, type?: 'string'): Promise<string>;
   async getContent(id: string, type: 'typed-array'): Promise<Uint8Array>;
   async getContent(
@@ -342,66 +328,3 @@ class GDriveHandler {
       : Uint8Array.from(rawstring.split('').map((e) => e.charCodeAt(0)));
   }
 }
-
-//#region RequestHandler
-class RequestHandler {
-  #requests: Array<Request<any> | undefined> = [];
-  #refreshToken: () => Promise<void>;
-
-  constructor(refreshToken: () => Promise<void>) {
-    this.#refreshToken = refreshToken;
-    run(async () => {
-      while (true) {
-        await waitLowPriority(1000);
-        if (this.#requests.length) {
-          this.#batch(this.#requests).execute(() => {});
-          this.#requests.fill(undefined, 0, this.#requests.length);
-          this.#requests.length = 0;
-        }
-      }
-    });
-  }
-
-  #batch(requests: Array<Request<any> | undefined>): gapi.client.Batch<any> {
-    const b = gapi.client.newBatch();
-    for (let i = 0; i < requests.length; i++) {
-      const request = requests[i];
-      if (!request) continue;
-      b.add(request);
-    }
-    return b;
-  }
-
-  async addRequest<A>(
-    r: Request<A>,
-    retryTime: number = 0
-  ): Promise<Response<A>> {
-    if (retryTime > 10) {
-      throw 'Retry Limit Exceeded';
-    }
-    this.#requests.push(r);
-    const res = await r;
-
-    if (res.status === 401 && retryTime < 3) {
-      gapi.client.setToken(null);
-      try {
-        await this.#refreshToken();
-        return this.addRequest(r, retryTime + 1);
-      } catch {
-        throw 'Authorization required';
-      }
-    }
-
-    if (res.status === 403) {
-      console.log(
-        `403: User Rate Limit Exceeded. wait ${1000 * 2 ** retryTime}ms`
-      );
-      await wait(1000 * 2 ** retryTime);
-      return this.addRequest(r, retryTime + 1);
-    }
-
-    return res;
-  }
-}
-
-export const GDrive: GDriveHandler = new GDriveHandler();
